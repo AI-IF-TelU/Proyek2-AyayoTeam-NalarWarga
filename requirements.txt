@@ -1,0 +1,19 @@
+# Dependensi dasar notebook.
+jupyterlab
+notebook
+ipykernel
+nbformat
+pandas
+python-dotenv
+pytest
+
+# Grafik untuk hasil pengujian/evaluasi di notebook (pindahkan pin ke tahap terkait bila perlu)
+matplotlib
+numpy
+
+# Stack final tim (sesuai docs/TECH_STACK.md):
+# - Fine-tuning : Unsloth + QLoRA (base model Qwen2.5-3B-Instruct)
+# - Deployment  : Ollama + GGUF (di luar pip; lihat README bagian deployment)
+# - RAG         : LlamaIndex
+# Dependensi training/RAG (unsloth, llama-index, dsb.) dipasang pada tahap
+# environment/fine-tuning yang sesuai — jangan pasang bobot model di sini.

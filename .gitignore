@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local member identity
+member.local.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artifacts (add intentionally curated files only when approved)
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+outputs/**
+!outputs/.gitkeep
+models/**
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+docs/ai-logs/raw
