@@ -1,0 +1,2 @@
+20
+'# TODO (Anggota 1 / M1-T03): S02 susun pasangan QA -> S03 metadata -> S04 validasi isi.\n# S01 (skema + contoh) SELESAI; S02-S04 belum, menunggu persetujuan skema oleh Anggota 2.\nM1_T03_DONE = False\n\nif not M1_T03_DONE:\n    print("M1-T03 S01 selesai (skema disetujui). S02-S04 belum: menunggu persetujuan Anggota 2 sebelum generate QA final.")\n'
