@@ -1,0 +1,181 @@
+{
+  "total_items": 20,
+  "counts_per_split": {
+    "train": 16,
+    "validation": 2,
+    "test": 2
+  },
+  "overlap_source_chunk_id": {},
+  "overlap_question_fingerprint": {},
+  "module_counts_per_split": {
+    "train": {
+      "3": 9,
+      "1": 7
+    },
+    "validation": {
+      "3": 2
+    },
+    "test": {
+      "3": 2
+    }
+  },
+  "global_module_counts": {
+    "3": 13,
+    "1": 7
+  },
+  "topic_counts_per_split": {
+    "train": {
+      "hubungan-pemilu-demokrasi": 1,
+      "sejarah-demokrasi-indonesia": 2,
+      "penyelenggara-pemilu": 1,
+      "definisi-pemilu": 2,
+      "asas-pemilu": 3,
+      "demokrasi-pancasila": 2,
+      "syarat-pemilih": 1,
+      "kedaulatan-rakyat": 1,
+      "definisi-demokrasi": 2,
+      "kewenangan-bawaslu": 1
+    },
+    "validation": {
+      "kewenangan-kpu": 2
+    },
+    "test": {
+      "rumah-pintar-pemilu": 2
+    }
+  },
+  "length_stats": {
+    "train": {
+      "question_char": {
+        "n": 16,
+        "min": 18,
+        "max": 60,
+        "mean": 35.88,
+        "median": 35.5,
+        "std": 9.67
+      },
+      "answer_char": {
+        "n": 16,
+        "min": 86,
+        "max": 323,
+        "mean": 173.06,
+        "median": 165.5,
+        "std": 61.55
+      },
+      "question_token": {
+        "n": 16,
+        "min": 3,
+        "max": 7,
+        "mean": 5.06,
+        "median": 5.0,
+        "std": 1.2
+      },
+      "answer_token": {
+        "n": 16,
+        "min": 12,
+        "max": 39,
+        "mean": 21.5,
+        "median": 20.0,
+        "std": 7.48
+      },
+      "total_token": {
+        "n": 16,
+        "min": 17,
+        "max": 43,
+        "mean": 26.56,
+        "median": 26.0,
+        "std": 7.0
+      }
+    },
+    "validation": {
+      "question_char": {
+        "n": 2,
+        "min": 14,
+        "max": 54,
+        "mean": 34,
+        "median": 34.0,
+        "std": 20.0
+      },
+      "answer_char": {
+        "n": 2,
+        "min": 179,
+        "max": 211,
+        "mean": 195,
+        "median": 195.0,
+        "std": 16.0
+      },
+      "question_token": {
+        "n": 2,
+        "min": 3,
+        "max": 7,
+        "mean": 5,
+        "median": 5.0,
+        "std": 2.0
+      },
+      "answer_token": {
+        "n": 2,
+        "min": 26,
+        "max": 26,
+        "mean": 26,
+        "median": 26.0,
+        "std": 0.0
+      },
+      "total_token": {
+        "n": 2,
+        "min": 29,
+        "max": 33,
+        "mean": 31,
+        "median": 31.0,
+        "std": 2.0
+      }
+    },
+    "test": {
+      "question_char": {
+        "n": 2,
+        "min": 31,
+        "max": 44,
+        "mean": 37.5,
+        "median": 37.5,
+        "std": 6.5
+      },
+      "answer_char": {
+        "n": 2,
+        "min": 212,
+        "max": 235,
+        "mean": 223.5,
+        "median": 223.5,
+        "std": 11.5
+      },
+      "question_token": {
+        "n": 2,
+        "min": 5,
+        "max": 7,
+        "mean": 6,
+        "median": 6.0,
+        "std": 1.0
+      },
+      "answer_token": {
+        "n": 2,
+        "min": 25,
+        "max": 31,
+        "mean": 28,
+        "median": 28.0,
+        "std": 3.0
+      },
+      "total_token": {
+        "n": 2,
+        "min": 30,
+        "max": 38,
+        "mean": 34,
+        "median": 34.0,
+        "std": 4.0
+      }
+    }
+  },
+  "imbalances": [
+    "Modul dengan hitungan 0 di salah satu split: [1]",
+    "Modul kosong di seluruh dataset (perlu pengayaan): [2, 4]",
+    "Topik dengan 1 item: ['hubungan-pemilu-demokrasi', 'penyelenggara-pemilu', 'syarat-pemilih', 'kedaulatan-rakyat', 'kewenangan-bawaslu']",
+    "Split 'validation' sangat kecil (n=2) — statistik tidak representatif",
+    "Split 'test' sangat kecil (n=2) — statistik tidak representatif"
+  ]
+}

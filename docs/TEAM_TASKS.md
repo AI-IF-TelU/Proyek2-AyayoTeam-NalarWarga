@@ -117,7 +117,7 @@ Task checklist berurutan
 
 - [ ] **S01.** Tentukan strategi split bersama Anggota 2 & 4: rasio (misal 80/10/10), `random_seed` tetap, dan pengelompokan agar variasi dari pertanyaan sama tidak tersebar lintas split (hindari kebocoran train-test, `PROJECT_CONTEXT.md` §7 tahap 8). Catat keputusan. **Hasil:** konfigurasi split disetujui.
 - [ ] **S02.** Jalankan split sesuai konfigurasi; simpan ke `data/processed/train.jsonl`, `validation.jsonl`, `test.jsonl`; catat jumlah item per split; pastikan seed + proses replikabel. **Hasil:** dataset final terpisah.
-- [ ] **S03.** Validasi: periksa duplikasi lintas split, distribusi topik dan panjang teks per split, jumlah + distribusi per `module_id`, laporkan potensi ketidakseimbangan. **Hasil:** statistik + laporan validasi final.
+- [x] **S03.** Validasi: periksa duplikasi lintas split, distribusi topik dan panjang teks per split, jumlah + distribusi per `module_id`, laporkan potensi ketidakseimbangan. **Hasil:** statistik + laporan validasi final.
 - [ ] **S04.** Perbarui `DATASET_CARD.md`: statistik aktual (jumlah per split, distribusi modul), catatan cleaning, hasil validasi manusia. Pastikan Anggota 2 dapat memuat dataset. Perbarui notebook Bagian 2 dengan langkah + hasil aktual. **Hasil:** Dataset Card + dataset final + notebook Bagian 2.
 
 | | |
