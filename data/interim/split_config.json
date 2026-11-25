@@ -1,0 +1,54 @@
+{
+  "split_ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "random_seed": 42,
+  "group_key": "source_chunk_id",
+  "stratify_by": [
+    "module_id",
+    "topic"
+  ],
+  "n_splits": 1,
+  "shuffle": true,
+  "method": "manual_group_split",
+  "decided_at": "2026-11-25",
+  "approved_by": [
+    "Anggota 1 (Rafa Suryaputra — Data Engineer)",
+    "Anggota 2 (Dzaki Alwan Firjatullah — ML/Fine-Tuning Engineer)",
+    "Anggota 4 (Muhammad Raihan Fahrifi — Technical Writer & QA Engineer)"
+  ],
+  "dataset_snapshot": {
+    "source_file": "data/interim/qa_pairs_validated.jsonl",
+    "total_items": 20,
+    "total_groups": 12,
+    "module_distribution": {
+      "1": 7,
+      "3": 13,
+      "2": 0,
+      "4": 0
+    },
+    "group_sizes": {
+      "bukupintar-001": 2,
+      "bukupintar-002": 2,
+      "bukupintar-004": 1,
+      "bukupintar-006": 1,
+      "bukupintar-007": 2,
+      "bukupintar-008": 2,
+      "bukupintar-010": 2,
+      "bukupintar-012": 1,
+      "bukupintar-014": 2,
+      "bukupintar-016": 3,
+      "bukupintar-018": 1,
+      "bukupintar-020": 1
+    }
+  },
+  "known_limitations": [
+    "Target 300-500 QA belum tercapai (hanya 20 baris)",
+    "Modul 2 (Kebijakan & Anggaran) dan Modul 4 (Partisipasi & Pengawasan) kosong",
+    "Split sangat kecil: validasi/test ~2 item masing-masing — tidak representatif statistik",
+    "Stratifikasi best-effort only; manual group assignment digunakan"
+  ],
+  "next_step": "M1-T04-S02: Jalankan group split manual berdasarkan konfigurasi ini"
+}
