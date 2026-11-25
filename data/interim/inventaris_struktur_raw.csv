@@ -1,0 +1,5 @@
+file_path,file_name,format,ukuran_byte,status_inspeksi,catatan,sha256
+data/raw/2021kpt290.pdf,2021kpt290.pdf,pdf,9031,RUSAK,bukan PDF valid (magic bytes tidak cocok),ec8876231637e6f3
+data/raw/Buku_Pintar_Pemilu_dan_Demokrasi.pdf,Buku_Pintar_Pemilu_dan_Demokrasi.pdf,pdf,1782558,LOLOS,-,fe3d92df9263b08d
+data/raw/indonesian_legal_reasoning_test.parquet,indonesian_legal_reasoning_test.parquet,parquet,385383,LOLOS,-,138cf59ca41ee5fd
+data/raw/indonesian_legal_reasoning_train.parquet,indonesian_legal_reasoning_train.parquet,parquet,3195006,LOLOS,-,9e189ed4bc9231de
