@@ -1,0 +1,13 @@
+file_path,file_name,format,ukuran_byte,status_inspeksi,catatan,sha256
+data/raw/2021kpt290.pdf,2021kpt290.pdf,pdf,9031,RUSAK,bukan PDF valid (magic bytes tidak cocok),ec8876231637e6f3
+data/raw/Buku_Pintar_Pemilu_dan_Demokrasi.pdf,Buku_Pintar_Pemilu_dan_Demokrasi.pdf,pdf,1782558,RUSAK,PDF tidak dapat dibuka (PyMuPDF): No module named 'fitz',fe3d92df9263b08d
+data/raw/indonesian_legal_reasoning_test.parquet,indonesian_legal_reasoning_test.parquet,parquet,385383,TIDAK_DAPAT_DIBACA,"Parquet tidak dapat dibuka: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.",138cf59ca41ee5fd
+data/raw/indonesian_legal_reasoning_train.parquet,indonesian_legal_reasoning_train.parquet,parquet,3195006,TIDAK_DAPAT_DIBACA,"Parquet tidak dapat dibuka: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.",9e189ed4bc9231de
