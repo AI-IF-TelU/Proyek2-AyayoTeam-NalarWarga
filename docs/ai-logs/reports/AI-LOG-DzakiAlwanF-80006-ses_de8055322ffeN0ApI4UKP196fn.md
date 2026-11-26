@@ -5,7 +5,7 @@
 ## Metadata
 
 - Log ID: `AI-LOG-DzakiAlwanF-80006-ses_de8055322ffeN0ApI4UKP196fn`
-- Tanggal/waktu: 2026-11-26 20:38:06.928 WIB (UTC+07:00)
+- Tanggal/waktu: 2026-11-26 20:40:20.710 WIB (UTC+07:00)
 - Anggota: DzakiAlwanF-80006
 - Agent/tool: Kilo
 - Model (jika tersedia): warungkecil/oao/claude-opus-5.5
@@ -49,7 +49,10 @@
 | 31 | 2026-11-26 20:34:22.197 WIB (UTC+07:00) | Respons | ⠦ Initializing snapshot…<br>⠇ Initializing snapshot… |
 | 32 | 2026-11-26 20:37:01.623 WIB (UTC+07:00) | Respons | ⠙ Initializing snapshot…<br>⠴ Initializing snapshot… |
 | 33 | 2026-11-26 20:37:36.825 WIB (UTC+07:00) | Respons | ⠧ Initializing snapshot…<br>⠦ Initializing snapshot… |
-| 34 | 2026-11-26 20:38:03.536 WIB (UTC+07:00) | Respons | ⠴ Initializing snapshot… |
+| 34 | 2026-11-26 20:38:03.536 WIB (UTC+07:00) | Respons | ⠴ Initializing snapshot…<br>Notebook already cleared. Git commit blocked by sandbox (read-only Git) — committing is an approved action in your workflow but not permitted from here.<br>⠹ Initializing snapshot… |
+| 35 | 2026-11-26 20:38:44.156 WIB (UTC+07:00) | Respons | ⠴ Initializing snapshot…<br><br><br>`git add` staged everything. Attempting the required Subtask commit.<br><br>⠦ Initializing snapshot… |
+| 36 | 2026-11-26 20:39:11.479 WIB (UTC+07:00) | Respons | ⠼ Initializing snapshot…<br>⠧ Initializing snapshot… |
+| 37 | 2026-11-26 20:39:35.135 WIB (UTC+07:00) | Respons | ⠇ Initializing snapshot…<br>**M2-T01-S02 selesai.** Commit `12d6408` di `master`. Belum di-push (akan saya laporkan terpisah).<br><br>## Prasyarat terverifikasi<br>- `M2-T01-S01` `[x]` di `docs/TEAM_TASKS.md:142`, commit `d1892ee`/`7bf1776`/`7788d3c`.<br>- Notebook sel 49–51 berisi laporan hardware aktual: RTX 3050 Ti Laptop, **4.0 GiB VRAM**, CUDA driver 12.5, disk bebas 210 GiB.<br>- Tidak ada konflik antara Sub-issue dan `TEAM_TASKS.md`.<br><br>## File dibuat/diubah<br>\| File \| Perubahan \|<br>\|---\|---\|<br>\| `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` \| +3 sel (markdown penjelasan, code, hasil aktual) setelah sel M2-T01-S01; 66 → 69 sel; seluruh output dikosongkan \|<br>\| `outputs/kriteria_evaluasi_base_model.md` \| 4.530 byte — tabel 6 kriteria + aturan keputusan + batasan \|<br>\| `outputs/kriteria_evaluasi_base_model.json` \| 3.383 byte — versi mesin, dipakai M2-T01-S03 \|<br>\| `docs/TEAM_TASKS.md` \| S02 `[ ]` → `[x]` + path artefak \|<br><br>## Kriteria yang ditetapkan<br>\| # \| Kriteria \| Bobot \| Gate \|<br>\|---\|---\|---\|---\|<br>\| 1 \| Kemampuan Bahasa Indonesia \| 20 \| tidak \|<br>\| 2 \| Kemampuan instruksi (instruction-tuned) \| 20 \| tidak \|<br>\| 3 \| Ukuran parameter vs memori \| 20 \| ya \|<br>\| 4 \| Lisensi \| 10 \| ya \|<br>\| 5 \| Dukungan LoRA/QLoRA \| 15 \| ya \|<br>\| 6 \| Runtime lokal (Ollama/GGUF) \| 15 \| ya \|<br><br>Aturan: gagal satu gate = model dieliminasi; skor berbobot ≥70 untuk lolos. Ambang memori diturunkan dari VRAM aktual S01: anggaran bobot 3.0 GiB → batas atas ~5.7 miliar parameter pada ~4.5 bit/weight.<br><br>## Test aktual<br>- Self-check di dalam sel lulus: 6 kriteria unik, total bobot 100, ambang/metode/bukti terisi, minimal satu gate.<br>- Sel dieksekusi dengan `HARDWARE` hasil S01; output tercatat apa adanya di sel hasil.<br>- Kedua artefak diverifikasi ulang setelah ditulis: JSON di-parse, Markdown dibaca.<br>- `nbconvert --clear-output --inplace` sukses; 0 sel kode menyimpan output atau `execution_count`.<br><br>## Asumsi, TODO, risiko<br>- **Asumsi:** overhead inference 1.0 GiB dan 4.5 bit/weight adalah estimasi teoretis, bukan pengukuran. Verifikasi nyata di `M2-T02-S03`.<br>- **Asumsi:** tier training cloud 16 GiB (Colab/Kaggle T4) dari `TECH_STACK.md` bagian 5; belum dipesan/diuji.<br>- **TODO (M2-T01-S03):** isi nilai gate dan skor per model dengan sumber + tanggal pemeriksaan. Lisensi Qwen2.5 **belum** dibaca dari repositori resmi pada tahap ini.<br>- **Risiko:** ambang 70 dan pembagian bobot adalah judgment tim, bukan kalibrasi empiris. Revisi harus lewat persetujuan sebelum S03.<br>- **Risiko:** netralitas/nonpartisan tidak masuk kriteria pemilihan base model — ditangani fine-tuning + prompt + evaluasi Bagian 5.<br><br>## Konfirmasi<br>Tidak ada pekerjaan di luar `M2-T01-S02`. `M2-T01-S03` dan seterusnya tidak disentuh; tidak ada bobot model diunduh; `TECH_STACK.md` tidak diubah.<br><br>**Catatan push:** commit lokal sudah ada, tapi `git push` belum dijalankan. Jalankan `git push origin master` setelah Anda siap bagi branch bersama.<br>⠦ Initializing snapshot… |
 
 ## Debugging
 
@@ -61,19 +64,19 @@
 ## Verifikasi
 
 - Perintah test yang dijalankan: smoke test README (lihat `README.md`, bagian "Logging smoke-test prompt")
-- Output aktual: 4640 baris raw tercatat:
-| `message.part.delta` | 34 |
-| `message.part.removed` | 63 |
-| `message.part.updated` | 1053 |
-| `message.updated` | 129 |
-| `permission.asked` | 20 |
-| `permission.replied` | 20 |
+- Output aktual: 5193 baris raw tercatat:
+| `message.part.delta` | 430 |
+| `message.part.removed` | 70 |
+| `message.part.updated` | 1144 |
+| `message.updated` | 144 |
+| `permission.asked` | 23 |
+| `permission.replied` | 23 |
 | `session.created` | 1 |
-| `session.diff` | 33 |
-| `session.idle` | 1 |
-| `session.next.tool.input.delta` | 3184 |
-| `session.status` | 66 |
-| `session.updated` | 36 |
+| `session.diff` | 37 |
+| `session.idle` | 2 |
+| `session.next.tool.input.delta` | 3205 |
+| `session.status` | 74 |
+| `session.updated` | 40 |
 - Commit SHA: [Isi manual]
 - Acceptance criteria yang terpenuhi: [Isi manual]
 - Acceptance criteria yang belum terpenuhi: [Isi manual]
