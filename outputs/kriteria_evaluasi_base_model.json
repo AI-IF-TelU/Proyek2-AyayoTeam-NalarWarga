@@ -1,0 +1,79 @@
+{
+  "subtask": "M2-T01-S02",
+  "tanggal": "2026-11-26",
+  "hardware_acuan": {
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "vram_gib": 4.0,
+    "sumber": "M2-T01-S01 (pengukuran aktual perangkat)"
+  },
+  "parameter_hitung": {
+    "vram_anggaran_inference_gib": 3.0,
+    "overhead_estimasi_gib": 1.0,
+    "effective_bpw_estimasi": 4.5,
+    "batas_atas_parameter_miliar": 5.73,
+    "catatan": "estimasi teoretis dari VRAM aktual; BUKAN hasil pengukuran konsumsi memori"
+  },
+  "aturan_keputusan": {
+    "gate": "semua kriteria gate=true wajib lolos; gagal satu = model dieliminasi",
+    "skor_minimum_lolos": 70,
+    "rentang_skor": "0-100 (skor 1-5 per kriteria x bobot, dinormalkan)",
+    "dipakai_pada": "M2-T01-S03 (matriks perbandingan model)"
+  },
+  "status_verifikasi": "BELUM diverifikasi; pembuktian tiap kriteria dilakukan di M2-T01-S03",
+  "kriteria": [
+    {
+      "id": "bahasa_indonesia",
+      "nama": "Kemampuan Bahasa Indonesia",
+      "bobot": 20,
+      "gate": false,
+      "ambang": ">= 4 dari 5 prompt uji 4 modul dijawab dalam Bahasa Indonesia tanpa alih bahasa",
+      "metode": "uji prompt manual per modul + penilaian Anggota 4 (rubrik M4-T01)",
+      "bukti": "kartu model (klaim multibahasa & komposisi data) + hasil uji empiris M2-T02-S05"
+    },
+    {
+      "id": "kemampuan_instruksi",
+      "nama": "Kemampuan mengikuti instruksi (instruction-tuned)",
+      "bobot": 20,
+      "gate": false,
+      "ambang": ">= 3 dari 5 kasus uji mematuhi format system+user dan batasan 'akui bila tidak tahu'",
+      "metode": "uji prompt terstruktur: definisi, proses, penolakan halusinasi, netralitas",
+      "bukti": "kartu model (varian Instruct) + hasil uji empiris M2-T02-S05"
+    },
+    {
+      "id": "ukuran_parameter_vs_memori",
+      "nama": "Ukuran parameter vs memori",
+      "bobot": 20,
+      "gate": true,
+      "ambang": "bobot 4-bit <= 3.0 GiB (agar inference lokal muat VRAM 4.0 GiB perangkat S01) DAN QLoRA 4-bit seq 2048 muat <= 16 GiB (tier cloud)",
+      "metode": "hitung params x bpw / 8 + overhead (estimasi), verifikasi pengukuran M2-T02-S03",
+      "bukti": "jumlah parameter di kartu model + config arsitektur"
+    },
+    {
+      "id": "lisensi",
+      "nama": "Lisensi",
+      "bobot": 10,
+      "gate": true,
+      "ambang": "mengizinkan fine-tuning, redistribusi bobot turunan, dan penggunaan non-riset/komersial",
+      "metode": "baca file LICENSE + kartu model di repositori Hugging Face, catat tanggal pemeriksaan",
+      "bukti": "teks lisensi resmi (bukan ringkasan pihak ketiga)"
+    },
+    {
+      "id": "dukungan_lora_qlora",
+      "nama": "Dukungan LoRA/QLoRA",
+      "bobot": 15,
+      "gate": true,
+      "ambang": "didukung Unsloth/PEFT + bitsandbytes 4-bit NF4; nama target modules tersedia di config",
+      "metode": "cek dokumentasi daftar model Unsloth + config model",
+      "bukti": "dokumentasi Unsloth/PEFT dan config model"
+    },
+    {
+      "id": "runtime_lokal_gguf",
+      "nama": "Runtime lokal (Ollama/GGUF)",
+      "bobot": 15,
+      "gate": true,
+      "ambang": "tersedia jalur konversi GGUF (llama.cpp) dan template chat Ollama untuk keluarga model",
+      "metode": "cek dukungan llama.cpp/Ollama + tersedianya tokenizer chat template",
+      "bukti": "dokumentasi llama.cpp/Ollama dan repositori model"
+    }
+  ]
+}
