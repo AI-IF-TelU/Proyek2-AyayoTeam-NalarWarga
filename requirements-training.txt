@@ -1,0 +1,31 @@
+# requirements-training.txt — M2-T02-S02 (Environment Training)
+# Generated 2026-11-26 by Dzaki Alwan Firjatullah (Anggota 2)
+# Base Python: 3.14.0
+# Stack: Unsloth + QLoRA (4-bit NF4 + adapter LoRA, bf16) — Qwen2.5-3B-Instruct
+# Referensi kebutuhan versi: metadata PyPI unsloth 2026.11.12 + docs/TECH_STACK.md bagian 5
+
+# Core training stack (dengan batasan versi dari metadata unsloth)
+torch==2.14.1
+unsloth==2026.11.12
+unsloth_zoo==2026.11.12
+transformers==5.17.0
+bitsandbytes==0.50.2
+peft==0.22.0
+trl==1.15.0
+
+# Dependensi training yang terpasang sebagai turunan
+accelerate==1.16.0
+datasets==4.8.5
+xformers==0.0.36
+triton-windows==3.9.0.post30
+numpy==2.5.5
+tokenizers==0.23.3
+huggingface-hub==1.33.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+pydantic==2.14.4
+tqdm==4.70.1
+rich==15.0.0
+click==8.5.1
+tyro==1.0.17
