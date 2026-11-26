@@ -1,0 +1,157 @@
+{
+  "subtask": "M2-T01-S03",
+  "tanggal": "2026-11-26",
+  "criteria_source": "outputs/kriteria_evaluasi_base_model.json",
+  "budget_gib": 3.0,
+  "bpw": 4.5,
+  "models": [
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "repo": "Qwen/Qwen2.5-3B-Instruct",
+      "repo_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "params_b": 3.09,
+      "params_sumber": "model card Qwen (3.09B total)",
+      "license": "qwen-research (Qwen Research License Agreement)",
+      "license_catatan": "LICENSE dibaca penuh: penggunaan NON-KOMERSIAL saja; penggunaan komersial perlu lisensi terpisah; redistribusi boleh dengan notice 'Built with Qwen'. Tidak memenuhi ambang S02 verbatim ('penggunaan non-riset/komersial').",
+      "license_sumber": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE",
+      "bobot_4bit_gib": 1.62,
+      "gates": {
+        "ukuran_parameter_vs_memori": true,
+        "lisensi": false,
+        "dukungan_lora_qlora": true,
+        "runtime_lokal_gguf": true
+      },
+      "gugur_gate": [
+        "lisensi"
+      ],
+      "gate_tbd": null,
+      "gate_status": "GAGAL",
+      "nilai_non_gate": {
+        "bahasa_indonesia": null,
+        "kemampuan_instruksi": null
+      },
+      "klaim_non_gate": {
+        "bahasa_indonesia": "kartu model: 29+ bahasa, termasuk Indonesia",
+        "kemampuan_instruksi": "varian -Instruct (instruction-tuned), chat template system/user/assistant"
+      },
+      "skor_total": null
+    },
+    {
+      "model": "Llama-3.2-3B-Instruct",
+      "repo": "meta-llama/Llama-3.2-3B-Instruct",
+      "repo_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "params_b": 3.21,
+      "params_sumber": "model card Meta Llama 3.2 (3.21B)",
+      "license": "llama3.2 (Llama 3.2 Community License)",
+      "license_catatan": "Nama lisensi dari metadata kartu HF; teks penuh gated (401 tanpa login). Boleh komersial dengan syarat (kebijakan penggunaan, atribusi, penamaan turunan memuat 'Llama'). Butuh login + persetujuan Meta untuk akses bobot.",
+      "license_sumber": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "bobot_4bit_gib": 1.68,
+      "gates": {
+        "ukuran_parameter_vs_memori": true,
+        "lisensi": true,
+        "dukungan_lora_qlora": true,
+        "runtime_lokal_gguf": true
+      },
+      "gugur_gate": null,
+      "gate_tbd": null,
+      "gate_status": "LOLOS",
+      "nilai_non_gate": {
+        "bahasa_indonesia": null,
+        "kemampuan_instruksi": null
+      },
+      "klaim_non_gate": {
+        "bahasa_indonesia": "kartu model: 8 bahasa resmi (En, De, Fr, It, Pt, Hi, Es, Th) - Indonesia TIDAK tercantum",
+        "kemampuan_instruksi": "varian Instruct, chat template Llama-3"
+      },
+      "skor_total": null
+    },
+    {
+      "model": "gemma-2-2b-it",
+      "repo": "google/gemma-2-2b-it",
+      "repo_url": "https://huggingface.co/google/gemma-2-2b-it",
+      "params_b": 2.61,
+      "params_sumber": "model card Gemma 2 (2.61B)",
+      "license": "gemma (Gemma Terms of Use)",
+      "license_catatan": "Nama lisensi dari metadata kartu HF; teks penuh gated (401 tanpa login). Boleh komersial dengan Gemma Prohibited Use Policy. Butuh login + persetujuan Google untuk akses bobot.",
+      "license_sumber": "https://huggingface.co/google/gemma-2-2b-it",
+      "bobot_4bit_gib": 1.37,
+      "gates": {
+        "ukuran_parameter_vs_memori": true,
+        "lisensi": true,
+        "dukungan_lora_qlora": true,
+        "runtime_lokal_gguf": true
+      },
+      "gugur_gate": null,
+      "gate_tbd": null,
+      "gate_status": "LOLOS",
+      "nilai_non_gate": {
+        "bahasa_indonesia": null,
+        "kemampuan_instruksi": null
+      },
+      "klaim_non_gate": {
+        "bahasa_indonesia": "kartu model berbahasa Inggris; pretraining luas tapi instruct fokus Inggris - klaim Bahasa Indonesia tidak eksplisit",
+        "kemampuan_instruksi": "varian -it (instruction-tuned)"
+      },
+      "skor_total": null
+    },
+    {
+      "model": "SEA-LION-v1-7B-IT (representative SEALLM/SEA-LION)",
+      "repo": "aisingapore/SEA-LION-v1-7B-IT",
+      "repo_url": "https://huggingface.co/aisingapore/SEA-LION-v1-7B-IT",
+      "params_b": 7.0,
+      "params_sumber": "model card SEA-LION (7B, arsitektur MPT)",
+      "license": "mit",
+      "license_catatan": "MIT (komersial boleh). Varian -Research lama non-komersial; yang dinilai varian komersial. Tidak dioptimalkan untuk keamanan (safety) menurut kartu.",
+      "license_sumber": "https://huggingface.co/aisingapore/SEA-LION-v1-7B-IT",
+      "bobot_4bit_gib": 3.67,
+      "gates": {
+        "ukuran_parameter_vs_memori": false,
+        "lisensi": true,
+        "dukungan_lora_qlora": null,
+        "runtime_lokal_gguf": null
+      },
+      "gugur_gate": [
+        "ukuran_parameter_vs_memori"
+      ],
+      "gate_tbd": [
+        "dukungan_lora_qlora",
+        "runtime_lokal_gguf"
+      ],
+      "gate_status": "GAGAL",
+      "nilai_non_gate": {
+        "bahasa_indonesia": null,
+        "kemampuan_instruksi": null
+      },
+      "klaim_non_gate": {
+        "bahasa_indonesia": "kartu model: 11 bahasa SEA termasuk id (Indonesia); fine-tuned dengan ribuan pasangan instruksi Indonesia",
+        "kemampuan_instruksi": "varian -IT (instruction-tuned); prompt template khusus (### USER / ### RESPONSE)"
+      },
+      "skor_total": null
+    }
+  ],
+  "temuan_penting": "Qwen2.5-3B-Instruct memakai qwen-research (NON-KOMERSIAL) sehingga GAGAL gate lisensi sesuai ambang S02 verbatim. Opsi untuk M2-T01-S04: (a) tim merevisi ambang lisensi karena proyek ini edukasi/non-komersial, atau (b) berpindah ke alternatif yang lolos gate lisensi (Llama-3.2-3B-Instruct / gemma-2-2b-it). Keputusan di tangan tim, bukan di notebook ini.",
+  "status": "Tidak ada model dinyatakan terpilih; keputusan final = M2-T01-S04 dengan persetujuan tim",
+  "bobot_diunduh": false,
+  "sumber": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "tanggal": "2026-11-26",
+      "isi": "kartu model + LICENSE"
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "tanggal": "2026-11-26",
+      "isi": "kartu model (LICENSE gated 401)"
+    },
+    {
+      "url": "https://huggingface.co/google/gemma-2-2b-it",
+      "tanggal": "2026-11-26",
+      "isi": "kartu model (LICENSE gated 401)"
+    },
+    {
+      "url": "https://huggingface.co/aisingapore/SEA-LION-v1-7B-IT",
+      "tanggal": "2026-11-26",
+      "isi": "kartu model penuh"
+    }
+  ]
+}
