@@ -1,0 +1,99 @@
+{
+  "subtask": "M2-T02-S01",
+  "tanggal": "2026-11-26",
+  "status": "DIKONFIRMASI",
+  "stack": {
+    "framework": "Unsloth",
+    "metode": "QLoRA",
+    "quantization_base": "4-bit NF4",
+    "compute_dtype": "bf16",
+    "base_model": "Qwen2.5-3B-Instruct",
+    "rujukan": "docs/TECH_STACK.md bagian 1, 3.4, 5"
+  },
+  "kebutuhan_versi": {
+    "python": ">=3.9,<3.15",
+    "torch": ">=2.4.0,<2.15.0",
+    "bitsandbytes": ">=0.45.5 (kecuali 0.46.0 dan 0.48.0)",
+    "peft": ">=0.18.0 (kecuali 0.11.0)",
+    "trl": ">=0.18.2,<=1.15.0 (kecuali 0.19.0)",
+    "transformers": ">=4.52.4,<=5.17.0 (beberapa versi dikecualikan)"
+  },
+  "lingkungan": {
+    "python": "3.14.0",
+    "paket_terpasang": {
+      "unsloth": null,
+      "unsloth_zoo": null,
+      "torch": null,
+      "bitsandbytes": null,
+      "peft": null,
+      "trl": null,
+      "transformers": null,
+      "xformers": null
+    },
+    "torch": {
+      "versi": null,
+      "cuda_build": null,
+      "cuda_tersedia": null,
+      "jumlah_device": 0
+    },
+    "gpu": {
+      "nama": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "vram_mib": 4096,
+      "driver": "555.97",
+      "compute_cap": "8.6"
+    }
+  },
+  "kendala": [
+    {
+      "kode": "K1",
+      "kategori": "lingkungan",
+      "temuan": "Python aktif 3.14.0",
+      "status": "OK",
+      "bukti": "platform.python_version()",
+      "dampak": "Rentang yang didukung metadata unsloth: >=3.9,<3.15",
+      "tindak": "-"
+    },
+    {
+      "kode": "K2",
+      "kategori": "lingkungan",
+      "temuan": "torch None (cuda build: None), cuda.is_available=None, device=0",
+      "status": "BELUM SIAP",
+      "bukti": "import torch + torch.cuda.is_available()",
+      "dampak": "Paket torch tidak terpasang: QLoRA CUDA belum bisa dijalankan di lingkungan ini",
+      "tindak": "S02: pasang torch varian CUDA yang cocok dengan kebutuhan unsloth; S03: verifikasi torch.cuda.is_available() + ukur memori"
+    },
+    {
+      "kode": "K3",
+      "kategori": "lingkungan",
+      "temuan": "GPU NVIDIA GeForce RTX 3050 Ti Laptop GPU, VRAM 4096 MiB (4.0 GiB), driver 555.97, compute capability 8.6",
+      "status": "TERBATAS",
+      "bukti": "nvidia-smi --query-gpu (sama dengan M2-T01-S01)",
+      "dampak": "VRAM lokal di bawah target rencana 8 GB (`TECH_STACK.md` bagian 5); training utama di cloud sudah diputuskan pada M2-T01-S01",
+      "tindak": "S03: ukur konsumsi memori nyata; training utama tetap di cloud tier T4"
+    },
+    {
+      "kode": "K4",
+      "kategori": "lingkungan",
+      "temuan": "Paket stack terpasang: belum ada",
+      "status": "BELUM SIAP",
+      "bukti": "importlib.metadata.version per paket",
+      "dampak": "Environment training belum dibentuk; ini isi tugas S02, bukan konflik stack",
+      "tindak": "S02: buat/aktifkan venv + instal unsloth & dependensi, catat versi ke requirements-training.txt"
+    }
+  ],
+  "kendala_kompatibilitas_stack": [],
+  "perubahan_tech_stack": false,
+  "sumber": [
+    {
+      "url": "https://pypi.org/pypi/unsloth/json",
+      "tanggal": "2026-11-26",
+      "isi": "requires_python + requires_dist paket unsloth"
+    },
+    {
+      "url": "https://unsloth.ai/docs/get-started/install/pip-install.md",
+      "tanggal": "2026-11-26",
+      "isi": "snippet instalasi: daftar build CUDA/torch yang didukung"
+    }
+  ],
+  "batasan": "Tanpa instalasi, unduhan bobot, atau training; verifikasi runtime = S02/S03"
+}

@@ -154,7 +154,7 @@ Task checklist berurutan
 
 Task checklist berurutan
 
-- [ ] **S01.** Konfirmasikan training stack **Unsloth + QLoRA** (`TECH_STACK.md`). Jika ada kendala teknis (misal versi CUDA tak didukung), dokumentasikan + diskusikan alternatif sebelum mengubah keputusan. **Hasil:** keputusan training stack.
+- [x] **S01.** Konfirmasikan training stack **Unsloth + QLoRA** (`TECH_STACK.md`). Jika ada kendala teknis (misal versi CUDA tak didukung), dokumentasikan + diskusikan alternatif sebelum mengubah keputusan. **Hasil:** keputusan training stack (`outputs/keputusan_training_stack.md` + `.json`; stack dikonfirmasi, `TECH_STACK.md` tidak diubah, 4 kendala lingkungan tanpa kendala kompatibilitas).
 - [ ] **S02.** Buat/aktifkan virtual environment; instal `unsloth`, `transformers`, `bitsandbytes`, `peft`, `trl` + dependensi disetujui. Catat versi Python + tiap library; simpan ke `requirements-training.txt`. **Hasil:** environment training siap.
 - [ ] **S03.** Periksa versi driver/CUDA; pastikan `torch.cuda.is_available()` true; jalankan uji ringan konsumsi memori; catat hasil + keterbatasan (misal VRAM kurang untuk batch besar). **Hasil:** hasil verifikasi hardware/software.
 - [ ] **S04.** Ambil Qwen2.5-3B-Instruct dari Hugging Face; muat tokenizer + konfigurasi dengan quantization 4-bit NF4; jalankan inference sederhana (satu prompt edukasi politik); simpan versi/revisi model. **Hasil:** base model dapat dimuat.
