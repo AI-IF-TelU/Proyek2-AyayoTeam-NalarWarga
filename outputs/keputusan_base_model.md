@@ -1,6 +1,6 @@
 # Paket Keputusan Base Model — Nalar Warga (M2-T01-S04)
 
-**Subtask:** M2-T01-S04 (Anggota 2) · **Tanggal:** 2026-11-26 · **Status:** **MENUNGGU_KONFIRMASI_TIM**
+**Subtask:** M2-T01-S04 (Anggota 2) · **Tanggal:** 2026-11-26 · **Status:** **TERKONFIRMASI**
 **Bukti:** `outputs/kriteria_evaluasi_base_model.json` (S02) + `outputs/matriks_perbandingan_base_model.json` (S03)
 
 ## 1. Ringkasan hasil S03
@@ -24,9 +24,13 @@ Konsekuensinya, asumsi "jika Qwen2.5-3B-Instruct tetap terpilih" **tidak otomati
 
 ## 3. Status konfirmasi
 
-**Belum ada konfirmasi tim.** `konfirmasi_tim = null`, `base_model_terpilih = null`.
+**Status: TERKONFIRMASI.** `base_model_terpilih` = `a — pertahankan Qwen2.5-3B-Instruct, revisi ambang lisensi S02`.
 
-Subtask ini **tidak memilih model sendiri**. Acceptance criteria "model dipilih melalui persetujuan tim" belum terpenuhi sampai tim menjawab.
+**Konfirmasi tim tercatat** (2026-11-26, oleh tim (persetujuan tanpa nama pribadi dicatat)):
+a — pertahankan Qwen2.5-3B-Instruct, revisi ambang lisensi S02. Dasar: Nalar Warga adalah proyek edukasi/non-komersial; qwen-research mengizinkan penggunaan non-komersial dan redistribusi akademik dengan notice 'Built with Qwen'. Ambang lisensi S02 direvisi supaya mencakup skenario ini.
+
+**Tindakan wajib akibat opsi (a):** cantumkan notice "Built with Qwen" pada dokumentasi
+produk/README proyek. `TECH_STACK.md` tidak berubah.
 
 Format pencatatan setelah persetujuan:
 ```json

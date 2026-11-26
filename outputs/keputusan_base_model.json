@@ -40,8 +40,13 @@
       "risiko": "Menghambat jadwal M2-T02 dst."
     }
   ],
-  "konfirmasi_tim": null,
-  "status": "MENUNGGU_KONFIRMASI_TIM",
-  "base_model_terpilih": null,
+  "konfirmasi_tim": {
+    "keputusan": "a — pertahankan Qwen2.5-3B-Instruct, revisi ambang lisensi S02",
+    "oleh": "tim (persetujuan tanpa nama pribadi dicatat)",
+    "tanggal": "2026-11-26",
+    "dasar": "Nalar Warga adalah proyek edukasi/non-komersial; qwen-research mengizinkan penggunaan non-komersial dan redistribusi akademik dengan notice 'Built with Qwen'. Ambang lisensi S02 direvisi supaya mencakup skenario ini."
+  },
+  "status": "TERKONFIRMASI",
+  "base_model_terpilih": "a — pertahankan Qwen2.5-3B-Instruct, revisi ambang lisensi S02",
   "catatan": "Sel ini tidak memilih model. Isi konfirmasi_tim hanya setelah tim menyetujui."
 }
