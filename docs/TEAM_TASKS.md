@@ -139,7 +139,7 @@ Task checklist berurutan
 
 Task checklist berurutan
 
-- [ ] **S01.** Periksa OS, CPU, RAM, GPU, VRAM, ruang disk, dukungan CUDA. Catat spesifikasi perangkat anggota yang akan training. Identifikasi batas komputasi + opsi cloud diizinkan (Colab/Kaggle) bila lokal tak memadai. Tulis di notebook Bagian 1. **Hasil:** laporan hardware aktual.
+- [x] **S01.** Periksa OS, CPU, RAM, GPU, VRAM, ruang disk, dukungan CUDA. Catat spesifikasi perangkat anggota yang akan training. Identifikasi batas komputasi + opsi cloud diizinkan (Colab/Kaggle) bila lokal tak memadai. Tulis di notebook Bagian 1. **Hasil:** laporan hardware aktual.
 - [ ] **S02.** Tetapkan kriteria pemilihan: Bahasa Indonesia, kemampuan instruksi, ukuran parameter vs memori, lisensi, dukungan LoRA/QLoRA, runtime lokal (Ollama/GGUF). Kriteria ini memvalidasi keputusan Qwen2.5-3B-Instruct di `TECH_STACK.md`. **Hasil:** kriteria evaluasi base model.
 - [ ] **S03.** Bandingkan Qwen2.5-3B-Instruct dengan alternatif relevan (misal Llama 3.2-3B, Gemma-2-2B, SEALLM) sesuai kriteria S02. Catat sumber + tanggal pemeriksaan. **Jangan** unduh bobot sebelum disetujui. **Hasil:** matriks perbandingan model.
 - [ ] **S04.** Ajukan hasil ke tim; jika Qwen2.5-3B-Instruct tetap terpilih, catat konfirmasi; jika ada temuan mengubah keputusan, diskusikan sebelum mengubah `TECH_STACK.md`. **Hasil:** base model terpilih.
