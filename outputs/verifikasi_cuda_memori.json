@@ -1,0 +1,31 @@
+{
+  "subtask": "M2-T02-S03",
+  "tanggal": "2026-11-27",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "nvidia_smi": {
+    "nama": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "driver_version": "555.97",
+    "vram_total_mib": 4096,
+    "vram_used_mib": 0,
+    "vram_free_mib": 3962,
+    "compute_capability": "8.6"
+  },
+  "nvidia_smi_error": null,
+  "torch": {
+    "terpasang": true,
+    "versi": "2.14.1+cpu",
+    "cuda_build": null,
+    "cuda_tersedia": false,
+    "jumlah_device": 0
+  },
+  "torch_error": null,
+  "uji_memori_ringan": {
+    "berhasil": false,
+    "alasan": "torch.cuda.is_available() = False (build CPU-only)",
+    "detail": "build torch = 2.14.1+cpu"
+  },
+  "vram_total_gib": 4.0,
+  "cuda_available": false,
+  "vram_dibawah_target_8gb": true,
+  "catatan": "Build torch CPU-only (torch.version.cuda = None): uji konsumsi memori GPU nyata melalui PyTorch tidak dapat dijalankan. Perlu varian torch CUDA yang kompatibel dengan driver 12.5 dan Unsloth."
+}
