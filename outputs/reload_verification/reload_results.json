@@ -1,0 +1,64 @@
+{
+  "subtask": "M2-T05-S01",
+  "tanggal": "2026-11-27",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter_path": "outputs\\model_final",
+  "adapter_config": {
+    "base_model": "unsloth/Qwen2.5-3B-Instruct-unsloth-bnb-4bit",
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "o_proj",
+      "down_proj",
+      "k_proj",
+      "v_proj",
+      "up_proj",
+      "gate_proj",
+      "q_proj"
+    ],
+    "peft_version_train": "0.22.0"
+  },
+  "status": "PASS",
+  "adapter_loaded": true,
+  "key_mismatch": false,
+  "tokenizer_ok": true,
+  "reload_error": null,
+  "inference_outputs": [
+    {
+      "module": 1,
+      "topic": "dasar-politik",
+      "prompt": "Apa bedanya DPR, DPD, dan DPRD?",
+      "response": "Kita mulai dari yang paling atas, yakni Dewan Perwakilan Rakyat Daerah (DPRD). DPRD dibentuk untuk memastikan bahwa daerah memiliki representasi dalam tingkat provinsi, kabupaten/kota. DPRD terdiri dari 250 orang di seluruh Indonesia, diisi oleh 1 dari setiap 300,000 penduduk. Misinya adalah mewadahi aspirasi rakyak, serta memberikan input kepada pemerintahan provinsi dan kota."
+    },
+    {
+      "module": 2,
+      "topic": "kebijakan-anggaran",
+      "prompt": "Bagaimana APBD berhubungan dengan pembangunan jalan di daerah?",
+      "response": "Kita lihat dulu bagaimana APBD itu sendiri. Ada 2 jenis APBD, yaitu APBD Pemkot dan APBD Pemkab. APBD tersebut digunakan untuk membiayai program-program pemerintahan. Misalnya pengadaan barang dan jasa, pemeliharaan sarana dan prasarana, hibah kepada masyarakat, dll.\n\nBerdasarkan pasal 74 UU No. 23 Tahun 2015 tentang APBD, APBD ditentukan tujuan utama yakni pembangunan jaminan sosial, pembangunan infrastruktur, pembangunan perekonomian rakyat, peningkatan kualitas pendidikan, penyediaan tenaga kerja yang berkualitas, serta pencapaian kemajuan budaya dan kemanusiaan. Jadi, kita bisa melihat bahwa pembangunan jalan masuk dalam kegiatan infrastruktur."
+    },
+    {
+      "module": 3,
+      "topic": "pemilu",
+      "prompt": "Apa itu politik uang atau serangan fajar dalam pemilu?",
+      "response": "Politik uang adalah dana yang digunakan untuk mendukung kampanye di pemilu. Serangan fajar adalah cara bagi paslon mendapatkan dukungan dari masyarakat."
+    },
+    {
+      "module": 4,
+      "topic": "partisipasi",
+      "prompt": "Bagaimana warga menyampaikan aspirasi melalui Musrenbang?",
+      "response": "Musrenbang (Masyarakat Berkesempatan Mengusulkan) dibentuk untuk mendengarkan aspirasi masyarakat."
+    }
+  ],
+  "dependencies": {
+    "python": "3.14.0",
+    "torch": "2.14.1+cu126",
+    "cuda_build": "12.6",
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "unsloth": "2026.11.12",
+    "transformers": "5.17.0",
+    "peft": "0.22.0"
+  },
+  "batas": "Tidak merge/export GGUF (M2-T05-S02), tidak evaluasi kualitas (M4-T03). Output inference hanya verifikasi reload, bukan klaim kualitas."
+}
