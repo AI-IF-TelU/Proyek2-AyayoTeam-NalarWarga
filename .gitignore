@@ -24,4 +24,7 @@ member.local.json
 Thumbs.db
 .vscode/settings.json
 
+# Training checkpoints (bobot adapter besar — jangan commit sembarangan)
+outputs/checkpoints/
+
 docs/ai-logs/raw

@@ -1,0 +1,66 @@
+{
+  "subtask": "M2-T04-S02",
+  "tanggal": "2026-11-27",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "metode": "QLoRA (4-bit NF4 + adapter LoRA)",
+  "konfigurasi_aktual": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 4,
+    "learning_rate": 0.0001,
+    "max_seq_length": 2048,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "seed": 42,
+    "save_strategy": "epoch",
+    "save_total_limit": 3,
+    "eval_strategy": "epoch",
+    "bf16": true
+  },
+  "parameter_terlatih": 29933568,
+  "parameter_total": 1830055936,
+  "rasio_terlatih_pct": 1.6357,
+  "train_losses": [
+    2.3176,
+    1.6358,
+    1.4864,
+    1.6077,
+    1.2195,
+    1.3527,
+    1.3368,
+    1.2446,
+    1.0056,
+    1.1105,
+    1.4249,
+    1.0714
+  ],
+  "eval_losses": [
+    1.3158,
+    1.2802,
+    1.2636
+  ],
+  "nan_detected": false,
+  "puncak_vram_gib": 2.797,
+  "durasi_total_s": 73.105,
+  "status": "PASS",
+  "abort_reason": null,
+  "checkpoint_dirs": [
+    "checkpoint-12",
+    "checkpoint-4",
+    "checkpoint-8"
+  ],
+  "trainer_state_path": "outputs\\checkpoints\\checkpoint-8\\trainer_state.json",
+  "kendala": "VRAM lokal 4 GiB; smoke test S01 puncak 3.504 GiB. Training penuh berisiko OOM. Jika OOM, checkpoint terakhir yang tersimpan (save_strategy=epoch) tetap dapat dipakai.",
+  "catatan": "Training utama 3 epoch pada dataset lengkap (train=16, val=2). Konfigurasi S03 + target_modules S02. Checkpoint per epoch di outputs/checkpoints/. Log di outputs/training_log/. Tidak memilih checkpoint terbaik (M2-T04-S04), tidak merge/export (M2-T05)."
+}
