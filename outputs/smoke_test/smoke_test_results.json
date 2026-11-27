@@ -1,0 +1,68 @@
+{
+  "subtask": "M2-T04-S01",
+  "tanggal": "2026-11-27",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "metode": "QLoRA (4-bit NF4 + adapter LoRA)",
+  "konfigurasi_smoke_test": {
+    "max_steps": 10,
+    "subset_train": 8,
+    "subset_val": 2,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "max_seq_length": 2048,
+    "learning_rate": 0.0001,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "parameter_terlatih": 29933568,
+  "parameter_total": 1830055936,
+  "rasio_terlatih_pct": 1.6357,
+  "loss_per_step": [
+    1.9393,
+    1.444,
+    1.6132,
+    2.1201,
+    1.5864,
+    1.453,
+    1.7083,
+    1.9702,
+    1.1499,
+    0.656
+  ],
+  "nan_detected": false,
+  "eval_loss": 1.3607,
+  "puncak_vram_gib": 3.504,
+  "vram_limit_gib": 3.5,
+  "durasi_total_train_s": 12.836,
+  "rata_rata_durasi_step_s": 0.786,
+  "durasi_per_step_s": [
+    5.4464,
+    0.2796,
+    0.2811,
+    0.2402,
+    0.2756,
+    0.2398,
+    0.2729,
+    0.2493,
+    0.276,
+    0.2987
+  ],
+  "status": "ABORT",
+  "abort_reason": "puncak VRAM 3.504 GiB > batas 3.5 GiB",
+  "kriteria_abort": [
+    "OOM (torch.cuda.OutOfMemoryError) -> hentikan + laporan",
+    "loss=nan/inf pada step manapun -> hentikan + laporan",
+    "puncak VRAM > 3.5 GiB -> hentikan + laporan"
+  ],
+  "catatan": "Smoke test 10 step pada subset kecil (8 train + 2 val). Tidak menyimpan adapter sebagai artefak training utama. Konfigurasi S03 diperlakukan sebagai final untuk smoke test. VRAM lokal 4 GiB; batas aman 3.5 GiB. Jika ABORT, laporkan penyesuaian batch/seq_len sebelum training utama (M2-T04-S02)."
+}
