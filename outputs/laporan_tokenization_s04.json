@@ -1,0 +1,52 @@
+{
+  "subtask": "M2-T03-S04",
+  "tanggal": "2026-11-27",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "dataset": "data/processed/{train,validation,test}.jsonl (flat QA, konversi ke messages saat pemuatan)",
+  "max_seq_length": 2048,
+  "system_prompt_sumber": "Lampiran A notebook (Bagian 6)",
+  "chat_template": "Qwen2.5 (system -> user -> assistant, add_generation_prompt=False)",
+  "label_masking": "train_on_responses_only: system/user/special = -100, assistant = token id",
+  "pad_token": "eos_token (Qwen2.5 tidak punya pad_token terpisah)",
+  "statistik_per_split": {
+    "train": {
+      "num_samples": 16,
+      "min_length": 168,
+      "max_length": 240,
+      "mean_length": 200.38,
+      "truncated_count": 0,
+      "truncation_ratio": 0.0,
+      "max_seq_length": 2048
+    },
+    "validation": {
+      "num_samples": 2,
+      "min_length": 198,
+      "max_length": 223,
+      "mean_length": 210.5,
+      "truncated_count": 0,
+      "truncation_ratio": 0.0,
+      "max_seq_length": 2048
+    },
+    "test": {
+      "num_samples": 2,
+      "min_length": 211,
+      "max_length": 215,
+      "mean_length": 213.0,
+      "truncated_count": 0,
+      "truncation_ratio": 0.0,
+      "max_seq_length": 2048
+    }
+  },
+  "verifikasi_sampel": {
+    "split": "train",
+    "index": 0,
+    "prompt_labels_semua_minus100": true,
+    "assistant_labels_semua_bukan_minus100": true,
+    "assistant_start": 138,
+    "total_token_dihitung_loss": 81,
+    "total_token_minus100": 138,
+    "tidak_ada_nan": true,
+    "decoded_preview": "<|im_start|>system\nAnda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia. Jelaskan dengan sederhana, bertahap, netral, dan nonpartisan. Gunakan contoh kehidupan sehari-hari bila membantu"
+  },
+  "catatan": "Dataset pakai flat schema (question/answer), konversi ke messages dilakukan saat pemuatan. Build torch CPU-only: tidak ada pemuatan model 3B dan tidak ada training. Verifikasi runtime (smoke test training) adalah M2-T04-S01 di cloud T4."
+}
