@@ -1,0 +1,44 @@
+[
+  {
+    "index": 0,
+    "module_id": 3,
+    "topic": "rumah-pintar-pemilu",
+    "prompt": "Apa itu Rumah Pintar Pemilu (Lawang Pinter)?",
+    "reference_answer": "Rumah Pintar Pemilu KPU Kota Bogor adalah sarana pendidikan pemilih berbentuk lorong dengan poster/banner statis, layar monitor digital, maket TPS, ruang simulasi pemungutan suara (manual & e-voting), post-test, dan ruang audio-visual.",
+    "source_title": "Buku Pintar Pemilu dan Demokrasi (KPU)",
+    "source_url": "https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf",
+    "model_response": "Rumah Pintar Pemilu atau yang sering disebut Lawang Pintar adalah media sosial yang dirancang khusus untuk membantu masyarakat pemilih dalam memperoleh informasi seputar pemilihan umum di Indonesia. Media ini menyajikan berita terkini, panduan pemilihan, serta informasi penting lainnya secara mudah dimengerti oleh warganet. Tujuannya adalah untuk meningkatkan partisipasi pemilih secara lebih efektif.",
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 256,
+      "do_sample": true,
+      "repetition_penalty": 1.1,
+      "seed": 42
+    },
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "quantization": "4-bit NF4 (Unsloth)",
+    "date": "2026-11-27"
+  },
+  {
+    "index": 1,
+    "module_id": 3,
+    "topic": "rumah-pintar-pemilu",
+    "prompt": "Apa tujuan Rumah Pintar Pemilu?",
+    "reference_answer": "Menyajikan informasi Pemilu yang mudah diakses (aksesibel) dan meningkatkan wawasan pengetahuan pengunjung tentang Pemilu dan Demokrasi, membentuk pemilih yang bertanggung jawab, partisipatif, kritis, dan cerdas.",
+    "source_title": "Buku Pintar Pemilu dan Demokrasi (KPU)",
+    "source_url": "https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf",
+    "model_response": "Rumah Pintar Pemilu adalah platform yang dirancang untuk memberikan informasi pemerintahan kepada masyarakat. Tujuannya meliputi:\n\n1. Membantu pemilih dalam memahami peran dan tugas pemerintah.\n2. Memberi wawasan tentang program-program pemerintah.\n3. Menjelaskan bagaimana masyarakat dapat terlibat aktif dalam demokrasi.\n\nTujuan utamanya adalah untuk meningkatkan partisipasi pemilih dan pemahaman mereka tentang pentingnya pemilihan umum.",
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 256,
+      "do_sample": true,
+      "repetition_penalty": 1.1,
+      "seed": 42
+    },
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "quantization": "4-bit NF4 (Unsloth)",
+    "date": "2026-11-27"
+  }
+]

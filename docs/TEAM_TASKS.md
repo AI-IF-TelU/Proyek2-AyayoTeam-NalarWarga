@@ -158,7 +158,7 @@ Task checklist berurutan
 - [x] **S02.** Buat/aktifkan virtual environment; instal `unsloth`, `transformers`, `bitsandbytes`, `peft`, `trl` + dependensi disetujui. Catat versi Python + tiap library; simpan ke `requirements-training.txt`. **Hasil:** environment training siap (`requirements-training.txt` di root; venv `.venv` dengan torch 2.14.1, unsloth 2026.11.12, transformers 5.17.0, bitsandbytes 0.50.2, peft 0.22.0, trl 1.15.0).
 - [x] **S03.** Periksa versi driver/CUDA; pastikan `torch.cuda.is_available()` true; jalankan uji ringan konsumsi memori; catat hasil + keterbatasan (misal VRAM kurang untuk batch besar). **Hasil:** hasil verifikasi hardware/software.
 - [x] **S04.** Ambil Qwen2.5-3B-Instruct dari Hugging Face; muat tokenizer + konfigurasi dengan quantization 4-bit NF4; jalankan inference sederhana (satu prompt edukasi politik); simpan versi/revisi model. **Hasil:** base model dapat dimuat.
-- [ ] **S05.** Terima test case baseline dari Anggota 4; jalankan tanpa fine-tuning dengan parameter inference tetap; simpan prompt + output terstruktur (JSON/CSV); serahkan ke Anggota 4. **Hasil:** output baseline model.
+- [x] **S05.** Terima test case baseline dari Anggota 4; jalankan tanpa fine-tuning dengan parameter inference tetap; simpan prompt + output terstruktur (JSON/CSV); serahkan ke Anggota 4. **Hasil:** output baseline model.
 
 | | |
 |---|---|
