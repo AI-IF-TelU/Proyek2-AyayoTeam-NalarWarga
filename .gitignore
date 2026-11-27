@@ -27,4 +27,7 @@ Thumbs.db
 # Training checkpoints (bobot adapter besar — jangan commit sembarangan)
 outputs/checkpoints/
 
+# Model final (bobot adapter besar — jangan commit binari; metadata di-commit via force-add)
+outputs/model_final/
+
 docs/ai-logs/raw
