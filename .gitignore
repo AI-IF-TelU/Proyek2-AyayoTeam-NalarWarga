@@ -30,4 +30,14 @@ outputs/checkpoints/
 # Model final (bobot adapter besar — jangan commit binari; metadata di-commit via force-add)
 outputs/model_final/
 
+# Model merged 16-bit (bobot penuh ~6GB — jangan commit binari; metadata via force-add)
+outputs/model_merged/
+
+# Base fp16 hasil unduhan curl (5.88GB — jangan commit; hanya untuk merge lokal)
+outputs/_fp16_base/
+
+# Script & artefak sementara sesi (bukan deliverable)
+outputs/_*.py
+outputs/_*.txt
+
 docs/ai-logs/raw
