@@ -1,0 +1,55 @@
+{
+  "subtask": "M2-T03-S02",
+  "tanggal": "2026-11-27",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "model_type": "qwen2",
+  "architecture": {
+    "hidden_size": 2048,
+    "intermediate_size": 11008,
+    "num_layers": 36,
+    "base_params_b": 3.09
+  },
+  "evaluasi_lora_vs_qlora": {
+    "metode_terpilih": "QLoRA (4-bit NF4 + adapter LoRA)",
+    "alasan": "QLoRA menghemat VRAM secara signifikan pada base ~3B dibanding LoRA biasa; cocok untuk GPU berbagi (Colab/Kaggle T4) dan VRAM lokal terbatas (4 GiB). Sesuai keputusan final docs/TECH_STACK.md Bagian 1, 4, 5.",
+    "vram_lokal_gib": 4.0,
+    "vram_target_rencana_gib": 8.0,
+    "training_device": "cloud (Colab/Kaggle T4), sesuai keputusan M2-T01-S01",
+    "komputasi_dtype": "bf16",
+    "quantization_base": "4-bit NF4"
+  },
+  "target_modules": {
+    "attention": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "mlp": [
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "semua": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "catatan": "Nama modul perlu diverifikasi ulang terhadap model aktual saat training dijalankan (build torch CPU-only saat ini mencegah pemuatan model)."
+  },
+  "estimasi_parameter_terlatih": {
+    "r": 16,
+    "attention_only_params": 18874368,
+    "attention_mlp_params": 63995904,
+    "base_params": 3090000000.0,
+    "rasio_attention_only_pct": 0.6108,
+    "rasio_attention_mlp_pct": 2.0711,
+    "catatan": "Estimasi teoretis berdasarkan arsitektur config, bukan hasil pengukuran aktual training."
+  },
+  "status_persetujuan": "BELUM_DISETUJUI",
+  "catatan": "Konfigurasi metode + target_modules perlu direview dan disetujui tim sebelum melanjutkan ke M2-T03-S03. Cakupan target_modules (attention-only vs attention + MLP) perlu konfirmasi karena memengaruhi parameter terlatih dan VRAM."
+}
