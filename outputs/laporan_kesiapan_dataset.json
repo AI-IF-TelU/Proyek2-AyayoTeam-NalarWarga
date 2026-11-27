@@ -1,0 +1,98 @@
+{
+  "subtask": "M2-T03-S01",
+  "tanggal": "2026-11-27",
+  "sumber_dataset": "data/processed/{train,validation,test}.jsonl",
+  "sumber_kartu": "docs/DATASET_CARD.md §3",
+  "total_items": 20,
+  "counts_per_split": {
+    "train": 16,
+    "validation": 2,
+    "test": 2
+  },
+  "parse_errors": [],
+  "all_fields": [
+    "access_date",
+    "answer",
+    "catatan_berbatasan",
+    "generation_method",
+    "human_review_date",
+    "human_reviewed",
+    "human_reviewer",
+    "module_id",
+    "question",
+    "source_chunk_id",
+    "source_title",
+    "source_url",
+    "split",
+    "time_sensitive",
+    "topic",
+    "validated_date",
+    "validation_issues",
+    "validation_notes",
+    "validation_status"
+  ],
+  "target_fields": [
+    "module_id",
+    "topic",
+    "source_title",
+    "source_url",
+    "access_date",
+    "split",
+    "messages"
+  ],
+  "missing_target_fields": [
+    "messages"
+  ],
+  "extra_fields": [
+    "answer",
+    "catatan_berbatasan",
+    "generation_method",
+    "human_review_date",
+    "human_reviewed",
+    "human_reviewer",
+    "question",
+    "source_chunk_id",
+    "time_sensitive",
+    "validated_date",
+    "validation_issues",
+    "validation_notes",
+    "validation_status"
+  ],
+  "messages_present_count": 0,
+  "messages_absent_count": 20,
+  "has_question_answer_count": 20,
+  "role_order_issues": [],
+  "empty_content_issues": [],
+  "non_standard_roles": [],
+  "template_test_results": [
+    {
+      "split": "test",
+      "sample": 0,
+      "question_preview": "Apa itu Rumah Pintar Pemilu (Lawang Pinter)?",
+      "rendered_preview": "<|im_start|>system\\nAnda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia. Jelaskan dengan sederhana, berta",
+      "rendered_len": 500,
+      "status": "OK"
+    },
+    {
+      "split": "test",
+      "sample": 1,
+      "question_preview": "Apa tujuan Rumah Pintar Pemilu?",
+      "rendered_preview": "<|im_start|>system\\nAnda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia. Jelaskan dengan sederhana, berta",
+      "rendered_len": 464,
+      "status": "OK"
+    }
+  ],
+  "template_errors": [],
+  "ketidaksesuaian": [
+    {
+      "jenis": "schema",
+      "detail": "20 baris tidak memiliki kunci 'messages' (ChatML Qwen2.5). Data saat ini menggunakan field flat 'question'/'answer'.",
+      "rekomendasi": "Konversi field 'question' -> role user, 'answer' -> role assistant, tambahkan role system dari Lampiran A notebook."
+    },
+    {
+      "jenis": "schema",
+      "detail": "Field target DATASET_CARD §3 yang hilang: ['messages']",
+      "rekomendasi": "Tambahkan field hilang atau konversi ke skema target."
+    }
+  ]
+}
