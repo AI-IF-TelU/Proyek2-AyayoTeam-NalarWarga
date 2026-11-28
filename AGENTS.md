@@ -18,6 +18,7 @@ Jangan mengandalkan ringkasan percakapan jika file sumber tersedia. Jika context
 ## 2. Tujuan dan output
 
 Produk: **Nalar Warga**, chatbot edukasi literasi politik berbasis Local LLM.
+Kanal demo final: **Telegram Bot** yang dibuat melalui **@BotFather**; token bot disimpan sebagai secret lokal (`.env`) dan tidak di-commit.
 Output pembelajaran utama: satu notebook `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` yang dikembangkan step-by-step dari persiapan dataset sampai deployment dan demo.
 
 ## 3. Aturan kerja

@@ -215,9 +215,9 @@ Task checklist berurutan
 # Anggota 3 — Deployment & Integration Specialist
 
 - **Anggota:** Firdaus Akbar Amrullah
-- **Tanggung jawab:** menjalankan model hasil fine-tuning secara lokal dan menyiapkan demo yang dapat diuji. Integrasi WhatsApp/Telegram merupakan **pengembangan lanjutan** setelah inference lokal stabil dan mendapat persetujuan.
+- **Tanggung jawab:** menjalankan model hasil fine-tuning secara lokal, menyiapkan demo yang dapat diuji, dan mengintegrasikan chatbot **Telegram** melalui **@BotFather** sebagai kanal demo final.
 - **Bagian notebook:** `Bagian 5 — Deployment dan Demo Lokal`.
-- **Referensi wajib:** `docs/TECH_STACK.md` (Bagian 2, 3, 7), `docs/PROJECT_CONTEXT.md` (Bagian 4).
+- **Referensi wajib:** `docs/TECH_STACK.md` (Bagian 2, 3, 7, 8), `docs/PROJECT_CONTEXT.md` (Bagian 4).
 
 ## M3-T01 — Analisis kebutuhan dan pemilihan runtime
 
@@ -253,8 +253,8 @@ Task checklist berurutan
 
 Task checklist berurutan
 
-- [ ] **S01.** Tentukan bentuk demo minimum: CLI, notebook, atau API sederhana (FastAPI `/chat`); pilih paling sederhana sesuai panduan proyek; tetapkan input/output/batasan interaksi; minta persetujuan sebelum menambah UI kompleks. **Hasil:** spesifikasi demo minimum.
-- [ ] **S02.** Implementasikan pemanggilan model via Ollama API (`http://localhost:11434/api/generate`); tangani input kosong + error koneksi; pastikan respons kembali ke pengguna; jangan tulis credential di notebook. **Hasil:** fungsi/antarmuka demo terhubung ke model.
+- [ ] **S01.** Tetapkan demo minimum sebagai backend **FastAPI `/chat`** yang akan dipakai adapter Telegram (M3-T04); definisikan kontrak request/response, input/output, dan batasan interaksi; minta persetujuan sebelum menambah UI kompleks. **Hasil:** spesifikasi demo minimum + kontrak `/chat`.
+- [ ] **S02.** Implementasikan pemanggilan model via Ollama API (`http://localhost:11434/api/generate`) dari endpoint `/chat`; tangani input kosong + error koneksi; pastikan respons kembali ke pengguna; jangan tulis credential di notebook. **Hasil:** endpoint `/chat` terhubung ke model.
 - [ ] **S03.** Tentukan kebutuhan memory percakapan; batasi panjang konteks sesuai kemampuan model; tangani reset percakapan; dokumentasikan keterbatasan memory. **Hasil:** demo dengan pengelolaan konteks dasar.
 - [ ] **S04.** Jalankan alur input→respons; uji pertanyaan edukasi politik mencakup 4 modul; uji error runtime + input tidak valid; catat hasil + screenshot bila perlu. **Hasil:** demo lokal + catatan pengujian.
 
@@ -264,22 +264,22 @@ Task checklist berurutan
 | **Acceptance criteria** | Demo dapat dijalankan; alur input→respons berfungsi. |
 | **Dependensi** | M3-T02 selesai. |
 
-## M3-T04 — Kajian dan integrasi kanal WhatsApp/Telegram (opsional)
+## M3-T04 — Integrasi chatbot Telegram (BotFather)
 
 Task checklist berurutan
 
-- [ ] **S01.** Periksa akun Meta Developer, nomor telepon bisnis, webhook, HTTPS, persyaratan Meta; identifikasi biaya, batasan, kebutuhan hosting; dokumentasikan risiko privasi + operasional. **Hasil:** feasibility report WhatsApp.
-- [ ] **S02.** Presentasikan feasibility report; tentukan apakah integrasi masuk scope proyek saat ini; catat keputusan go/no-go; **jangan** mulai integrasi sebelum keputusan. **Hasil:** keputusan integrasi WhatsApp.
-- [ ] **S03.** Jika disetujui: siapkan konfigurasi API + webhook sesuai dokumentasi Meta; hubungkan webhook ke backend/model lokal via koneksi aman; tangani validasi pesan, error, batas waktu; uji alur kirim-terima. **Hasil:** prototipe integrasi WhatsApp.
-- [ ] **S04.** Jika perlu: buat bot via BotFather; hubungkan bot ke layanan inference yang sama (backend `/chat`); uji kirim-terima; dokumentasikan setup. **Hasil:** prototipe Telegram bila WA tidak dapat digunakan / tim setujui kanal ganda.
+- [ ] **S01.** Buat bot melalui **@BotFather** (`/newbot`), tentukan nama + username bot, simpan token di `.env` lokal/secret environment (jangan commit), verifikasi token dengan `getMe` tanpa mencetak nilainya; catat dependency adapter Telegram. **Hasil:** bot Telegram aktif + konfigurasi token aman.
+- [ ] **S02.** Implementasikan adapter Telegram (long polling untuk demo lokal; webhook opsional bila demo dipublikasikan) yang meneruskan pesan ke backend FastAPI `/chat` dan mengembalikan jawaban; tangani `/start`, `/reset`, input kosong, error koneksi, timeout, dan rate limit. **Hasil:** adapter bot terhubung ke backend/model.
+- [ ] **S03.** Uji alur kirim-terima end-to-end untuk pertanyaan 4 modul, input tidak valid, `/start`, dan `/reset`; catat hasil + screenshot/log yang sudah disanitasi; pastikan token tidak muncul di log/notebook/Git. **Hasil:** prototipe Telegram teruji.
+- [ ] **S04.** Dokumentasikan langkah BotFather, variabel environment, cara menjalankan bot + backend + Ollama, batasan (bot aktif hanya saat host berjalan, privasi chat, rate limit), dan handoff ke Anggota 4. **Hasil:** dokumentasi setup + handoff Telegram.
 
 | | |
 |---|---|
-| **Output** | Prototipe integrasi WhatsApp/Telegram (bila disetujui). |
-| **Acceptance criteria** | Integrasi diuji end-to-end tanpa mengekspos secret. |
-| **Dependensi** | M3-T03 selesai; hanya jika waktu, infrastruktur, dan persetujuan tim memungkinkan. |
+| **Output** | Chatbot Telegram yang terhubung ke backend/model lokal + dokumentasi setup. |
+| **Acceptance criteria** | Alur kirim-terima berfungsi end-to-end; token/secret tidak terekspos; langkah setup dapat dijalankan ulang. |
+| **Dependensi** | M3-T03 selesai + token bot dari BotFather tersedia. |
 
-> **Catatan:** M3-T04 **opsional** dan bukan syarat kelulusan proyek. Prioritas: bukti teknis dataset + fine-tuning + evaluasi + deployment lokal (`PROJECT_CONTEXT.md` §9).
+> **Catatan:** Kanal final adalah **Telegram Bot via @BotFather**; WhatsApp Cloud API tidak digunakan. M3-T04 adalah bagian dari scope final demo produk, tetapi bot Telegram tidak menggantikan bukti teknis dataset + fine-tuning + evaluasi + deployment lokal (`PROJECT_CONTEXT.md` §9).
 
 ---
 
@@ -375,7 +375,7 @@ Task checklist berurutan
 | Evaluasi fine-tuned | Anggota 4 | Model hasil fine-tuning (M2-T05) |
 | Deployment lokal | Anggota 3 | Artefak model dari Anggota 2 |
 | Demo lokal | Anggota 3 | Model terpasang di Ollama |
-| Integrasi WhatsApp/Telegram | Anggota 3 | Demo lokal stabil + persetujuan tim |
+| Integrasi Telegram (BotFather) | Anggota 3 | Demo lokal stabil + token bot tersedia |
 | QA dan tutorial akhir | Anggota 4 | Semua bagian notebook selesai |
 
 # Pemetaan ke notebook utama

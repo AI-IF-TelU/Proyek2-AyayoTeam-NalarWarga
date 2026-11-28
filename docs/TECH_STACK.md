@@ -1,6 +1,7 @@
 # Rancangan Teknis Nalar Warga
 
 > **Status:** **Keputusan final tim** — semua aspek teknis di dokumen ini sudah final dan mengikat.
+> **Revisi kanal (28 November 2026):** kanal final adalah **Telegram Bot via @BotFather**; WhatsApp Cloud API tidak digunakan.
 > **Rujukan:** `PROJECT_CONTEXT.md`, `AI_RULES.md`, `DATASET_CARD.md`, `PRD.md`, `TEAM_TASKS.md`, `AGENTS.md`.
 > **Cakupan:** spesifikasi teknis lengkap untuk proyek Nalar Warga (chatbot literasi politik berbasis Local LLM) — menggabungkan keputusan stack dan arsitektur sistem dalam satu dokumen.
 > **Catatan pelaksanaan:** perubahan apa pun pada dokumen ini wajib persetujuan tim dan mengikuti siklus Planning → persetujuan → Execution di `AGENTS.md`.
@@ -19,10 +20,10 @@
 | Runtime lokal | **Ollama**, model diekspor ke **GGUF** (llama.cpp) |
 | Kuantisasi demo | q4_K_M untuk demo; evaluasi kecil membandingkan vs fp16 |
 | Knowledge retrieval (RAG) | **LlamaIndex** — pengembangan lanjutan setelah baseline dievaluasi |
-| Backend | FastAPI satu endpoint `/chat`; adapter kanal terpisah dari logika chatbot |
-| Kanal | **WhatsApp Cloud API** utama; **Telegram** alternatif bila WA terkendala |
+| Backend | FastAPI satu endpoint `/chat`; adapter bot Telegram terpisah dari logika chatbot |
+| Kanal | **Telegram Bot via @BotFather** (final) |
 | Evaluasi | Base model vs fine-tuned pada test set sama; rubrik kejelasan, kebenaran, netralitas, kegunaan |
-| Pemisahan logika | Antarmuka/adapter kanal ≠ logika model; perubahan kanal tidak mengubah model |
+| Pemisahan logika | Antarmuka/adapter Telegram ≠ logika model; perubahan kanal tidak mengubah model |
 | Notebook utama | `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` |
 
 ---
@@ -32,9 +33,8 @@
 Sistem terdiri dari beberapa lapisan utama:
 
 1. Kanal pengguna:
-   - WhatsApp Cloud API (utama)
-   - Telegram (alternatif)
-2. Adapter kanal atau webhook yang menerjemahkan pesan masuk dan keluar.
+   - Telegram Bot yang dibuat via @BotFather
+2. Adapter bot Telegram (long polling untuk demo lokal, webhook opsional) yang menerjemahkan pesan masuk dan keluar.
 3. Backend API (Python/FastAPI) yang mengelola percakapan dan logika chatbot.
 4. Pengelola percakapan dan prompt yang membentuk pertanyaan ke model.
 5. Local LLM hasil fine-tuning (Qwen2.5-3B-Instruct, QLoRA via Unsloth), diekspor ke GGUF dan dijalankan melalui Ollama.
@@ -43,13 +43,13 @@ Sistem terdiri dari beberapa lapisan utama:
 Alur sederhana:
 
 ```
-pengguna -> WhatsApp/Telegram -> adapter kanal -> backend API
-    -> pengelola percakapan/prompt -> local LLM -> jawaban -> kanal
+pengguna -> Telegram Bot (BotFather) -> adapter bot -> backend API
+    -> pengelola percakapan/prompt -> local LLM -> jawaban -> Telegram
 ```
 
 ### 2.1 Pemisahan tanggung jawab
 
-- Antarmuka: menangani protokol WhatsApp/Telegram dan format pesan.
+- Antarmuka: menangani protokol Telegram Bot API dan format pesan.
 - Backend: menangani validasi input, konteks percakapan, routing, dan integrasi model.
 - Model: menghasilkan respons edukatif sesuai gaya dan batasan proyek.
 - Data: dataset dan sumber pengetahuan dipisahkan dari logika kanal.
@@ -61,17 +61,17 @@ Pemisahan ini bertujuan agar perubahan kanal tidak mengubah model atau logika in
 
 ## 3. Komponen Inti
 
-### 3.1 Adapter kanal
+### 3.1 Adapter kanal Telegram
 
 Fungsi:
-- Menerima pesan masuk.
-- Menyatukan format pesan dari kanal berbeda.
-- Mengirim balasan dalam format yang diminta kanal.
-- Menangani idempotency dasar dan penyamaan identitas percakapan bila ada.
+- Menerima pesan masuk dari Telegram Bot API.
+- Menyatukan format pesan menjadi kontrak backend `/chat`.
+- Mengirim balasan ke chat Telegram.
+- Menangani perintah `/start`, `/reset`, idempotency dasar, dan identitas percakapan bila ada.
 
 Saran penyajian awal:
-- Antarmuka teks sederhana dari webhook atau handler yang seragam.
-- Satu titik masuk untuk logika chatbot, bukan duplikasi logika per kanal.
+- Adapter bot terpisah (misalnya `python-telegram-bot`) dengan long polling untuk demo lokal.
+- Satu titik masuk ke backend FastAPI `/chat`, bukan duplikasi logika chatbot.
 
 ### 3.2 Backend API
 
@@ -202,22 +202,26 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 1. Gabungkan adapter QLoRA ke base model → bobot penuh.
 2. Ekspor ke GGUF (llama.cpp).
 3. Daftarkan ke Ollama (`ollama create`), jalankan lewat runtime lokal.
-4. Sediakan endpoint API lokal untuk antarmuka.
+4. Sediakan endpoint API lokal (FastAPI `/chat`) untuk adapter bot Telegram.
 
 **Kuantisasi demo:** q4_K_M untuk demo; lakukan evaluasi kecil untuk membandingkan dengan versi fp16 pada test case sama.
 
 **Backend:** FastAPI (atau sepadan) dengan satu endpoint `/chat`:
 - Menerima teks, memanggil model lokal, mengembalikan jawaban.
 - Rate limit, sanitasi input, fallback "belum tersedia / perlu verifikasi" sesuai `AI_RULES.md`.
-- Adapter kanal **terpisah** dari logika chatbot — perubahan kanal tidak mengubah model atau logika inti.
+- Adapter bot Telegram **terpisah** dari logika chatbot — perubahan kanal tidak mengubah model atau logika inti.
 
 ---
 
-## 8. WhatsApp / Telegram
+## 8. Telegram Bot (BotFather)
 
-- **Kanal utama: WhatsApp Cloud API** (Meta Business). Butuh webhook HTTPS publik; pengembangan lokal bisa pakai ngrok; production perlu domain & verifikasi.
-- **Alternatif: Telegram** bila WA terkendala atau tim menyetujui; bot resmi (BotFather) menghubungi **core inference yang sama**. Jangan menggandakan logika chatbot.
-- **Pengingat tugas:** integrasi WA/Telegram adalah antarmuka & integrasi **lanjutan** setelah demo lokal stabil & persetujuan tim (rujukan `TEAM_TASKS.md` `M3-T04`, bagian "Deployment & Integration Specialist"). Demo pokok tugas tetap model lokal + evaluasi, bukan bot yang jalan duluan.
+- **Kanal final: Telegram Bot** yang dibuat melalui **@BotFather** (`/newbot`). WhatsApp Cloud API tidak digunakan pada scope final.
+- **Token bot** hanya disimpan di `.env` lokal/secret environment, tidak ditulis di notebook, log, atau Git. Verifikasi token dengan `getMe` tanpa mencetak nilainya.
+- **Mode koneksi:** long polling untuk demo lokal (tidak memerlukan webhook HTTPS publik); webhook hanya jika demo dipublikasikan dan membutuhkan HTTPS.
+- **Alur:** Telegram Bot API -> adapter bot -> backend FastAPI `/chat` -> Ollama (model GGUF) -> balasan ke Telegram. Jangan menggandakan logika chatbot.
+- **Perintah dasar:** `/start` untuk sambutan, `/reset` untuk menghapus konteks percakapan, dan pesan teks bebas untuk pertanyaan.
+- **Batasan:** bot hanya aktif saat host, backend, dan Ollama berjalan; tangani input kosong, error koneksi, timeout, dan rate limit; jangan menyimpan isi percakapan melebihi kebutuhan demo.
+- **Pengingat tugas:** integrasi Telegram adalah bagian final deployment (`M3-T04`) setelah demo lokal stabil; bot tidak menggantikan bukti teknis fine-tuning dan evaluasi model.
 
 ---
 
@@ -268,7 +272,7 @@ Metode evaluasi:
 - Tidak menyimpan token, password, API key, atau data rahasia di notebook, log, atau Git.
 - Identitas anggota untuk log sesi disimpan di file konfigurasi lokal yang tidak di-commit.
 - Tidak ada PII dalam log.
-- Webhook verify token wajib.
+- Token bot Telegram wajib disimpan sebagai secret; jika memakai webhook, verifikasi secret token wajib.
 - Dialog pengguna tidak digunakan sembarangan; penanganan log direncanakan sesuai kebijakan tim dan ketentuan kanal.
 - Backend menghindari paparan kerentanan umum pada webhook dan handler input.
 
@@ -277,7 +281,7 @@ Metode evaluasi:
 ## 12. Aspek Pendukung Wajib
 
 - **RAG (LlamaIndex):** bukan syarat awal. Pertimbangkan setelah model jalan & dievaluasi — informasi politik mudah berubah.
-- **Dokumentasi & replikasi:** lock versi library; script ekstraksi, export GGUF, command Ollama; diagram arsitektur; error handling; screenshot; kuantitas data — berkontribusi pada rubrik "Kualitas & Struktur Dokumen Tutorial" (25%).
+- **Dokumentasi & replikasi:** lock versi library; script ekstraksi, export GGUF, command Ollama, konfigurasi bot Telegram (tanpa token); diagram arsitektur; error handling; screenshot; kuantitas data — berkontribusi pada rubrik "Kualitas & Struktur Dokumen Tutorial" (25%).
 - **Hardware & environment:** inventaris perangkat anggota; catat tier GPU Colab/Kaggle yang dipakai; pemantauan OOM; pin versi.
 
 ---
@@ -285,7 +289,7 @@ Metode evaluasi:
 ## 13. Batasan Teknis
 
 - Fokus awal adalah bukti teknik dataset dan fine-tuning lokal, bukan integrasi produk lengkap.
-- WhatsApp dan Telegram adalah kanal antarmuka, bukan komponen inti pembuktian model.
+- Telegram adalah kanal antarmuka, bukan komponen inti pembuktian model.
 - Fine-tuning diprioritaskan untuk gaya respons dan kemampuan edukasi pada domain terpilih.
 - Informasi yang sering berubah lebih cocok ditangani melalui RAG atau pembaruan sumber, bukan hanya melalui model statis.
 - Detail hak cipta dataset dan status dokumen resmi harus diverifikasi sebelum digunakan.
@@ -301,6 +305,6 @@ Eksekusi tetap melalui siklus Sub-issue sesuai `AGENTS.md` dan `TEAM_TASKS.md`:
 3. Fine-tuning QLoRA (`M2-T03`) dengan konfigurasi bagian 5.
 4. Evaluasi base vs fine-tuned (`M4-T02`, `M4-T03`).
 5. Deployment lokal Ollama + GGUF + backend (`M3-T01`–`M3-T03`).
-6. Opsional kanal WhatsApp/Telegram (`M3-T04`) setelah demo lokal stabil & persetujuan tim.
+6. Integrasi Telegram Bot (BotFather) (`M3-T04`) setelah demo lokal stabil; kanal ini adalah demo produk final.
 
 Setiap Sub-issue tetap mengikuti siklus Planning → persetujuan → Execution sesuai `AGENTS.md`.
