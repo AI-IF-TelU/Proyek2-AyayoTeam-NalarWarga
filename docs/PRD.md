@@ -1,7 +1,7 @@
 # PRODUCT REQUIREMENTS DOCUMENT — NALAR WARGA
 
 **Status:** final  
-**Revisi terakhir:** November 2026  
+**Revisi terakhir:** November 2026 — kanal final Telegram Bot via @BotFather  
 **Pemilik dokumen:** Tim Nalar Warga  
 
 ## 1. Purpose
@@ -25,7 +25,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 - Chatbot edukasi berbahasa Indonesia.
 - Penjelasan konseptual dan prosesual pada empat modul utama: dasar politik dan pemerintahan, kebijakan publik dan anggaran, pemilu dan literasi pemilih, serta partisipasi dan pengawasan publik.
 - Kemampuan literasi informasi lintas modul: memeriksa sumber, tanggal, konteks, fakta, opini, dan informasi menyesatkan.
-- Respons yang bisa disampaikan lewat kanal teks: **WhatsApp Cloud API** (utama) dan **Telegram** (alternatif bila WA terkendala).
+- Respons yang disampaikan melalui kanal teks **Telegram Bot** yang dibuat via **@BotFather**; WhatsApp Cloud API tidak termasuk scope final.
 - Backend yang memisahkan logika chatbot dari kanal antarmuka.
 - Model lokal hasil fine-tuning (**Qwen2.5-3B-Instruct**, **QLoRA via Unsloth**) sebagai komponen inti, dengan opsi retrieval/RAG (**LlamaIndex**) sebagai pengembangan lanjutan.
 
@@ -34,6 +34,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 - Rekomendasi partai politik atau kandidat.
 - Arbitrase isi peraturan, angka anggaran, jabatan, atau rekam jejak pejabat tanpa sumber.
 - Penggantian bimbingan hukum resmi atau konsultasi terverifikasi.
+- Integrasi WhatsApp Cloud API; kanal final menggunakan Telegram Bot.
 
 ## 5. Functional requirements
 
@@ -55,11 +56,11 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 
 ### 5.3 Kanal dan arsitektur
 
-1. Kanal utama: **WhatsApp Cloud API**.
-2. Kanal alternatif: **Telegram** (bila WA terkendala atau tim menyetujui kanal ganda).
-3. Backend: API yang menerima webhook/permintaan dari kanal, mengelola percakapan, dan memanggil Local LLM atau komponen pendukung.
-4. Model: **Qwen2.5-3B-Instruct** (QLoRA via Unsloth) yang dijalankan lewat runtime lokal **Ollama** memakai **GGUF** terkuantisasi.
-5. Pemisahan: antarmuka kanal dan logika chatbot dipisahkan sehingga pergantian kanal tidak mengubah model atau logika inti.
+1. Kanal: **Telegram Bot** yang dibuat melalui **@BotFather** (`/newbot`).
+2. Backend: API **FastAPI** dengan endpoint `/chat` yang menerima permintaan dari adapter Telegram, mengelola percakapan, dan memanggil Local LLM atau komponen pendukung.
+3. Model: **Qwen2.5-3B-Instruct** (QLoRA via Unsloth) yang dijalankan lewat runtime lokal **Ollama** memakai **GGUF** terkuantisasi.
+4. Adapter bot Telegram menangani perintah `/start` dan `/reset`, validasi pesan, error/timeout, serta menyimpan token bot sebagai secret lokal (`.env`), bukan di notebook atau log.
+5. Pemisahan: antarmuka Telegram dan logika chatbot dipisahkan sehingga perubahan adapter tidak mengubah model atau logika inti.
 
 ### 5.4 Data dan pengetahuan
 

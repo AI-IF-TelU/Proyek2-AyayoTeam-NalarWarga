@@ -26,11 +26,13 @@ Repository ini menyiapkan satu notebook utama sebagai tutorial end-to-end proyek
 | Fine-tuning | Unsloth + QLoRA (4-bit NF4 + adapter LoRA) |
 | Inference & deployment | Ollama + model GGUF terkuantisasi |
 | Knowledge retrieval (RAG) | LlamaIndex |
-| Kanal | WhatsApp Cloud API (utama); Telegram (alternatif bila WA terkendala) |
+| Kanal | Telegram Bot via @BotFather (final) |
 | Visualisasi | Grafik (matplotlib) dan catatan hasil langsung di notebook |
 | Target dataset | Satu JSONL hasil kurasi, 300–500 pasangan QA tervalidasi (4 modul + literasi informasi) |
 
 Detail dan alasan: `docs/TECH_STACK.md`.
+
+Kanal demo final adalah **Telegram Bot** yang dibuat melalui **@BotFather**. Token bot hanya disimpan di `.env` lokal/secret environment dan tidak boleh ditulis di notebook, log, atau Git.
 
 ## Proses penulisan bersama
 

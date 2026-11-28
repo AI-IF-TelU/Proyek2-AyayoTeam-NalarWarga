@@ -31,11 +31,11 @@ Contoh pertanyaan pengguna:
 
 ### Kanal penggunaan
 
-1. **WhatsApp:** kanal utama yang direncanakan karena umum digunakan masyarakat. Integrasi menggunakan WhatsApp Business Platform/Cloud API.
-2. **Telegram:** kanal alternatif apabila integrasi WhatsApp terkendala.
-3. **Backend dan model:** kedua kanal diarahkan ke backend yang sama sehingga pergantian kanal tidak mengubah model, dataset, atau logika chatbot.
+1. **Telegram Bot:** kanal final untuk demo chatbot, dibuat melalui **@BotFather** (`/newbot`).
+2. **Backend dan model:** adapter bot Telegram diarahkan ke backend FastAPI `/chat` yang sama sehingga kanal tidak mengubah model, dataset, atau logika chatbot.
+3. **Token:** token bot hanya disimpan di `.env` lokal/secret environment, tidak ditulis di notebook, log, atau Git.
 
-Integrasi WhatsApp/Telegram adalah lapisan antarmuka. Fokus inti tugas tetap pada dataset, fine-tuning Local LLM, evaluasi, dan demonstrasi deployment lokal.
+Integrasi Telegram adalah lapisan antarmuka. Fokus inti tugas tetap pada dataset, fine-tuning Local LLM, evaluasi, dan demonstrasi deployment lokal. WhatsApp Cloud API tidak termasuk scope final.
 
 ## 3. Fokus Domain yang Dipilih
 
@@ -63,17 +63,17 @@ Cakupan proyek tidak dibuat sebagai ensiklopedia yang membahas semua isu politik
 
 ```text
 Pengguna
-  | WhatsApp (utama) / Telegram (alternatif)
+  | Telegram Bot (dibuat via @BotFather)
   v
-Adapter kanal / Webhook
+Adapter bot Telegram (long polling untuk demo lokal / webhook opsional)
   v
-Backend API (Python, misalnya FastAPI)
+Backend API (Python/FastAPI, endpoint /chat)
   v
 Pengelola percakapan dan prompt
   v
 Local LLM hasil fine-tuning (dijalankan melalui Ollama setelah diekspor ke GGUF)
   v
-Jawaban dikirim kembali ke kanal pengguna
+Jawaban dikirim kembali ke Telegram
 ```
 
 Alur pengembangan model:
@@ -213,7 +213,7 @@ Struktur notebook yang disarankan:
 10. **Evaluation:** membandingkan model dasar dan model fine-tuned pada test set yang sama.
 11. **Local deployment:** ekspor ke GGUF dan menjalankan model melalui Ollama.
 
-Integrasi WhatsApp/Telegram dan backend dapat dibuat pada tahap setelah model lokal berhasil diuji. Buat adapter kanal terpisah agar logika model tidak bergantung pada platform pesan.
+Integrasi Telegram Bot dan backend dapat dibuat pada tahap setelah model lokal berhasil diuji. Buat adapter bot terpisah agar logika model tidak bergantung pada platform pesan.
 
 ### Evaluasi minimum
 
@@ -234,7 +234,7 @@ Pembagian kerja empat orang dapat mengikuti peran dalam panduan:
 - Deployment & Integration Specialist: runtime lokal, backend, dan integrasi kanal.
 - Technical Writer & QA Engineer: evaluasi output, pengujian, dan dokumentasi tutorial.
 
-**Prioritas proyek:** buktikan lebih dahulu bahwa dataset dan fine-tuning menghasilkan peningkatan yang dapat diuji. Chatbot WhatsApp/Telegram merupakan antarmuka produk, tetapi tidak menggantikan bukti teknis fine-tuning Local LLM yang diminta dalam tugas.
+**Prioritas proyek:** buktikan lebih dahulu bahwa dataset dan fine-tuning menghasilkan peningkatan yang dapat diuji. Chatbot Telegram merupakan antarmuka produk, tetapi tidak menggantikan bukti teknis fine-tuning Local LLM yang diminta dalam tugas.
 
 ## 10. Keputusan Proyek Saat Ini
 
@@ -243,7 +243,7 @@ Pembagian kerja empat orang dapat mengikuti peran dalam panduan:
 - **Domain inti:** empat modul literasi politik pada Bagian 3, dengan literasi informasi sebagai kemampuan lintas modul.
 - **Model:** Qwen2.5-3B-Instruct yang di-fine-tuning dengan QLoRA (Unsloth); dipilih setelah mempertimbangkan bahasa, ukuran, lisensi, dan kapasitas komputasi.
 - **Runtime lokal:** Ollama (model diekspor ke GGUF terkuantisasi).
-- **Kanal:** WhatsApp utama, Telegram alternatif.
+- **Kanal:** Telegram Bot via @BotFather (final).
 - **Dataset:** gabungan dataset publik yang lolos pemeriksaan, dokumen resmi, dan QA custom tervalidasi.
 - **Scraping/crawling:** terbatas dan selektif; bukan pekerjaan inti.
 - **Artefak awal:** notebook pipeline dataset dan file JSONL hasil kurasi.
