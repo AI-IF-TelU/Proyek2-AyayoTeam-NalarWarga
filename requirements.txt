@@ -17,3 +17,13 @@ numpy
 # - RAG         : LlamaIndex
 # Dependensi training/RAG (unsloth, llama-index, dsb.) dipasang pada tahap
 # environment/fine-tuning yang sesuai — jangan pasang bobot model di sini.
+
+# PDF extraction pipeline dataset (M1)
+pymupdf
+
+# Web QA extraction (M1, snapshot resmi)
+beautifulsoup4
+
+# OCR PDF hasil pindai (M1, UU 7/2017)
+pytesseract
+Pillow

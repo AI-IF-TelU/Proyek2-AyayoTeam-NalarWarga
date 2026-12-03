@@ -1,86 +1,110 @@
 # DATASET CARD — NALAR WARGA
 
-**Status dokumentasi:** keputusan dataset final — sumber, format, dan metode kurasi sudah disepakati tim.
+**Status dokumentasi:** dataset v3 (build 2026-12-03) — 423 pasangan QA; target ukuran 300–500 **tercapai**, tetapi dataset **belum final**: `human_reviewed=false` pada seluruh baris dan adapter M2 yang ada masih hasil training pada pilot lama.
 **Tujuan kartu dataset:** mencatat kelahiran dataset secara terstruktur.
 
 ## 1. Ringkasan
 
-Dataset **Nalar Warga** adalah satu file **JSONL hasil kurasi berisi 300–500 pasangan QA tervalidasi** berbahasa Indonesia untuk edukasi literasi politik. Saat ini (2026-11-25) dataset berada pada tahap **pilot** dengan 20 pasangan QA (Modul 1 dan 3 saja); target 300–500 pasangan QA seluruh 4 modul masih dalam pengayaan dan belum tercapai. Tidak ditambahkan data sintetis. Setiap baris menyimpan metadata sumber: `topic`, `source_title`, `source_url`, `access_date`.
+Dataset **Nalar Warga** adalah satu file **JSONL hasil kurasi berisi 300–500 pasangan QA tervalidasi** berbahasa Indonesia untuk edukasi literasi politik. Revisi 2026-12-03 (dataset v3) berisi **423 pasangan QA** yang mencakup keempat modul. Seluruh baris lolos **validasi otomatis** (skema, duplikasi, chat template, provenance, kebocoran split), tetapi **belum ada review manusia** (`human_reviewed=false` untuk semua baris). Tidak ditambahkan data sintetis. Setiap baris menyimpan metadata sumber: `topic`, `source_title`, `source_url`, `access_date`, serta `messages` (system/user/assistant).
 
-### 1.1 Statistik Dataset Aktual (2026-11-25)
+### 1.1 Statistik Dataset Aktual (revisi 2026-12-03)
 
 | Split | Jumlah item |
 |---|---|
-| train | 16 |
-| validation | 2 |
-| test | 2 |
-| **Total** | **20** |
+| train | 336 |
+| validation | 39 |
+| test | 48 |
+| **Total** | **423** |
 
-Distribusi per `module_id` (seluruh dataset):
-- Modul 1 (Dasar politik dan pemerintahan): 7
-- Modul 2 (Kebijakan publik dan anggaran): 0
-- Modul 3 (Pemilu dan literasi pemilih): 13
-- Modul 4 (Partisipasi dan pengawasan publik): 0
+Distribusi modul total: **Modul 1 = 143, Modul 2 = 138, Modul 3 = 107, Modul 4 = 35**.
 
-Strategi split: rasio 80/10/10, `random_seed`=42, pengelompokan oleh `source_chunk_id` (mencegah kebocoran variasi pertanyaan lintas split), stratifikasi best-effort oleh `module_id` + `topic`. Konfigurasi tersimpan di `data/interim/split_config.json`.
+- Topik unik: **340**.
+- Baris `time_sensitive`: **37**.
+- Grup (`source_chunk_id`): **381**; grup yang melintasi split: **0**.
 
-**Keterbatasan (dicatat, tidak difabsirkan):** target 300–500 pasangan QA belum tercapai (pilot 20 baris); Modul 2 dan Modul 4 kosong; split validation dan test sangat kecil (n=2 masing-masing), statistik tidak representatif. Tidak ditambahkan data sintetis (AGENTS.md §8.2, DATASET_CARD §6). Perlu penambahan QA dari Modul 2 & 4 sebelum mencapai target.
+Strategi split: target rasio 80/10/10, `random_seed`=42, pengelompokan oleh `source_chunk_id` (mencegah kebocoran variasi pertanyaan lintas split), stratifikasi per `module_id`. Hasil aktual **336/39/48** = 79,43% / 9,22% / 11,35%. Konfigurasi split: 80/10/10, seed 42, group key `source_chunk_id`; hasil tervalidasi 0 grup lintas split pada `data/processed/*.jsonl`.
+
+**Keterbatasan (dicatat, tidak difabsirkan):** tidak ada baris `human_reviewed=true`; 4 baris berstatus `flagged` (419 `valid`) dan menunggu review manusia. Dataset belum boleh diklaim final atau dipakai untuk klaim evaluasi model sampai review manusia dan retraining selesai. Tidak ditambahkan data sintetis (AGENTS.md §4, DATASET_CARD §6).
 
 ### 1.2 Catatan Pembersihan (Cleaning)
 
-Sumber: `outputs/laporan_cleaning.md`, `outputs/laporan_dedup.md`, `data/interim/catatan_cleaning.md`, `data/interim/catatan_dedup.md`.
+Sumber: `data/processed/*.jsonl` dan `data/processed/*.csv` (dataset final), `data/interim/ocr/*.txt` (teks OCR).
 
-Aturan cleaning (`data/interim/cleaning_rules.py`):
-1. `normalize_utf8`: encode/decode UTF-8 dengan error replacement.
-2. `fix_broken_whitespace`: gabung kata terpecah per karakter (heuristik ≥3 huruf berurutan), normalisasi spasi/newline.
-3. `remove_pdf_boilerplate`: hapus header/footer KPU (jdih.kpu.go.id, lawang pinter, KPU Kota Bogor, nomor halaman).
-4. `clean_legal_reasoning_from_parquet`: baca parquet langsung, normalisasi UTF-8 (kecuali `messages`), validasi `messages`, serialisasi ke JSON untuk CSV.
+**Sumber dan provenance (dataset v3, akses 2026-11-25 s.d. 2026-12-03):**
+- **14 PDF sumber**: 10 PDF peraturan yang sudah dipakai sejak v2 (UU 23/2014, UU 1/2022, UU 17/2003, UU 1/2004, UU 25/2004, Permendagri 86/2017, UU 6/2014, UU 14/2008, PP 61/2010, UU 15/2011), ditambah **UUD 1945**, **UU 7/2017**, **UU 2/2011**, dan **UU 2/2008**. Semua sudah di-OCR; **PDF asli dihapus** setelah OCR agar tidak menyimpan duplikat 30 MB. Teks aktif ada di `data/interim/ocr/<stem>.txt`; URL sumber tetap ada di metadata `source_url` tiap baris dataset.
+- **1 PDF Buku Pintar Pemilu dan Demokrasi (KPU)** — 38 halaman diekstrak; PDF asli dihapus setelah OCR, teks OCR tetap ada dan pipeline buku memakai `buku_pintar_cleaned.txt` + `source_chunks.jsonl`.
+- **20 snapshot HTML** halaman resmi: KPU 5, DPR RI 9, Bawaslu RI 3, BPIP 2, JDIH BPK 4.
+- **2 file parquet** Indonesian Legal Reasoning & Instruction QA (CC BY 4.0) diunduh dan tercatat di provenance, tetapi **tidak menghasilkan baris** pada dataset v3.
+- Metadata provenance per baris dataset: `source_title`, `source_url`, `access_date`. File mentah dan file provenance terpisah sudah dihapus setelah dataset dibekukan; URL sumber tetap tersimpan di setiap baris.
+
+**OCR seluruh PDF:** semua **15 PDF** (14 sumber hukum + Buku Pintar) diekstrak ke teks OCR di `data/interim/ocr/*.txt`: total **1.494 halaman** dan **1.991.505 karakter**. UU 7/2017 memakai 300 DPI, 14 PDF lainnya 200 DPI; manifest OCR mencatat 14 file baru ditambah hasil UU 7/2017 yang sudah ada. Pipeline memakai teks OCR untuk **14 sumber hukum**, sedangkan Buku Pintar tetap memakai chunk tervalidasi (berkas OCR-nya tetap tersedia). **Semua PDF dan HTML asli sudah dihapus pada 2026-12-03**; yang tersisa adalah 15 berkas OCR `.txt` dan dataset final CSV/JSONL.
+
+**UU 7/2017:** 150 halaman diekstrak via Tesseract 5.4 + `ind.traineddata`, 300 DPI, `psm` 6, 4 worker; output `data/interim/ocr/uu7_2017_pemilu.txt`. Baris dengan artefak OCR ditolak saat validasi.
+
+Aturan cleaning yang diterapkan pada pipeline (script sudah dihapus setelah dataset dibekukan):
+1. Unicode UTF-8 dinormalisasi.
+2. Whitespace dan baris PDF/OCR dirapikan.
+3. Header/footer PDF dan page marker OCR dihapus.
+4. Parquet Legal Reasoning tidak dipakai pada dataset final.
 
 Keputusan missing values: kolom `messages` (kritis untuk chat template) → hapus baris jika kosong/NaN atau struktur tidak valid. Kolom lain: missing value dicatat, baris tidak dihapus.
 
-Hasil ekstraksi (`data/interim/catatan_ekstraksi.md`):
-- `2021kpt290.pdf`: GAGAL — bukan PDF valid (magic bytes tidak cocok), dilewati, isi tidak ditebak.
-- `Buku_Pintar_Pemilu_dan_Demokrasi.pdf`: BERHASIL — 38 halaman diekstrak.
-- `indonesian_legal_reasoning_train.parquet`: BERHASIL — 4500 baris, 11 kolom.
-- `indonesian_legal_reasoning_test.parquet`: BERHASIL — 500 baris, 11 kolom.
+**Corong build dataset v3** (build 2026-12-03):
+- Kandidat hasil ekstraksi PDF + Buku Pintar + web: **545 baris**.
+- Gagal validasi otomatis: **43 baris** → **502 baris** masuk deduplikasi (`dedup.input`).
+- Duplikat pertanyaan exact: **75 baris**; near-duplicate (Jaccard ≥ 0,9): **4 baris**.
+- Baris final: **423 baris** (train 336 / validation 39 / test 48).
 
-Hasil pembersihan:
-- `buku_pintar`: 36.911 → 36.128 karakter (reduksi 2,1%).
-- `legal_train`: 4500 baris, 0 baris dihapus.
-- `legal_test`: 500 baris, 0 baris dihapus.
+Contoh baris yang ditolak: jawaban terpotong tanpa tanda akhir (mis. "Apa yang dimaksud dengan Kebutuhan fiskal Daerah?", "Apa kewajiban Pemerintah Daerah menurut UU 23/2014?") dan artefak OCR/boilerplate dari UU 7/2017 (mis. "Apa tugas KPU menurut UU 7/2017?", "Apa kewenangan KPU Kabupaten/Kota menurut UU 7/2017?").
 
-Hasil deduplikasi dan filter cakupan (`data/interim/catatan_dedup.md`):
-- Sebelum filter: 5026 item.
-- Sesudah filter: 1110 item.
-- Exact duplicate (hash SHA-256): 3666 item dihapus.
-- Near-duplicate (cosine ≥ 0,9): 245 item dihapus.
-- Di luar 4 modul + literasi informasi: 400 item ditandai/dihapus.
+**Metode generasi baris final:**
 
-Kriteria penghapusan terdokumentasi: exact hash duplicate, near-duplicate cosine ≥ 0,9, konten di luar 4 modul + literasi informasi.
+| Metode | Baris |
+|---|---|
+| `template-definisi` | 275 |
+| `extractive-web` | 47 |
+| `template-fakta` | 38 |
+| `extractive-book-v2` | 37 |
+| `template-buku-pintar-v1` | 20 |
+| `template-komposisi` | 6 |
 
-### 1.3 Hasil Validasi Manusia
+Sumber terbesar: UU 23/2014 69 baris, UU 1/2022 67, Buku Pintar KPU 57, UU 7/2017 41, Permendagri 86/2017 27, UU 6/2014 25. Daftar lengkap **25 judul sumber** tercatat di `source_title` tiap baris.
 
-Sumber: `outputs/laporan_validasi_kualitas.md`, `outputs/laporan_validasi_isi.md`.
+Kriteria penghapusan terdokumentasi: validasi skema/panjang jawaban, exact duplicate (kunci pertanyaan ternormalisasi), near-duplicate Jaccard ≥ 0,9 dalam modul yang sama.
 
-- Total baris QA final yang divalidasi isinya: 20 (train 16, validation 2, test 2).
-- Status valid: 16; flagged (perlu review/perbaikan): 4.
-- Duplikasi exact question: 0 baris; pasang near-duplicate: 0.
-- Distribusi `module_id`: Modul 1 = 7, Modul 3 = 13.
-- Validasi manusia (`human_reviewed`): **belum dilakukan pada seluruh 20 baris** (semua `human_reviewed=false`); review manual masih menunggu eksekusi (`outputs/laporan_validasi_isi.md` §6).
-- 4 baris flagged: 3× `potensi_bias_partisan`, 1× `pertanyaan_potensial_ambigu`. Fakta/angka cocok dengan sumber (heuristik).
-- Target 300–500 pasangan QA: **belum tercapai** (pilot 20 baris, hanya Modul 1 & 3). Perlu penambahan QA dari Modul 2 & 4. Tidak dibuat data sintetis (AGENTS.md §8.2, DATASET_CARD §6).
-- 4 sumber dalam `data/raw/provenance.csv` memiliki metadata lengkap; `data/raw/2021kpt290.pdf` rusak dan tidak ada konten yang divalidasi dari sumber ini.
-- Potensi bias sumber: resmi (KPU), domain hukum (Indonesian Legal Reasoning QA), periode (beberapa dokumen dari 2021), bahasa (hanya Bahasa Indonesia).
+### 1.3 Hasil Validasi dan Status Review Manusia
 
-Handoff: dataset final tersimpa di `data/processed/{train,validation,test}.jsonl`; Anggota 2 dapat memuat dataset tanpa error (diverifikasi pada M1-T04-S04).
+Sumber: audit langsung pada `data/processed/*.jsonl` dan `data/processed/*.csv`.
+
+**Validasi otomatis dataset v3 — status PASS (2026-12-03):**
+- Total item 423; `messages` hadir di 423/423 baris; field target tidak ada yang hilang; urutan role salah 0; konten kosong 0.
+- Duplikat pertanyaan 0; grup melintasi split 0; `source_url` yang tidak ada di provenance 0.
+- Uji render chat template Qwen2.5 pada sampel tiap split: OK (panjang render train/validation/test = 705/731/817 karakter).
+- Distribusi `validation_status`: **419 `valid`, 4 `flagged`**.
+- Tokenisasi `max_seq_length=2048`: train 336 baris 162–398 token (mean 209,36), validation 39 baris 168–408 (211,44), test 48 baris 169–386 (214,15); **0 baris ter-truncated** di ketiga split. Label masking diverifikasi pada sampel: token prompt seluruhnya `-100`, token assistant ikut dihitung loss.
+
+**Status review manusia:**
+- `human_reviewed`: **belum dilakukan pada seluruh 423 baris** (semua `human_reviewed=false`); audit otomatis bukan pengganti review manusia.
+- 4 baris `flagged` menunggu review/perbaikan; baris lain baru lolos validasi otomatis.
+- 43 baris ditolak saat build (jawaban terpotong dan artefak OCR/boilerplate); tidak diekspor.
+
+**Keterbatasan yang dicatat:**
+- UU 15/2011 telah diubah oleh UU 7/2017; baris dari sumber yang statusnya berubah ditandai `catatan_berbatasan` dan/atau `time_sensitive` (total 37 baris `time_sensitive`).
+- Sebagian jawaban masih berupa kutipan definisi hukum dan belum sepenuhnya disederhanakan untuk pembaca awam.
+- Angka, masa jabatan, dan struktur lembaga dapat berubah; baris terkait ditandai `time_sensitive`.
+- Tidak ada data sintetis dan tidak ada sumber di luar `docs/DATASET_CARD.md` §2.
+- Status lisensi/hak penggunaan seluruh sumber belum final (lihat §9).
+
+**Handoff ke Anggota 2 (M2):** audit kesiapan dataset pada 423 baris **PASS** dan pipeline tokenization berhasil memuat 336/39/48 tanpa truncation. Konfigurasi training yang dihitung dari train 336 baris (batch 4, 3 epoch) menghasilkan **252 langkah**. **Catatan penting:** adapter M2 yang ada dilatih pada **pilot lama 20 baris** (train=16/val=2), bukan pada dataset v3; adapter tersebut **wajib dilatih ulang** sebelum dipakai untuk klaim evaluasi. Training pada dataset v3 **belum dijalankan** di mesin ini (torch CPU-only).
 
 ## 2. Sumber yang disepakati
 
 | Sumber | Status | Catatan |
 |---|---|---|
-| Dokumen & data resmi: KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD | Bahan utama QA custom 4 modul | Periksa hak penggunaan/status dokumen saat eksekusi |
+| Dokumen & data resmi: KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD | Bahan utama QA custom 4 modul | **Dipakai pada dataset v3:** 14 PDF peraturan (10 PDF JDIH BPK + UUD 1945 + UU 7/2017 + UU 2/2011 + UU 2/2008), Buku Pintar Pemilu dan Demokrasi (KPU), dan 20 snapshot web resmi (KPU, DPR, Bawaslu, BPIP, JDIH BPK). SIKD-APBD belum diunduh. Periksa hak penggunaan/status dokumen |
+| UUD 1945, UU 7/2017, UU 2/2011, UU 2/2008 | **Dipakai pada dataset v3** | Empat PDF hukum yang ditambahkan pada v3. Seluruh sumber hukum diekstrak via OCR; UU 7/2017 (150 halaman) memakai 300 DPI, lainnya 200 DPI. UU 2/2011 adalah perubahan atas UU 2/2008 tentang Partai Politik, sehingga baris terkait perlu dibaca berpasangan |
 | IndoMMLU (subtask Civics/PKN) — https://huggingface.co/datasets/indolem/IndoMMLU | **Tunda** | Isu lisensi MIT vs CC BY-NC-SA harus diklarifikasi dulu |
-| Indonesian Legal Reasoning & Instruction QA (CC BY 4.0) — https://huggingface.co/datasets/DahonoLabs/Indonesian-Legal-Reasoning-QA | Pendukung | Hanya bagian aturan/hukum yang relevan & tervalidasi |
+| Indonesian Legal Reasoning & Instruction QA (CC BY 4.0) — https://huggingface.co/datasets/DahonoLabs/Indonesian-Legal-Reasoning-QA | Tidak dipakai di dataset final | Parquet sudah dihapus; dataset final tidak memakai barisnya |
 | Indonesian Political News (Cleaned) | **Bukan inti** | Korpus berita, bukan instruksi-jawaban; cadangan bila kebutuhan jelas dan hak penggunaan selesai |
 
 ## 3. Skema baris JSONL (target)
@@ -104,6 +128,15 @@ Setiap baris minimal memuat:
 ```
 
 Format mengikuti chat template **Qwen2.5-3B-Instruct** (`system + user + assistant`), siap untuk pipeline **Unsloth + QLoRA**. Struktur multi-turn minimal; fokus awal single-turn edukatif.
+
+**Status implementasi 2026-12-03:** seluruh **423 baris** di `data/processed/*.jsonl` sudah memuat `messages` dengan urutan `system → user → assistant`; audit menemukan 0 field target hilang. Field tambahan yang ada di tiap baris: `id`, `question`, `answer`, `source_chunk_id`, `generation_method`, `validation_status`, `time_sensitive`, `catatan_berbatasan`. Field datar `question`/`answer` dipertahankan agar pipeline M2 yang sudah dieksekusi tetap dapat memuat dataset; jangan menghapusnya tanpa memperbarui notebook Bagian 3.
+
+### 3.1 Mengapa JSONL, bukan CSV
+
+- **Struktur bersarang.** `messages` adalah array objek `{role, content}`. Di CSV, seluruh array harus diserialisasi ke satu sel dengan escaping tanda kutip, koma, dan newline — rapuh serta menyulitkan validasi skema.
+- **Unicode dan teks hukum.** Bahasa Indonesia, tanda kutip, dan karakter khusus tersimpan sebagai teks UTF-8 apa adanya tanpa aturan escaping kolom.
+- **Satu baris = satu record.** File dapat dibaca/ditulis per baris (streaming) dan diperiksa sebagian tanpa memuat seluruh dataset.
+- **Kompatibel dengan pipeline.** Format langsung dimuat oleh Hugging Face `datasets` dan pipeline Unsloth/QLoRA tanpa langkah konversi tambahan.
 
 ## 4. Jenis konten yang diperlukan
 

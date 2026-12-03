@@ -25,7 +25,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 - Chatbot edukasi berbahasa Indonesia.
 - Penjelasan konseptual dan prosesual pada empat modul utama: dasar politik dan pemerintahan, kebijakan publik dan anggaran, pemilu dan literasi pemilih, serta partisipasi dan pengawasan publik.
 - Kemampuan literasi informasi lintas modul: memeriksa sumber, tanggal, konteks, fakta, opini, dan informasi menyesatkan.
-- Respons yang disampaikan melalui kanal teks **Telegram Bot** yang dibuat via **@BotFather**; WhatsApp Cloud API tidak termasuk scope final.
+- Respons yang disampaikan melalui kanal teks **Telegram Bot** yang dibuat via **@BotFather**; Telegram Bot via @BotFather adalah kanal final.
 - Backend yang memisahkan logika chatbot dari kanal antarmuka.
 - Model lokal hasil fine-tuning (**Qwen2.5-3B-Instruct**, **QLoRA via Unsloth**) sebagai komponen inti, dengan opsi retrieval/RAG (**LlamaIndex**) sebagai pengembangan lanjutan.
 
@@ -34,7 +34,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 - Rekomendasi partai politik atau kandidat.
 - Arbitrase isi peraturan, angka anggaran, jabatan, atau rekam jejak pejabat tanpa sumber.
 - Penggantian bimbingan hukum resmi atau konsultasi terverifikasi.
-- Integrasi WhatsApp Cloud API; kanal final menggunakan Telegram Bot.
+- Integrasi Telegram Bot via @BotFather sebagai kanal final.
 
 ## 5. Functional requirements
 

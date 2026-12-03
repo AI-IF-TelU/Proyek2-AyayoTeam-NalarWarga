@@ -3,6 +3,11 @@
 # Base Python: 3.14.0
 # Stack: Unsloth + QLoRA (4-bit NF4 + adapter LoRA, bf16) — Qwen2.5-3B-Instruct
 # Referensi kebutuhan versi: metadata PyPI unsloth 2026.11.12 + docs/TECH_STACK.md bagian 5
+#
+# PENTING (CUDA): `pip install -r` polos dapat memasang torch CPU-only di Windows.
+# Pasang wheel CUDA 12.6 lebih dulu, lalu verifikasi `torch.cuda.is_available()`:
+#   pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1
+# Kejadian ini tercatat di M2-T02-S03/S04; jangan ulangi tanpa memeriksa build torch.
 
 # Core training stack (dengan batasan versi dari metadata unsloth)
 torch==2.14.1

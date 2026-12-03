@@ -41,3 +41,9 @@ outputs/_*.py
 outputs/_*.txt
 
 docs/ai-logs/raw
+
+# Unsloth generated cache (regenerated on import)
+unsloth_compiled_cache/
+
+# Scraper working files
+data/raw/web/_work/

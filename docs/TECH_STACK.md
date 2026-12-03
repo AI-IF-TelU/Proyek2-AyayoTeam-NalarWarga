@@ -1,7 +1,7 @@
 # Rancangan Teknis Nalar Warga
 
 > **Status:** **Keputusan final tim** — semua aspek teknis di dokumen ini sudah final dan mengikat.
-> **Revisi kanal (28 November 2026):** kanal final adalah **Telegram Bot via @BotFather**; WhatsApp Cloud API tidak digunakan.
+> **Revisi kanal (28 November 2026):** kanal final adalah **Telegram Bot via @BotFather**..
 > **Rujukan:** `PROJECT_CONTEXT.md`, `AI_RULES.md`, `DATASET_CARD.md`, `PRD.md`, `TEAM_TASKS.md`, `AGENTS.md`.
 > **Cakupan:** spesifikasi teknis lengkap untuk proyek Nalar Warga (chatbot literasi politik berbasis Local LLM) — menggabungkan keputusan stack dan arsitektur sistem dalam satu dokumen.
 > **Catatan pelaksanaan:** perubahan apa pun pada dokumen ini wajib persetujuan tim dan mengikuti siklus Planning → persetujuan → Execution di `AGENTS.md`.
@@ -181,7 +181,7 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 **Target akhir:** satu dataset JSONL hasil kurasi, 300–500 pasangan tervalidasi, terbagi pada 4 modul + kemampuan lintas modul (literasi informasi). Setiap baris menyimpan metadata sumber (`topic`, `source_title`, `source_url`, `access_date`).
 
 **Pipeline kurasi (rujuk `PROJECT_CONTEXT` §7):**
-1. Kumpulkan bahan mentah ke `data/raw/` dengan metadata sumber/lisensi/tanggal.
+1. Kumpulkan bahan mentah (historis: `data/raw/` sudah dihapus setelah OCR) dengan metadata sumber/lisensi/tanggal; teks aktif di `data/interim/ocr/`.
 2. Ekstraksi & pembersihan: normalisasi teks, hapus duplikasi, filter relevansi pada 4 modul.
 3. Konversi soal pilihan ganda / dokumen menjadi penjelasan naratif instruksi-jawaban (bukan label huruf).
 4. Gaya jawaban mengikuti `AI_RULES.md`: netral, bahasa sederhana, contoh sehari-hari, jujur bila tidak tahu/berpotensi berubah, tidak memihak, tidak mengarang fakta.
@@ -215,7 +215,7 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 
 ## 8. Telegram Bot (BotFather)
 
-- **Kanal final: Telegram Bot** yang dibuat melalui **@BotFather** (`/newbot`). WhatsApp Cloud API tidak digunakan pada scope final.
+- **Kanal final: Telegram Bot** yang dibuat melalui **@BotFather** (`/newbot`). Telegram Bot via @BotFather digunakan pada scope final.
 - **Token bot** hanya disimpan di `.env` lokal/secret environment, tidak ditulis di notebook, log, atau Git. Verifikasi token dengan `getMe` tanpa mencetak nilainya.
 - **Mode koneksi:** long polling untuk demo lokal (tidak memerlukan webhook HTTPS publik); webhook hanya jika demo dipublikasikan dan membutuhkan HTTPS.
 - **Alur:** Telegram Bot API -> adapter bot -> backend FastAPI `/chat` -> Ollama (model GGUF) -> balasan ke Telegram. Jangan menggandakan logika chatbot.

@@ -35,7 +35,7 @@ Contoh pertanyaan pengguna:
 2. **Backend dan model:** adapter bot Telegram diarahkan ke backend FastAPI `/chat` yang sama sehingga kanal tidak mengubah model, dataset, atau logika chatbot.
 3. **Token:** token bot hanya disimpan di `.env` lokal/secret environment, tidak ditulis di notebook, log, atau Git.
 
-Integrasi Telegram adalah lapisan antarmuka. Fokus inti tugas tetap pada dataset, fine-tuning Local LLM, evaluasi, dan demonstrasi deployment lokal. WhatsApp Cloud API tidak termasuk scope final.
+Integrasi Telegram adalah lapisan antarmuka. Fokus inti tugas tetap pada dataset, fine-tuning Local LLM, evaluasi, dan demonstrasi deployment lokal. Telegram Bot via @BotFather adalah kanal final.
 
 ## 3. Fokus Domain yang Dipilih
 
@@ -179,7 +179,7 @@ Gunakan format percakapan yang kompatibel dengan supervised fine-tuning, misalny
 
 ### Tahapan kurasi
 
-1. Kumpulkan dokumen dan dataset mentah ke folder `data/raw/`.
+1. Kumpulkan dokumen dan dataset mentah (historis: `data/raw/` sudah dihapus setelah OCR; teks aktif di `data/interim/ocr/`).
 2. Catat sumber, lisensi, tanggal, jenis dokumen, dan topik.
 3. Ekstrak teks, normalisasi, bersihkan noise, dan hapus duplikasi.
 4. Pilih materi yang sesuai dengan empat modul domain.

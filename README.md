@@ -69,8 +69,9 @@ nalar-warga/
 │   └── ai-logs/{raw,reports}/
 ├── notebooks/
 │   └── NALAR_WARGA_LOCAL_LLM.ipynb
-├── data/{raw,processed}/
-└── outputs/
+└── data/
+    ├── processed/{train,validation,test}.{jsonl,csv}
+    └── interim/ocr/*.txt
 ```
 
 ## Instalasi dasar
@@ -159,7 +160,9 @@ Buka `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`, pilih kernel **Python (Nalar Warga
 
 ## Status dataset
 
-Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom 4 modul); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target akhir: satu JSONL berisi 300–500 pasangan QA tervalidasi dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris.
+Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom 4 modul); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target akhir: satu JSONL berisi 300–500 pasangan QA tervalidasi dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris. JSONL dipilih karena `messages` berupa array bersarang dan teks Indonesia/Unicode tidak perlu escaping kolom seperti pada CSV; format ini juga langsung dimuat pipeline Hugging Face/Unsloth.
+
+**Status per 2026-12-03 (dataset v3):** dataset berisi **423 pasangan QA** (train=336 / validation=39 / test=48), keempat modul terisi (Modul 1=143, Modul 2=138, Modul 3=107, Modul 4=35), 340 topik unik, 37 baris `time_sensitive`. Sumber: 14 PDF peraturan (10 PDF JDIH BPK + UUD 1945 + UU 7/2017 + UU 2/2011 + UU 2/2008), Buku Pintar Pemilu dan Demokrasi (KPU), dan 20 snapshot web resmi (KPU, DPR, Bawaslu, BPIP, JDIH BPK). Semua 15 PDF diekstrak via OCR ke `data/interim/ocr/*.txt` (1.494 halaman). PDF, HTML, script, dan outputs sudah dihapus setelah dataset dibekukan; yang tersisa hanya dataset final CSV/JSONL dan teks OCR. Validasi otomatis (skema, duplikasi, chat template, provenance, kebocoran split) berstatus **PASS** dengan 419 baris `valid` + 4 `flagged`, tetapi **human review belum dilakukan** (`human_reviewed=false`) sehingga dataset belum final. Adapter M2 yang ada masih hasil training pada pilot lama 20 baris dan **wajib dilatih ulang** pada dataset v3 (konfigurasi 252 langkah); training belum dijalankan di mesin ini. Rincian dan keterbatasan: `docs/DATASET_CARD.md`.
 
 Dataset di-generate per tahap Sub-issue Anggota 1 melalui siklus Planning → persetujuan → Execution. Jangan mengunduh di luar sumber yang disepakati, scraping/crawling tanpa persetujuan, membuat data sintetis, split tak terkontrol, atau fine-tuning sebelum dataset final tersedia.
 
@@ -197,7 +200,7 @@ Buat rencana implementasi yang memuat:
 2. Prasyarat dan status dependensi.
 3. File/notebook yang akan dibuat atau diubah, termasuk perubahan pada `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` (Markdown penjelasan + Code Cell implementasi + hasil aktual) pada Bagian notebook yang menjadi tanggung jawab Subtask.
 4. Langkah implementasi kecil, berurutan, dan dapat diperiksa.
-5. Output konkret pada setiap langkah, termasuk artefak final beserta folder tujuannya (`data/raw/`, `data/interim/`, `data/processed/`, `outputs/`) sesuai kolom Output Subtask di `docs/TEAM_TASKS.md`.
+5. Output konkret pada setiap langkah, termasuk artefak final beserta folder tujuannya (`data/processed/` untuk dataset final, `data/interim/ocr/` untuk teks OCR) sesuai kolom Output Subtask di `docs/TEAM_TASKS.md`.
 6. Risiko, asumsi, dan hal yang perlu dikonfirmasi.
 7. Cara pengujian/validasi, termasuk cara memverifikasi artefak tersimpan di folder yang benar.
 8. Acceptance criteria yang sama dengan GitHub Sub-issue.
@@ -240,7 +243,7 @@ Bertindak sebagai Kilo Code AI Agent untuk proyek Nalar Warga.
 - Jangan mengubah project context, pembagian tugas, atau keputusan yang sudah disepakati.
 - Jangan mengarang data, sumber, output, atau hasil pengujian.
 - Untuk notebook, tulis penjelasan Markdown sebelum Code Cell yang relevan, tambahkan Code Cell implementasi pada Bagian notebook milik Subtask, lalu isi hasil aktual setelah cell dijalankan.
-- Simpan artefak hasil eksekusi di folder yang sudah disepakati: data mentah di `data/raw/`, data antara di `data/interim/`, dataset final di `data/processed/`, dan grafik/model/log/hasil lain di `outputs/`. Jangan menaruh artefak di lokasi lain.
+- Simpan artefak hasil eksekusi di folder yang sudah disepakati: dataset final di `data/processed/` dan teks OCR di `data/interim/ocr/`; folder raw/scripts/outputs sudah dihapus pada cleanup akhir. Jangan menaruh artefak di lokasi lain.
 - Jangan mengedit notebook utama bersamaan dengan anggota lain.
 - Patuhi pembatasan dataset pada AGENTS.md dan project context.
 - Tulis pesan commit menyebut kode Subtask; sebelum commit, kosongkan output notebook (`jupyter nbconvert --clear-output --inplace`).
