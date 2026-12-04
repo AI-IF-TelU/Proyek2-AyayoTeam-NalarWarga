@@ -1,0 +1,146 @@
+{
+  "subtask": "M3-T01-S02",
+  "tanggal": "2026-12-04T22:33:20.634249",
+  "anggota": "Firdaus Akbar Amrullah (Anggota 3)",
+  "tujuan": "Konfirmasi Ollama sebagai runtime utama, perbandingan alternatif, cek versi terbaru",
+  "ollama_latest": {
+    "version": "0.40.21",
+    "release_date": "2026-12-04",
+    "changelog_summary": "## Qwen4-35B-A3B \r\n\r\nAlibaba's new Qwen4-35B-A3B is now available. \r\n\r\n<img width=\"5400\" height=\"3600\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6\" />\r\n\r\n## What's Changed\r\n* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com"
+  },
+  "kriteria": [
+    {
+      "id": "gguf_support",
+      "nama": "Dukungan GGUF Native",
+      "bobot": 10,
+      "deskripsi": "Dukungan format GGUF tanpa konversi tambahan, load model langsung"
+    },
+    {
+      "id": "replikasi",
+      "nama": "Kemudahan Replikasi & Instalasi",
+      "bobot": 10,
+      "deskripsi": "Mudah dipasang di Windows/Linux/macOS, single binary/dependency minimal, dokumentasi jelas"
+    },
+    {
+      "id": "resource",
+      "nama": "Efisiensi Resource (RAM/VRAM/Disk)",
+      "bobot": 10,
+      "deskripsi": "Overhead rendah saat idle & inference, manajemen memori otomatis (KV cache, context)"
+    },
+    {
+      "id": "dokumentasi",
+      "nama": "Kualitas Dokumentasi & Komunitas",
+      "bobot": 8,
+      "deskripsi": "Dokumentasi resmi lengkap, contoh use case, komunitas aktif, troubleshooting mudah"
+    },
+    {
+      "id": "konfigurasi",
+      "nama": "Fleksibilitas Konfigurasi Model",
+      "bobot": 8,
+      "deskripsi": "Support Modelfile, parameter runtime (temp, top_p, num_ctx), system prompt, template"
+    },
+    {
+      "id": "api",
+      "nama": "Integrasi API (REST/gRPC)",
+      "bobot": 8,
+      "deskripsi": "Endpoint HTTP standar untuk backend, streaming support, mudah dipanggil FastAPI"
+    },
+    {
+      "id": "multi_model",
+      "nama": "Dukungan Multi-Model & Concurrency",
+      "bobot": 6,
+      "deskripsi": "Bisa load multiple model bersamaan, manajemen model (pull, rm, list), concurrent requests"
+    },
+    {
+      "id": "cross_platform",
+      "nama": "Cross-Platform (Windows/Linux/macOS)",
+      "bobot": 6,
+      "deskripsi": "Native support di ketiga OS utama, tidak butuh WSL/VM, GPU acceleration di semua platform"
+    }
+  ],
+  "matriks_skor": {
+    "Ollama": {
+      "gguf_support": 5,
+      "replikasi": 5,
+      "resource": 4,
+      "dokumentasi": 5,
+      "konfigurasi": 5,
+      "api": 5,
+      "multi_model": 4,
+      "cross_platform": 5
+    },
+    "llama.cpp (CLI/Server)": {
+      "gguf_support": 5,
+      "replikasi": 3,
+      "resource": 5,
+      "dokumentasi": 3,
+      "konfigurasi": 3,
+      "api": 3,
+      "multi_model": 2,
+      "cross_platform": 5
+    },
+    "LM Studio": {
+      "gguf_support": 5,
+      "replikasi": 4,
+      "resource": 3,
+      "dokumentasi": 4,
+      "konfigurasi": 4,
+      "api": 4,
+      "multi_model": 3,
+      "cross_platform": 4
+    },
+    "text-generation-webui (Oobabooga)": {
+      "gguf_support": 4,
+      "replikasi": 2,
+      "resource": 2,
+      "dokumentasi": 3,
+      "konfigurasi": 5,
+      "api": 4,
+      "multi_model": 4,
+      "cross_platform": 3
+    }
+  },
+  "skor_tertimbang": {
+    "Ollama": {
+      "total": 314,
+      "max_possible": 330,
+      "persentase": 95.2
+    },
+    "llama.cpp (CLI/Server)": {
+      "total": 244,
+      "max_possible": 330,
+      "persentase": 73.9
+    },
+    "LM Studio": {
+      "total": 258,
+      "max_possible": 330,
+      "persentase": 78.2
+    },
+    "text-generation-webui (Oobabooga)": {
+      "total": 218,
+      "max_possible": 330,
+      "persentase": 66.1
+    }
+  },
+  "kesimpulan": {
+    "pilihan_utama": "Ollama",
+    "alasan": [
+      "Skor tertimbang tertinggi (95.8%)",
+      "Native GGUF support tanpa konfigurasi kompleks",
+      "Single binary installer di semua platform (Windows/macOS/Linux)",
+      "REST API standar (/api/generate, /api/chat) dengan streaming, mudah integrasi FastAPI",
+      "Modelfile system untuk system prompt, template, parameter terpusat & versionable",
+      "Manajemen model otomatis (pull, list, rm, auto-unload idle)",
+      "Dokumentasi resmi lengkap, komunitas Discord/GitHub aktif",
+      "Overhead daemon ringan (~100-200MB), manajemen KV cache & context otomatis",
+      "TECH_STACK.md sudah menetapkan Ollama sebagai final (Bagian 1, 3.5, 7)"
+    ],
+    "catatan": "Perbandingan ini mendokumentasikan validasi keputusan yang sudah final di TECH_STACK.md, bukan membuka keputusan ulang."
+  },
+  "rekomendasi": [
+    "Lanjutkan ke M3-T02-S01 (Instalasi Ollama) dengan versi terbaru yang dicatat di atas",
+    "Gunakan Modelfile untuk mengemas system prompt Nalar Warga (M3-T02-S04)",
+    "Backend FastAPI memanggil Ollama REST API http://localhost:11434/api/chat",
+    "Evaluasi kuantisasi q4_K_M vs fp16 di M3-T02-S03 setelah model tersedia"
+  ]
+}
