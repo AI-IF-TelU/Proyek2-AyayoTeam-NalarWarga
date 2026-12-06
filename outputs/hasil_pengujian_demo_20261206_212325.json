@@ -1,0 +1,17 @@
+{
+  "subtask": "M3-T03-S04",
+  "tanggal_eksekusi": "2026-12-06T21:23:29.346376+07:00",
+  "anggota": "Firdaus Akbar Amrullah (Anggota 3)",
+  "backend_file": "backend\\chat_api.py",
+  "backend_exists": true,
+  "fastapi_available": false,
+  "ollama_running": false,
+  "ollama_error": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+  "model_target": "nalar-warga",
+  "total_test": 7,
+  "test_passed": 0,
+  "test_failed": 0,
+  "test_details": [],
+  "keputusan": "BLOKIR",
+  "alasan_blokir": "Demo lokal telah didefinisikan tetapi tidak dapat dijalankan dengan model aktual. Ollama running: False. Dependensi M3-T02 (artefak .gguf + Ollama running) belum terpenuhi."
+}
