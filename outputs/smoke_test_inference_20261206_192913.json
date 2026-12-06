@@ -1,0 +1,16 @@
+{
+  "subtask": "M3-T02-S05",
+  "tanggal_eksekusi": "2026-12-06T19:29:17.190972+07:00",
+  "anggota": "Firdaus Akbar Amrullah (Anggota 3)",
+  "model_diuji": "nalar-warga",
+  "gguf_artifacts": [],
+  "ollama_running": false,
+  "ollama_info": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+  "total_prompt": 10,
+  "prompt_berhasil": 0,
+  "prompt_gagal": 0,
+  "rincian_prompt": [],
+  "perbandingan_baseline_vs_finetuned": null,
+  "keputusan": "BLOKIR",
+  "alasan_blokir": "Tidak dapat menjalankan smoke test inference. Artefak .gguf: 0 file (butuh >=1), Ollama running: False. Dependensi M3-T02-S01 hingga S04 belum terpenuhi."
+}
