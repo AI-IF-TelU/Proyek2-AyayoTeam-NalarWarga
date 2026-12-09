@@ -1,44 +1,25 @@
-"""Nalar Warga Telegram Bot Adapter (long polling untuk demo lokal).
+"""Nalar Warga — adapter Telegram (long polling) untuk demo lokal.
 
-Meneruskan pesan Telegram ke backend FastAPI /chat dan mengembalikan jawaban.
-Menangani perintah /start, /reset, input kosong, error koneksi, timeout, dan rate limit.
-
-Catatan: Token bot tidak dicetak ke notebook/log. Token diambil dari .env.
+Meneruskan pesan ke backend FastAPI /chat. Token dibaca dari .env dan tidak dicetak.
 """
 
 import logging
 import os
-import time
 from pathlib import Path
 
-try:
-    from telegram import Update
-    from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
-except ImportError:
-    Application = None
-    CommandHandler = None
-    MessageHandler = None
-    ContextTypes = None
-    filters = None
-    Update = None
+import requests
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
-try:
-    import requests
-except ImportError:
-    requests = None
-
-logging.basicConfig(
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO
-)
+logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+                    level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-BACKEND_URL = "http://localhost:8000/chat"
-
-ENV_FILE = Path(".env")
+BACKEND_URL = os.environ.get("BACKEND_URL", "http://127.0.0.1:8000/chat")
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 def load_token() -> str | None:
-    """Membaca token bot dari .env (tidak mencetak nilai token)."""
     if not ENV_FILE.exists():
         return None
     for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
@@ -49,90 +30,53 @@ def load_token() -> str | None:
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Handler perintah /start: sambutan awal."""
-    if not update or not update.effective_message:
-        return
-    await update.effective_message.reply_text(
-        "Halo! Saya Nalar Warga, tutor literasi politik. "
-        "Silakan ajukan pertanyaan tentang politik, pemerintahan, kebijakan publik, pemilu, "
-        "atau partisipasi warga. Ketik /reset untuk mengulangi percakapan."
-    )
+    if update and update.effective_message:
+        await update.effective_message.reply_text(
+            "Halo! Saya Nalar Warga, tutor literasi politik. Ajukan pertanyaan tentang politik, "
+            "pemerintahan, kebijakan publik, pemilu, atau partisipasi warga. /reset untuk memulai ulang."
+        )
 
 
 async def reset_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Handler perintah /reset: menghapus konteks percakapan."""
-    if not update or not update.effective_message:
-        return
+    chat_id = str(update.effective_chat.id) if update and update.effective_chat else "default"
+    try:
+        requests.post("http://127.0.0.1:8000/reset", params={"session_id": chat_id}, timeout=10)
+    except Exception:
+        pass
     context.user_data.clear()
-    await update.effective_message.reply_text(
-        "Konteks percakapan telah di-reset. Silakan ajukan pertanyaan baru."
-    )
+    if update and update.effective_message:
+        await update.effective_message.reply_text("Konteks percakapan telah di-reset.")
 
 
 async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Handler pesan teks: meneruskan ke backend /chat dan mengembalikan jawaban."""
     if not update or not update.effective_message or not update.effective_message.text:
         return
-
-    user_text = update.effective_message.text.strip()
-
-    # Validasi input kosong
-    if not user_text:
-        await update.effective_message.reply_text(
-            "Pesan Anda kosong. Silakan tulis pertanyaan tentang literasi politik."
-        )
+    text = update.effective_message.text.strip()
+    if not text:
+        await update.effective_message.reply_text("Pesan kosong. Silakan tulis pertanyaan.")
         return
-
-    # Kirim ke backend /chat
-    if requests is None:
-        await update.effective_message.reply_text(
-            "Modul requests tidak terinstal. Tidak dapat menghubungi backend."
-        )
-        return
-
+    chat_id = str(update.effective_chat.id)
     try:
-        r = requests.post(
-            BACKEND_URL,
-            json={"message": user_text},
-            timeout=30,
-        )
-        if r.status_code == 200:
-            data = r.json()
-            reply = data.get("reply", "Maaf, saya tidak dapat menjawab saat ini.")
-            error = data.get("error")
-            if error:
-                reply += "\n\nCatatan: " + error
-            await update.effective_message.reply_text(reply)
-        else:
-            await update.effective_message.reply_text(
-                "Maaf, backend sedang tidak dapat diakses. Silakan coba lagi nanti."
-            )
+        r = requests.post(BACKEND_URL, json={"message": text, "session_id": chat_id}, timeout=180)
+        data = r.json() if r.status_code == 200 else {}
+        reply = data.get("reply") or "Maaf, backend belum dapat menjawab."
+        if data.get("error"):
+            reply += "\n\nCatatan: " + data["error"]
+        await update.effective_message.reply_text(reply[:4000])
     except requests.exceptions.Timeout:
-        await update.effective_message.reply_text(
-            "Maaf, respons terlalu lama (timeout). Silakan coba lagi nanti."
-        )
+        await update.effective_message.reply_text("Maaf, respons terlalu lama (timeout).")
     except requests.exceptions.ConnectionError:
-        await update.effective_message.reply_text(
-            "Maaf, tidak dapat terhubung ke backend. Pastikan server berjalan."
-        )
-    except Exception as e:
-        logger.error("Error tidak terduga: %s", e)
-        await update.effective_message.reply_text(
-            "Maaf, terjadi kesalahan. Silakan coba lagi nanti."
-        )
+        await update.effective_message.reply_text("Maaf, backend tidak dapat dihubungi.")
+    except Exception as exc:
+        logger.error("Error tidak terduga: %s", exc)
+        await update.effective_message.reply_text("Maaf, terjadi kesalahan.")
 
 
 def build_application() -> Application | None:
-    """Membangun aplikasi Telegram bot dengan token dari .env."""
-    if Application is None:
-        logger.error("python-telegram-bot tidak terinstal")
-        return None
-
     token = load_token()
     if not token:
         logger.error("Token bot tidak tersedia di .env")
         return None
-
     application = Application.builder().token(token).build()
     application.add_handler(CommandHandler("start", start_command))
     application.add_handler(CommandHandler("reset", reset_command))
@@ -141,12 +85,10 @@ def build_application() -> Application | None:
 
 
 def main() -> None:
-    """Titik masuk utama untuk menjalankan bot dengan long polling."""
     application = build_application()
     if application is None:
-        logger.error("Tidak dapat membangun aplikasi bot. Periksa token dan dependensi.")
         return
-    logger.info("Bot Telegram dimulai dengan long polling...")
+    logger.info("Bot Telegram dimulai (long polling)...")
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 

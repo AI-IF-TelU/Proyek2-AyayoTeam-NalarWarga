@@ -1,44 +1,43 @@
-"""Nalar Warga Chat Backend — FastAPI /chat endpoint.
+"""Nalar Warga — FastAPI /chat backend (dihasilkan dari notebook M3-T03-S01).
 
-Spesifikasi demo minimum untuk M3-T03-S01. Endpoint /chat terima pesan
-teks dan mengembalikan jawaban dari model lokal via Ollama API.
+Endpoint:
+- GET  /health  : status backend + model
+- POST /chat    : kirim pesan, dapatkan jawaban dari Ollama
+- POST /reset   : hapus riwayat percakapan satu sesi
 
-Catatan: Token/secret tidak ditulis di sini. Integrasi Ollama (port 11434)
-belum dapat dijalankan karena dependensi M3-T02 (artefak .gguf + Ollama
-running) belum terpenuhi.
+Token/secret tidak disimpan di file ini.
 """
 
+import os
 from datetime import datetime
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
-try:
-    from fastapi import FastAPI
-    from pydantic import BaseModel, Field
-except ImportError:  # FastAPI belum terpasang di environment ini
-    FastAPI = None
-    BaseModel = object
-    Field = lambda *args, **kwargs: None
+import requests
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
-try:
-    import requests
-except ImportError:
-    requests = None
-
-OLLAMA_API_BASE = "http://localhost:11434"
-MODEL_NAME = "nalar-warga"
-
+OLLAMA_API_BASE = os.environ.get("OLLAMA_API_BASE", "http://127.0.0.1:11434")
+MODEL_NAME = os.environ.get("OLLAMA_MODEL", "nalar-warga")
 WIB = ZoneInfo("Asia/Jakarta")
+MAX_HISTORY = 6
+
+SYSTEM_PROMPT = (
+    "Anda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia. Jelaskan dengan sederhana, "
+    "bertahap, netral, dan nonpartisan. Gunakan contoh kehidupan sehari-hari bila membantu. Pisahkan "
+    "fakta, interpretasi, dan opini. Jika informasi tidak pasti atau berpotensi berubah, katakan dengan "
+    "jujur. Jangan mengarang angka, isi peraturan, jabatan, atau rekam jejak."
+)
+
+app = FastAPI(title="Nalar Warga Chat Backend", version="1.0.0")
+SESSIONS: dict[str, list[dict]] = {}
 
 
-class ChatRequest(BaseModel if BaseModel is not object else dict):
-    """Request ke endpoint /chat."""
-    message: str = Field(..., description="Pertanyaan pengguna berbahasa Indonesia")
-    session_id: str | None = Field(None, description="ID sesi percakapan opsional")
+class ChatRequest(BaseModel):
+    message: str = Field(..., description="Pertanyaan pengguna")
+    session_id: str | None = Field(None, description="ID sesi percakapan")
 
 
-class ChatResponse(BaseModel if BaseModel is not object else dict):
-    """Respons dari endpoint /chat."""
+class ChatResponse(BaseModel):
     reply: str
     session_id: str | None = None
     timestamp: str
@@ -46,73 +45,56 @@ class ChatResponse(BaseModel if BaseModel is not object else dict):
     error: str | None = None
 
 
-app = FastAPI(title="Nalar Warga Chat Backend", version="0.1.0")
-
-SYSTEM_PROMPT = (
-    "Anda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia. Jelaskan dengan sederhana, "
-    "bertahap, netral, dan nonpartisan. Gunakan contoh kehidupan sehari-hari bila membantu. Pisahkan fakta, "
-    "interpretasi, dan opini. Jika informasi tidak pasti atau berpotensi berubah, katakan dengan jujur. "
-    "Jangan mengarang angka, isi peraturan, jabatan, atau rekam jejak."
-)
+def _key(session_id: str | None) -> str:
+    return session_id or "default"
 
 
-def call_ollama_generate(prompt: str, system_prompt: str) -> dict:
-    """Panggil Ollama API /api/generate, catat waktu respons."""
-    if requests is None:
-        return {"reply": None, "error": "modul requests tidak terpasang", "response_time_s": None}
-    payload = {
-        "model": MODEL_NAME,
-        "prompt": prompt,
-        "system": system_prompt,
-        "stream": False,
-        "options": {"temperature": 0.7, "num_predict": 512},
-    }
+def _build_messages(session_id: str | None, message: str) -> list[dict]:
+    history = SESSIONS.get(_key(session_id), [])
+    return [{"role": "system", "content": SYSTEM_PROMPT}, *history[-MAX_HISTORY:],
+            {"role": "user", "content": message}]
+
+
+@app.get("/health")
+def health():
     try:
-        start = time.time()
-        r = requests.post(f"{OLLAMA_API_BASE}/api/generate", json=payload, timeout=120)
-        elapsed = time.time() - start
-        if r.status_code == 200:
-            data = r.json()
-            return {"reply": data.get("response", ""), "error": None, "response_time_s": round(elapsed, 3)}
-        return {"reply": None, "error": f"HTTP {r.status_code}: {r.text[:200]}", "response_time_s": round(elapsed, 3)}
-    except Exception as e:
-        return {"reply": None, "error": str(e), "response_time_s": None}
+        r = requests.get(f"{OLLAMA_API_BASE}/api/tags", timeout=3)
+        ollama = r.status_code == 200
+        models = [m.get("name") for m in r.json().get("models", [])] if ollama else []
+    except Exception as exc:
+        ollama, models = False, []
+        return {"backend": "ok", "ollama": False, "error": str(exc), "model": MODEL_NAME}
+    return {"backend": "ok", "ollama": ollama, "models": models, "model": MODEL_NAME}
 
 
-import time  # noqa: E402  (dipakai oleh call_ollama_generate)
-
-
-@app.post("/chat")
-async def chat_endpoint(request: ChatRequest):
-    """Endpoint /chat: terima pesan, balas jawaban dari model via Ollama."""
+@app.post("/chat", response_model=ChatResponse)
+def chat_endpoint(request: ChatRequest):
     timestamp = datetime.now(WIB).isoformat()
+    message = (request.message or "").strip()
+    if not message:
+        return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
+                            error="Input pesan kosong.")
 
-    # Validasi input kosong
-    if not request.message or not request.message.strip():
-        return ChatResponse(
-            reply="",
-            session_id=request.session_id,
-            timestamp=timestamp,
-            model=MODEL_NAME,
-            error="Input pesan kosong. Silakan tulis pertanyaan tentang literasi politik.",
-        )
+    messages = _build_messages(request.session_id, message)
+    payload = {"model": MODEL_NAME, "messages": messages, "stream": False,
+               "options": {"temperature": 0.7, "num_predict": 512}}
+    try:
+        r = requests.post(f"{OLLAMA_API_BASE}/api/chat", json=payload, timeout=180)
+        if r.status_code != 200:
+            return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
+                                error=f"Ollama HTTP {r.status_code}: {r.text[:200]}")
+        reply = r.json().get("message", {}).get("content", "").strip()
+        history = SESSIONS.get(_key(request.session_id), [])
+        history += [{"role": "user", "content": message},
+                    {"role": "assistant", "content": reply}]
+        SESSIONS[_key(request.session_id)] = history[-MAX_HISTORY:]
+        return ChatResponse(reply=reply, session_id=request.session_id, timestamp=timestamp)
+    except Exception as exc:
+        return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
+                            error=f"Gagal memanggil model: {exc}")
 
-    # Panggil model via Ollama
-    result = call_ollama_generate(request.message.strip(), SYSTEM_PROMPT)
 
-    if result["error"] is not None:
-        return ChatResponse(
-            reply="",
-            session_id=request.session_id,
-            timestamp=timestamp,
-            model=MODEL_NAME,
-            error=f"Gagal memanggil model: {result['error']}",
-        )
-
-    return ChatResponse(
-        reply=result["reply"],
-        session_id=request.session_id,
-        timestamp=timestamp,
-        model=MODEL_NAME,
-        error=None,
-    )
+@app.post("/reset")
+def reset_endpoint(session_id: str | None = None):
+    SESSIONS.pop(_key(session_id), None)
+    return {"status": "reset", "session_id": session_id}
