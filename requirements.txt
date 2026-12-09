@@ -20,10 +20,16 @@ numpy
 
 # PDF extraction pipeline dataset (M1)
 pymupdf
-
 # Web QA extraction (M1, snapshot resmi)
 beautifulsoup4
 
 # OCR PDF hasil pindai (M1, UU 7/2017)
 pytesseract
 Pillow
+
+# Deployment runtime (M3): backend FastAPI + adapter Telegram
+fastapi
+uvicorn[standard]
+requests
+python-telegram-bot
+

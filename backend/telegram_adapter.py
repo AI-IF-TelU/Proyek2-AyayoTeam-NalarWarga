@@ -20,6 +20,9 @@ ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 def load_token() -> str | None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if token:
+        return token
     if not ENV_FILE.exists():
         return None
     for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
