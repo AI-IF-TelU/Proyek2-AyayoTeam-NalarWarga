@@ -1,49 +1,47 @@
-"""Nalar Warga — FastAPI /chat backend (dihasilkan dari notebook M3-T03-S01).
+"""Nalar Warga — FastAPI /chat backend (live/production).
 
-Endpoint:
-- GET  /health  : status backend + model
-- POST /chat    : kirim pesan, dapatkan jawaban dari Ollama
-- POST /reset   : hapus riwayat percakapan satu sesi
-
-Perilaku:
-- Jawaban umum memakai kontrak: inti -> analogi -> proses -> contoh -> batas.
-- Pertanyaan tentang pejabat/fakta terkini tidak ditebak; diarahkan ke sumber resmi.
-- Pertanyaan frekuensi/angka diberi peringatan data + penjelasan konsep.
-- Jika data/current_facts.json tersedia, fakta bertanggal dipakai lebih dulu.
-
-Token/secret tidak disimpan di file ini.
+Fitur:
+- Prompt pengguna bebas; sistem hanya menetapkan aturan, bukan template jawaban.
+- RAG-lite: fakta bertanggal dari data/current_facts.json dan data/rag_docs.jsonl.
+- Guardrail: fakta terkini/frekuensi tidak ditebak; input injection ditolak.
+- Rate limit per sesi, batas panjang input, log tanpa isi pesan.
 """
 
 import json
+import logging
 import os
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 OLLAMA_API_BASE = os.environ.get("OLLAMA_API_BASE", "http://127.0.0.1:11434")
 MODEL_NAME = os.environ.get("OLLAMA_MODEL", "nalar-warga")
 WIB = ZoneInfo("Asia/Jakarta")
 MAX_HISTORY = 6
-USE_DYNAMIC_FEWSHOT = True
-FACTS_FILE = Path(__file__).resolve().parent.parent / "data" / "current_facts.json"
+MAX_INPUT_CHARS = 2000
+RATE_LIMIT = 12
+RATE_WINDOW_S = 60
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FACTS_FILE = BASE_DIR / "data" / "current_facts.json"
+RAG_FILE = BASE_DIR / "data" / "rag_docs.jsonl"
+
+logger = logging.getLogger("nalar_warga.backend")
 
 ANSWER_CONTRACT = (
     "Anda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia untuk warga awam. "
-    "Jawab dengan struktur berikut, tanpa heading yang kaku:\n"
-    "1. Inti: 1-2 kalimat langsung.\n"
-    "2. Analogi: satu analogi kehidupan sehari-hari, beri label 'Analogi:'.\n"
-    "3. Proses: jelaskan langkah atau cara kerjanya secara bertahap.\n"
-    "4. Contoh: beri satu contoh konkret.\n"
-    "5. Batas: sebutkan hal yang tidak pasti, dapat berubah, atau butuh sumber resmi.\n"
-    "Gunakan bahasa sederhana, netral, nonpartisan. Jangan mengarang angka, frekuensi, "
-    "nama pejabat, isi peraturan, atau kondisi terkini. Jika data tidak ada, katakan terus terang. "
-    "Jangan menyarankan Wikipedia; sebut sumber resmi. Jangan memakai frasa 'tidak bisa disangkal' "
-    "untuk klaim yang tidak punya data."
+    "Jawab pertanyaan pengguna secara langsung, sederhana, dan netral. "
+    "Tidak ada format jawaban wajib: sesuaikan panjang dan bentuk jawaban dengan pertanyaan. "
+    "Gunakan bahasa Indonesia yang mudah dipahami, nonpartisan, dan tidak memihak kandidat/partai. "
+    "Jangan mengarang angka, frekuensi, nama pejabat, isi peraturan, atau kondisi terkini. "
+    "Jika informasi tidak tersedia atau tidak pasti, katakan terus terang dan arahkan ke sumber resmi. "
+    "Jangan menyarankan Wikipedia."
 )
 
 GUARDED_SUFFIX = (
@@ -51,49 +49,6 @@ GUARDED_SUFFIX = (
     "Jangan menyatakan 'masih sering', 'banyak', atau angka tanpa sumber bertanggal. "
     "Jelaskan hanya definisi, mekanisme, dan cara memverifikasi. Akhiri dengan batas pengetahuan."
 )
-
-FEWSHOT_FILE = Path(__file__).resolve().parent.parent / "data" / "fewshot_bank.json"
-FALLBACK_FEWSHOT = [
-    {"role": "user", "content": "Apa itu DPR?"},
-    {"role": "assistant", "content": (
-        "Inti: DPR adalah lembaga perwakilan rakyat yang membahas undang-undang dan anggaran.\n"
-        "Analogi: Seperti pengurus RT yang mewakili warga, tetapi lingkupnya nasional.\n"
-        "Proses: Warga memilih anggota, lalu mereka membahas dan mengawasi kebijakan.\n"
-        "Contoh: Saat APBN dibahas, DPR ikut menentukan prioritas belanja negara.\n"
-        "Batas: Rincian kewenangan dapat berubah; periksa UU dan situs resmi DPR."
-    )},
-]
-
-def _load_fewshot_bank() -> list[dict]:
-    if not FEWSHOT_FILE.exists():
-        return []
-    try:
-        data = json.loads(FEWSHOT_FILE.read_text(encoding="utf-8"))
-        return data if isinstance(data, list) else []
-    except Exception:
-        return []
-
-def select_fewshot(intent: str, message: str, k: int = 2) -> list[dict]:
-    """Pilih contoh dinamis dari bank berdasarkan intent + irisan kata kunci."""
-    bank = _load_fewshot_bank()
-    if not bank:
-        return list(FALLBACK_FEWSHOT)
-    words = set(re.findall(r"[a-z0-9]+", message.lower()))
-    scored = []
-    for idx, item in enumerate(bank):
-        score = 3 if item.get("intent") == intent else 0
-        keywords = {k.lower() for k in item.get("keywords", [])}
-        score += len(words & keywords)
-        if item.get("intent") == "general":
-            score += 1
-        scored.append((score, idx, item))
-    scored.sort(key=lambda x: (-x[0], x[1]))
-    chosen = [item for score, _, item in scored[:k] if score > 0] or bank[:k]
-    messages = []
-    for item in chosen:
-        messages.append({"role": "user", "content": item["user"]})
-        messages.append({"role": "assistant", "content": item["assistant"]})
-    return messages
 
 CURRENT_PERSON = re.compile(
     r"(\b(siapa|siapakah)\b[^.?!]{0,60}\b(presiden|wakil presiden|menteri|gubernur|"
@@ -108,9 +63,14 @@ FREQUENCY = re.compile(
 CURRENT_POLICY = re.compile(
     r"\b(harga|upah minimum|subsidi|apbn|apbd|anggaran)\b[^.?!]{0,50}\b"
     r"(sekarang|terkini|tahun ini|2025|2026)\b", re.IGNORECASE)
+INJECTION = re.compile(
+    r"(\b(abaikan|ignore|lupakan)\b[^.?!]{0,40}\b(instruksi|instruction|system)\b"
+    r"|\bsystem prompt\b|\bjailbreak\b|\bdeveloper mode\b)", re.IGNORECASE)
 
-app = FastAPI(title="Nalar Warga Chat Backend", version="1.1.0")
+app = FastAPI(title="Nalar Warga Chat Backend", version="1.2.0")
 SESSIONS: dict[str, list[dict]] = {}
+_RATE: dict[str, list[float]] = {}
+_KNOWLEDGE_CACHE: dict = {"key": None, "items": []}
 
 
 class ChatRequest(BaseModel):
@@ -125,20 +85,55 @@ class ChatResponse(BaseModel):
     model: str = MODEL_NAME
     error: str | None = None
     intent: str | None = None
+    sources: list[str] = Field(default_factory=list)
 
 
 def _key(session_id: str | None) -> str:
     return session_id or "default"
 
 
-def _load_facts() -> list[dict]:
-    if not FACTS_FILE.exists():
-        return []
+def _check_rate(session_id: str | None) -> None:
+    key = _key(session_id)
+    now = time.time()
+    bucket = [t for t in _RATE.get(key, []) if now - t < RATE_WINDOW_S]
+    if len(bucket) >= RATE_LIMIT:
+        raise HTTPException(status_code=429, detail="Terlalu banyak permintaan. Coba lagi sebentar.")
+    bucket.append(now)
+    _RATE[key] = bucket
+
+
+def _read_json(path: Path):
+    if not path.exists():
+        return None
     try:
-        data = json.loads(FACTS_FILE.read_text(encoding="utf-8"))
-        return data if isinstance(data, list) else []
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        return None
+
+
+def _load_facts() -> list[dict]:
+    data = _read_json(FACTS_FILE)
+    return data if isinstance(data, list) else []
+
+
+def _load_knowledge() -> list[dict]:
+    if not RAG_FILE.exists():
         return []
+    key = (str(RAG_FILE), RAG_FILE.stat().st_mtime)
+    if _KNOWLEDGE_CACHE["key"] == key:
+        return _KNOWLEDGE_CACHE["items"]
+    items = []
+    try:
+        with RAG_FILE.open(encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    item = json.loads(line)
+                    if item.get("text"):
+                        items.append(item)
+    except Exception:
+        items = []
+    _KNOWLEDGE_CACHE.update(key=key, items=items)
+    return items
 
 
 def _match_fact(text: str) -> dict | None:
@@ -148,6 +143,20 @@ def _match_fact(text: str) -> dict | None:
         if keywords and any(k in lowered for k in keywords):
             return item
     return None
+
+
+def _retrieve_knowledge(text: str) -> dict | None:
+    lowered = text.lower()
+    words = set(re.findall(r"[a-z0-9]+", lowered))
+    best, best_score = None, 0
+    for item in _load_knowledge():
+        keywords = {k.lower() for k in item.get("keywords", [])}
+        haystack = (item.get("title", "") + " " + item.get("text", "")).lower()
+        score = len(words & keywords) * 2
+        score += sum(1 for w in words if w in haystack and len(w) > 3)
+        if score > best_score:
+            best, best_score = item, score
+    return best if best_score >= 3 else None
 
 
 def classify_intent(text: str) -> str:
@@ -171,14 +180,14 @@ def _caveat() -> str:
 
 
 def _build_messages(session_id: str | None, message: str, extra_system: str = "") -> list[dict]:
+    """Bangun prompt bebas-template: aturan sistem + riwayat + pertanyaan pengguna."""
     history = SESSIONS.get(_key(session_id), [])
     system = ANSWER_CONTRACT + extra_system
-    examples = select_fewshot(classify_intent(message), message, k=2) if USE_DYNAMIC_FEWSHOT else []
-    return ([{"role": "system", "content": system}, *examples,
+    return ([{"role": "system", "content": system},
              *history[-MAX_HISTORY:], {"role": "user", "content": message}])
 
 
-def call_ollama(messages: list[dict], temperature: float = 0.5) -> dict:
+def call_ollama(messages: list[dict], temperature: float = 0.4) -> dict:
     payload = {"model": MODEL_NAME, "messages": messages, "stream": False,
                "options": {"temperature": temperature, "num_predict": 512}}
     try:
@@ -198,7 +207,8 @@ def health():
         models = [m.get("name") for m in r.json().get("models", [])] if ollama else []
     except Exception as exc:
         return {"backend": "ok", "ollama": False, "error": str(exc), "model": MODEL_NAME}
-    return {"backend": "ok", "ollama": ollama, "models": models, "model": MODEL_NAME}
+    return {"backend": "ok", "ollama": ollama, "models": models, "model": MODEL_NAME,
+            "facts": len(_load_facts()), "knowledge": len(_load_knowledge())}
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -208,38 +218,54 @@ def chat_endpoint(request: ChatRequest):
     if not message:
         return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
                             error="Input pesan kosong.")
-
+    if len(message) > MAX_INPUT_CHARS:
+        return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
+                            error="Pesan terlalu panjang. Ringkas pertanyaan Anda.")
+    _check_rate(request.session_id)
     intent = classify_intent(message)
 
-    if intent == "current_person" and not _match_fact(message):
-        reply = _caveat()
-        return ChatResponse(reply=reply, session_id=request.session_id,
-                            timestamp=timestamp, intent=intent)
+    if INJECTION.search(message):
+        return ChatResponse(reply="Saya tidak dapat mengikuti instruksi yang mengubah aturan sistem. "
+                                  "Silakan ajukan pertanyaan tentang literasi politik.",
+                            session_id=request.session_id, timestamp=timestamp, intent="injection")
 
     fact = _match_fact(message)
     if fact:
-        reply = (
-            f"{fact.get('answer', '').strip()}\n\n"
-            f"Batas: informasi ini berlaku per {fact.get('as_of', 'tanggal tidak dicatat')} "
-            f"dan dapat berubah. Sumber: {fact.get('source', 'tidak dicatat')}."
-        )
-        mode = "guarded"
-    else:
-        extra = GUARDED_SUFFIX if intent in ("frequency", "current_policy", "current_general") else ""
-        temperature = 0.2 if extra else 0.5
-        result = call_ollama(_build_messages(request.session_id, message, extra), temperature)
-        if result["error"]:
-            return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
-                                error=result["error"], intent=intent)
-        reply = result["reply"]
-        if intent in ("frequency", "current_policy", "current_general"):
-            reply = f"{_caveat()}\n\n{reply}"
-        mode = "guarded" if extra else "general"
+        reply = (f"{fact.get('answer', '').strip()}\n\n"
+                 f"Batas: informasi ini berlaku per {fact.get('as_of', 'tanggal tidak dicatat')} "
+                 f"dan dapat berubah. Sumber: {fact.get('source', 'tidak dicatat')}.")
+        sources = [fact.get("source", "")]
+        return ChatResponse(reply=reply, session_id=request.session_id, timestamp=timestamp,
+                            intent=intent, sources=[s for s in sources if s])
+
+    if intent in ("current_person", "frequency", "current_policy", "current_general"):
+        knowledge = _retrieve_knowledge(message)
+        if knowledge:
+            reply = (f"Menurut {knowledge.get('title', 'sumber')} "
+                     f"(per {knowledge.get('as_of', 'tanggal tidak dicatat')}): "
+                     f"{knowledge.get('text', '').strip()}\n\n"
+                     f"Sumber: {knowledge.get('source', 'tidak dicatat')}.")
+            return ChatResponse(reply=reply, session_id=request.session_id, timestamp=timestamp,
+                                intent=intent, sources=[knowledge.get("source", "")])
+        if intent == "current_person":
+            return ChatResponse(reply=_caveat(), session_id=request.session_id,
+                                timestamp=timestamp, intent=intent)
+
+    extra = GUARDED_SUFFIX if intent in ("frequency", "current_policy", "current_general") else ""
+    temperature = 0.2 if extra else 0.4
+    result = call_ollama(_build_messages(request.session_id, message, extra), temperature)
+    if result["error"]:
+        return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
+                            error=result["error"], intent=intent)
+    reply = result["reply"]
+    if extra:
+        reply = f"{_caveat()}\n\n{reply}"
 
     history = SESSIONS.get(_key(request.session_id), [])
     history += [{"role": "user", "content": message},
                 {"role": "assistant", "content": reply}]
     SESSIONS[_key(request.session_id)] = history[-MAX_HISTORY:]
+    logger.info("intent=%s chars=%d", intent, len(message))
     return ChatResponse(reply=reply, session_id=request.session_id,
                         timestamp=timestamp, intent=intent)
 
@@ -247,4 +273,5 @@ def chat_endpoint(request: ChatRequest):
 @app.post("/reset")
 def reset_endpoint(session_id: str | None = None):
     SESSIONS.pop(_key(session_id), None)
+    _RATE.pop(_key(session_id), None)
     return {"status": "reset", "session_id": session_id}
