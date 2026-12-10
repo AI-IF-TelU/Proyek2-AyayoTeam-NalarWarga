@@ -34,6 +34,15 @@ Detail dan alasan: `docs/TECH_STACK.md`.
 
 Kanal demo final adalah **Telegram Bot** yang dibuat melalui **@BotFather**. Token bot hanya disimpan di `.env` lokal/secret environment dan tidak boleh ditulis di notebook, log, atau Git.
 
+
+## Perilaku jawaban chatbot
+
+- Jawaban umum mengikuti kontrak **Inti → Analogi → Proses → Contoh → Batas** (prompt + bank contoh dinamis `data/fewshot_bank.json`; backend memilih 2 contoh sesuai intent/kata kunci).
+- Pertanyaan tentang pejabat/fakta terkini **tidak ditebak**; diarahkan ke sumber resmi.
+- Pertanyaan frekuensi/angka diberi peringatan data dan penjelasan konsep.
+- Fakta bertanggal dapat diisi di `data/current_facts.json` (contoh skema: `data/current_facts.example.json`).
+- Evaluasi base vs fine-tuned ada di Bagian 5 notebook; skor rubrik diisi manual dari output aktual.
+
 ## Proses penulisan bersama
 
 Seluruh anggota mengerjakan **satu branch yang sama** (`master`/`main`) dan **saling menunggu**: hanya satu Subtask aktif pada satu waktu.

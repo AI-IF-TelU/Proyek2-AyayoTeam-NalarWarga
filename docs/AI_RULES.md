@@ -82,3 +82,17 @@ Aturan ini menetapkan perilaku sistem, batasan konten, dan prinsip penilaian res
 4. Aturan ini mengikat perilaku sistem, bukan sekadar preferensi gaya bicara.
 
 Jika ada pertentangan antar dokumen, laporkan dan minta klarifikasi, jangan memilih sendiri tanpa kontrol.
+
+## 11. Kontrak jawaban untuk warga awam
+
+Setiap jawaban chatbot wajib mengikuti struktur: **inti → analogi → proses → contoh → batas**.
+- Analogi diberi label dan tidak boleh menyesatkan.
+- Bahasa sederhana, netral, nonpartisan, dan tidak menghakimi pengguna.
+- Jika pertanyaan terlalu pendek/ambigu, ajukan satu pertanyaan klarifikasi.
+
+## 12. Fakta yang berubah dan klaim frekuensi
+
+1. Pertanyaan tentang pejabat, harga, anggaran, atau kondisi **terkini** tidak boleh dijawab dari ingatan model.
+2. Gunakan `data/current_facts.json` (fakta bertanggal + sumber) atau arahkan pengguna ke sumber resmi.
+3. Klaim frekuensi/angka ("masih sering", "berapa kasus") wajib punya sumber bertanggal; jika tidak ada, nyatakan batas pengetahuan.
+4. Jangan menyatakan opini sebagai fakta. Bedakan definisi, data, dan interpretasi.
