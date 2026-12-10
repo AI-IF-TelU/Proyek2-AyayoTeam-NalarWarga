@@ -41,6 +41,12 @@ outputs/_fp16_base/
 outputs/_*.py
 outputs/_*.txt
 
+# Reports hasil Run All (generated, jangan commit)
+outputs/reports/
+
+# Script lokal (jangan commit)
+scripts/
+
 docs/ai-logs/raw
 
 # Unsloth generated cache (regenerated on import)
