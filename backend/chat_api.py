@@ -58,8 +58,10 @@ CURRENT_PERSON = re.compile(
 CURRENT_TERM = re.compile(
     r"\b(sekarang|saat ini|terkini|tahun ini|2025|2026)\b", re.IGNORECASE)
 FREQUENCY = re.compile(
-    r"\b(masih\s+(sering|terjadi|banyak)|seringkah|seberapa\s+sering|frekuensi|"
-    r"berapa\s+(banyak|kasus)|angka\s+kasus|persentase)\b", re.IGNORECASE)
+    r"\b(masih\s+seringkah|seringkah|seberapa\s+sering|berapa\s+sering|frekuensi|"
+    r"berapa\s+(banyak|kasus)|angka\s+kasus|persentase|jumlah\s+kasus)\b", re.IGNORECASE)
+CAUSAL = re.compile(
+    r"\b(kenapa|mengapa|sebab|penyebab|faktor|alasan)\b", re.IGNORECASE)
 CURRENT_POLICY = re.compile(
     r"\b(harga|upah minimum|subsidi|apbn|apbd|anggaran)\b[^.?!]{0,50}\b"
     r"(sekarang|terkini|tahun ini|2025|2026)\b", re.IGNORECASE)
@@ -162,7 +164,7 @@ def _retrieve_knowledge(text: str) -> dict | None:
 def classify_intent(text: str) -> str:
     if CURRENT_PERSON.search(text):
         return "current_person"
-    if FREQUENCY.search(text):
+    if FREQUENCY.search(text) and not CAUSAL.search(text):
         return "frequency"
     if CURRENT_POLICY.search(text):
         return "current_policy"
