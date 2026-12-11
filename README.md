@@ -42,6 +42,8 @@ Kanal demo final adalah **Telegram Bot** yang dibuat melalui **@BotFather**. Tok
 - Pertanyaan tentang pejabat/fakta terkini **tidak ditebak**; diarahkan ke sumber resmi.
 - Pertanyaan frekuensi/angka diberi peringatan data dan penjelasan konsep.
 - Fakta bertanggal/RAG dokumen eksternal opsional; retrieval-lite 5.000 QA (`data/processed_grounded/*.jsonl`) dipakai backend untuk grounding + sitasi (`qa_index=5000`), sedangkan `current_facts.json`/`rag_docs.jsonl` belum tersedia (`facts=0`, `knowledge=0`).
+- Model runtime: Modelfile menulis `PARAMETER num_gpu 0` **hanya di Windows** (Vulkan lokal berhenti di tengah generasi: `ggml_vulkan: device lost on Vulkan0` → Ollama HTTP 500). Di Linux/Kaggle parameter itu tidak ditulis, sehingga Ollama memakai GPU (CUDA) otomatis.
+- Backend membuang baris `Batas:`/`Sumber:` yang ditulis model; sitasi hanya ditempel dari hasil retrieval. Jalur fallback mengembalikan jawaban dataset tanpa menggandakan `Inti:` atau blok sitasi.
 - Runbook Telegram: `docs/TELEGRAM_SETUP.md`.
 - Evaluasi base vs fine-tuned ada di Bagian 4 notebook; skor rubrik diisi manual dari output aktual.
 

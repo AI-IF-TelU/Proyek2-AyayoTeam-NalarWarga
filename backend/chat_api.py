@@ -11,6 +11,7 @@ import json
 import logging
 import math
 import os
+import platform
 import re
 import time
 from collections import Counter
@@ -323,8 +324,10 @@ def _build_messages(session_id: str | None, message: str, extra_system: str = ""
 
 
 def call_ollama(messages: list[dict], temperature: float = 0.4) -> dict:
-    payload = {"model": MODEL_NAME, "messages": messages, "stream": False,
-               "options": {"temperature": temperature, "num_predict": 512}}
+    options = {"temperature": temperature, "num_predict": 512}
+    if platform.system() == "Windows":
+        options["num_gpu"] = 0  # Vulkan lokal tidak stabil; GPU tetap dipakai di Linux/Kaggle
+    payload = {"model": MODEL_NAME, "messages": messages, "stream": False, "options": options}
     try:
         r = requests.post(f"{OLLAMA_API_BASE}/api/chat", json=payload, timeout=180)
         if r.status_code != 200:
@@ -332,6 +335,23 @@ def call_ollama(messages: list[dict], temperature: float = 0.4) -> dict:
         return {"reply": r.json().get("message", {}).get("content", "").strip(), "error": None}
     except Exception as exc:
         return {"reply": "", "error": f"Gagal memanggil model: {exc}"}
+
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+_MODEL_CITE_RE = re.compile(r"(?im)^[ \t]*(batas|sumber)\s*:")
+
+
+def _clean_reply(text: str) -> str:
+    """Buang escape terminal dan baris "Batas:/Sumber:" yang ditulis model sendiri.
+
+    Sitasi hanya boleh berasal dari retrieval (_source_labels); model 3B ini terbukti
+    mengarang baris sitasi karena format dataset ikut terlatih.
+    """
+    text = _ANSI_RE.sub("", text or "")
+    cut = _MODEL_CITE_RE.search(text)
+    if cut:
+        text = text[: cut.start()]
+    return text.strip()
 
 
 @app.get("/health")
@@ -397,18 +417,23 @@ def chat_endpoint(request: ChatRequest):
     sources = _source_labels(qa_hits)
     result = call_ollama(_build_messages(request.session_id, message, extra, context), temperature)
     if result["error"]:
+        logger.warning("model error: %s", result["error"])
         if qa_hits:
-            reply = (f"Inti: {qa_hits[0][1]['answer']}\n\n"
-                     f"Batas: jawaban ini diambil dari sumber dataset; periksa sumber resmi "
-                     f"untuk versi terbaru.\n\nSumber: {sources[0]}")
+            reply = qa_hits[0][1]["answer"].strip()
+            reply += ("\n\nCatatan: model sedang tidak tersedia; "
+                      "jawaban ini diambil langsung dari dataset.")
             return ChatResponse(reply=reply, session_id=request.session_id,
                                 timestamp=timestamp, intent=intent, sources=sources[:3])
         return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
                             error=result["error"], intent=intent)
-    reply = result["reply"]
+    reply = _clean_reply(result["reply"])
+    if not reply:
+        reply = qa_hits[0][1]["answer"].strip() if qa_hits else ""
     if extra:
-        reply = f"{_caveat()}\n\n{reply}"
-    elif context and sources and not re.search(r"\bsumber\s*:", reply, re.I):
+        reply = f"{_caveat()}\n\n{reply}".strip()
+    if not reply:
+        reply = "Maaf, jawaban belum tersedia."
+    if sources:
         reply = f"{reply}\n\nSumber: " + "; ".join(sources[:3])
 
     history = SESSIONS.get(_key(request.session_id), [])

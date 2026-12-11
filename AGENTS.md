@@ -65,6 +65,16 @@ Dataset di-*generate* per tahapnya sesuai Sub-issue (Anggota 1) melalui siklus P
 - Aturan lengkap: subtask `M4-T04-S05` di `docs/TEAM_TASKS.md`.
 - Jangan membuat notebook tambahan kecuali disetujui tim.
 
-## 6. Penyelesaian task
+## 6. Pencatatan prompt omp.sh (bukti laporan)
+
+Seluruh prompt pengguna pada folder/proyek ini melalui **omp.sh** dicatat lengkap — hanya prompt, tanpa respons — lalu digabung menjadi satu `.md` + satu `.pdf` di `docs/omp-prompt-log/`. Log plugin Kilo di `docs/ai-logs/` terpisah dan tidak boleh digabung.
+
+- Sumber: arsip sesi omp.sh untuk folder ini (`archive.sessions` + `archive.messages(kinds=["user"])`; cadangan `archive.session().prompts` bila transkrip sesi tidak memuat pesan pengguna). Semua sesi, bukan hanya sesi berjalan.
+- Store kanonis: `docs/omp-prompt-log/prompts.jsonl`; hasil baca: `PROMPT-LOG.md` dan `PROMPT-LOG.pdf`.
+- Alur: `python scripts/build_prompt_log.py import-dump <dump.json>` (gabung + render ulang), `add --text "..."` untuk prompt yang belum terindeks, `build` untuk render ulang, `list` untuk ringkasan.
+- Log Kilo Code terpisah: hasil di `docs/prompt-log/PROMPT-LOG.md` + `.pdf` (store: `docs/prompt-log/prompts.jsonl`). `kilo import` membaca `docs/ai-logs/reports/*.md` bila laporan masih ada; `kilo build` merender ulang dari store.
+- Perbarui log setiap ada prompt baru. Prompt dicatat apa adanya; jangan diringkas. Jangan commit/push direktori log ini kecuali diminta pemilik repo.
+
+## 7. Penyelesaian task
 
 Task selesai hanya jika acceptance criteria pada Issue terpenuhi, kode/notebook diuji sesuai kemampuan saat ini, dokumentasi diperbarui, dan perubahan notebook direview minimal satu anggota lain. Laporkan hal yang belum dapat diuji.

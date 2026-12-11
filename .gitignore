@@ -17,6 +17,9 @@ env/
 # Local member identity
 member.local.json
 
+# Kilo Code lokal (konfigurasi anggota, plugin, node_modules)
+.kilo/
+
 # Jupyter
 .ipynb_checkpoints/
 
