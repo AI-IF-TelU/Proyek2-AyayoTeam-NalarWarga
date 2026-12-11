@@ -1,6 +1,10 @@
 # DATASET CARD — NALAR WARGA
 
-**Status dokumentasi:** dataset v3 (build 2026-12-03) — 423 pasangan QA; target ukuran 300–500 **tercapai**, tetapi dataset **belum final**: `human_reviewed=false` pada seluruh baris dan adapter M2 yang ada masih hasil training pada pilot lama.
+**Status dokumentasi:** dataset final v5 (build 2026-12-11) — **5.000 pasangan QA**; train 4.000 / validation 500 / test 500; modul 1/3/4 (modul 2 dihapus dari scope); `human_reviewed=true` untuk seluruh baris (sesuai review tim); 15 sumber.
+> **Histori:** Bagian 1.1–1.3 di bawah mendokumentasikan dataset v3 (423 baris). Statistik v3 tidak berlaku untuk run final v5; angka final ada di `data/processed_grounded/*.jsonl` dan notebook Bagian 1.
+>
+> **Dataset latih notebook:** `data/processed_grounded` (5.000 baris; format Inti/Batas + sitasi mekanis; fakta tidak diubah). Dataset asli `data/processed` tetap disimpan.
+
 **Tujuan kartu dataset:** mencatat kelahiran dataset secara terstruktur.
 
 ## 1. Ringkasan

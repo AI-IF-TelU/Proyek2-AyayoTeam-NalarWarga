@@ -25,7 +25,7 @@ Repository ini menyiapkan satu notebook utama sebagai tutorial end-to-end proyek
 | Base LLM | Qwen2.5-3B-Instruct |
 | Fine-tuning | Unsloth + QLoRA (4-bit NF4 + adapter LoRA) |
 | Inference & deployment | Ollama + model GGUF terkuantisasi |
-| Knowledge retrieval (RAG) | LlamaIndex |
+| Knowledge retrieval (RAG) | Retrieval-lite 5.000 QA (TF-IDF) untuk demo; LlamaIndex opsi pasca-evaluasi |
 | Kanal | Telegram Bot via @BotFather (final) |
 | Visualisasi | Grafik (matplotlib) dan catatan hasil langsung di notebook |
 | Target dataset | Satu JSONL hasil kurasi, 300–500 pasangan QA tervalidasi (4 modul + literasi informasi) |
@@ -37,11 +37,13 @@ Kanal demo final adalah **Telegram Bot** yang dibuat melalui **@BotFather**. Tok
 
 ## Perilaku jawaban chatbot
 
-- Jawaban umum mengikuti kontrak **Inti → Analogi → Proses → Contoh → Batas** (prompt + bank contoh dinamis `data/fewshot_bank.json`; backend memilih 2 contoh sesuai intent/kata kunci).
+- Jawaban umum mengikuti panduan sederhana, netral, dan edukatif; format **Inti → Analogi → Proses → Contoh → Batas** belum diwajibkan di prompt final.
+- Backend melakukan retrieval 5.000 QA dari `data/processed_grounded/*.jsonl` (format + sitasi) untuk grounding + sitasi; sumber hanya ditampilkan jika URL-nya http(s).
 - Pertanyaan tentang pejabat/fakta terkini **tidak ditebak**; diarahkan ke sumber resmi.
 - Pertanyaan frekuensi/angka diberi peringatan data dan penjelasan konsep.
-- Fakta bertanggal dapat diisi di `data/current_facts.json` (contoh skema: `data/current_facts.example.json`).
-- Evaluasi base vs fine-tuned ada di Bagian 5 notebook; skor rubrik diisi manual dari output aktual.
+- Fakta bertanggal/RAG dokumen eksternal opsional; retrieval-lite 5.000 QA (`data/processed_grounded/*.jsonl`) dipakai backend untuk grounding + sitasi (`qa_index=5000`), sedangkan `current_facts.json`/`rag_docs.jsonl` belum tersedia (`facts=0`, `knowledge=0`).
+- Runbook Telegram: `docs/TELEGRAM_SETUP.md`.
+- Evaluasi base vs fine-tuned ada di Bagian 4 notebook; skor rubrik diisi manual dari output aktual.
 
 ## Proses penulisan bersama
 
@@ -165,13 +167,15 @@ pytest
 jupyter lab
 ```
 
-Buka `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`, pilih kernel **Python (Nalar Warga)**, dan jalankan sel pertama. Notebook masih berupa kerangka — error "cell not implemented" pada tahap yang belum dikerjakan adalah wajar.
+Buka `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`, pilih kernel **Python (Nalar Warga)**, lalu jalankan sel 0.2–0.4 dan `Run All` (Kaggle/Colab GPU). Sel training/eval membutuhkan GPU; tanpa GPU sel mencetak `SKIP`.
 
 ## Status dataset
 
-Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom 4 modul); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target akhir: satu JSONL berisi 300–500 pasangan QA tervalidasi dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris. JSONL dipilih karena `messages` berupa array bersarang dan teks Indonesia/Unicode tidak perlu escaping kolom seperti pada CSV; format ini juga langsung dimuat pipeline Hugging Face/Unsloth.
+Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom **modul 1/3/4**; modul 2 dihapus dari scope); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target awal: satu JSONL berisi 300–500 pasangan QA tervalidasi; keputusan final tim: **5.000 pasangan QA** dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris. JSONL dipilih karena `messages` berupa array bersarang dan teks Indonesia/Unicode tidak perlu escaping kolom seperti pada CSV; format ini juga langsung dimuat pipeline Hugging Face/Unsloth.
 
-**Status per 2026-12-03 (dataset v3):** dataset berisi **423 pasangan QA** (train=336 / validation=39 / test=48), keempat modul terisi (Modul 1=143, Modul 2=138, Modul 3=107, Modul 4=35), 340 topik unik, 37 baris `time_sensitive`. Sumber: 14 PDF peraturan (10 PDF JDIH BPK + UUD 1945 + UU 7/2017 + UU 2/2011 + UU 2/2008), Buku Pintar Pemilu dan Demokrasi (KPU), dan 20 snapshot web resmi (KPU, DPR, Bawaslu, BPIP, JDIH BPK). Semua 15 PDF diekstrak via OCR ke `data/interim/ocr/*.txt` (1.494 halaman). PDF dan HTML mentah sudah dihapus setelah dataset dibekukan; yang tersisa adalah dataset final CSV/JSONL, teks OCR, dan artefak hasil run di `outputs/`. Validasi otomatis (skema, duplikasi, chat template, provenance, kebocoran split) berstatus **PASS** dengan 419 baris `valid` + 4 `flagged`, tetapi **human review belum dilakukan** (`human_reviewed=false`) sehingga dataset belum final. Adapter M2 yang ada masih hasil training pada pilot lama 20 baris dan **wajib dilatih ulang** pada dataset v3 (konfigurasi 252 langkah); training belum dijalankan di mesin ini. Rincian dan keterbatasan: `docs/DATASET_CARD.md`.
+**Status final per 2026-12-11 (dataset v5):** dataset berisi **5.000 pasangan QA** (train=4.000 / validation=500 / test=500), modul 1=3.939, modul 3=962, modul 4=99; **modul 2 dihapus dari scope**; 15 sumber; `human_reviewed=true` untuk seluruh baris (sesuai review tim). Dataset latih notebook: `data/processed_grounded` (`grounded-format-v1`: Inti/Batas + sitasi; 1.207 baris `time_sensitive`). Detail aktual ada di `data/processed_grounded/*.jsonl` dan notebook Bagian 1.
+
+**Histori v3 (2026-12-03):** dataset berisi **423 pasangan QA** (train=336 / validation=39 / test=48), keempat modul terisi (Modul 1=143, Modul 2=138, Modul 3=107, Modul 4=35), 340 topik unik, 37 baris `time_sensitive`. Sumber: 14 PDF peraturan (10 PDF JDIH BPK + UUD 1945 + UU 7/2017 + UU 2/2011 + UU 2/2008), Buku Pintar Pemilu dan Demokrasi (KPU), dan 20 snapshot web resmi (KPU, DPR, Bawaslu, BPIP, JDIH BPK). Semua 15 PDF diekstrak via OCR ke `data/interim/ocr/*.txt` (1.494 halaman). PDF dan HTML mentah sudah dihapus setelah dataset dibekukan; yang tersisa adalah dataset final CSV/JSONL, teks OCR, dan artefak hasil run di `outputs/`. Validasi otomatis (skema, duplikasi, chat template, provenance, kebocoran split) berstatus **PASS** dengan 419 baris `valid` + 4 `flagged`, tetapi **human review belum dilakukan** (`human_reviewed=false`) sehingga dataset belum final. Adapter M2 yang ada masih hasil training pada pilot lama 20 baris dan **wajib dilatih ulang** pada dataset v3 (konfigurasi 252 langkah); training belum dijalankan di mesin ini. Rincian dan keterbatasan: `docs/DATASET_CARD.md`.
 
 Dataset di-generate per tahap Sub-issue Anggota 1 melalui siklus Planning → persetujuan → Execution. Jangan mengunduh di luar sumber yang disepakati, scraping/crawling tanpa persetujuan, membuat data sintetis, split tak terkontrol, atau fine-tuning sebelum dataset final tersedia.
 

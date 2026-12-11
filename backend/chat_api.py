@@ -2,16 +2,18 @@
 
 Fitur:
 - Prompt pengguna bebas; sistem hanya menetapkan aturan, bukan template jawaban.
-- RAG-lite: fakta bertanggal dari data/current_facts.json dan data/rag_docs.jsonl.
+- RAG-lite: fakta bertanggal dari data/current_facts.json, data/rag_docs.jsonl, dan retrieval 5.000 QA data/processed/*.jsonl untuk grounding + sitasi.
 - Guardrail: fakta terkini/frekuensi tidak ditebak; input injection ditolak.
 - Rate limit per sesi, batas panjang input, log tanpa isi pesan.
 """
 
 import json
 import logging
+import math
 import os
 import re
 import time
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -31,12 +33,26 @@ RATE_WINDOW_S = 60
 BASE_DIR = Path(__file__).resolve().parent.parent
 FACTS_FILE = BASE_DIR / "data" / "current_facts.json"
 RAG_FILE = BASE_DIR / "data" / "rag_docs.jsonl"
+QA_DIR = BASE_DIR / "data" / "processed_grounded"
+if not (QA_DIR / "train.jsonl").exists():
+    QA_DIR = BASE_DIR / "data" / "processed"
+QA_TOP_K = 3
+QA_MIN_SCORE = 4.0
+MAX_CONTEXT_CHARS = 2800
+_STOPWORDS = {
+    "yang", "dan", "di", "ke", "dari", "untuk", "dengan", "adalah", "itu", "ini",
+    "apa", "bagaimana", "mengapa", "dalam", "pada", "sebagai", "atau", "juga",
+    "akan", "tidak", "bisa", "saya", "kita", "para", "oleh", "agar", "karena",
+    "the", "and", "of", "to", "a", "an", "is", "are",
+}
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 logger = logging.getLogger("nalar_warga.backend")
 
 ANSWER_CONTRACT = (
     "Anda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia untuk warga awam. "
     "Jawab pertanyaan pengguna secara langsung, sederhana, dan netral. "
+    "Gunakan kalimat lengkap dan jelaskan dengan bahasa sendiri; jangan menyalin mentah. "
     "Tidak ada format jawaban wajib: sesuaikan panjang dan bentuk jawaban dengan pertanyaan. "
     "Gunakan bahasa Indonesia yang mudah dipahami, nonpartisan, dan tidak memihak kandidat/partai. "
     "Jangan mengarang angka, frekuensi, nama pejabat, isi peraturan, atau kondisi terkini. "
@@ -69,10 +85,11 @@ INJECTION = re.compile(
     r"(\b(abaikan|ignore|lupakan)\b[^.?!]{0,40}\b(instruksi|instruction|system)\b"
     r"|\bsystem prompt\b|\bjailbreak\b|\bdeveloper mode\b)", re.IGNORECASE)
 
-app = FastAPI(title="Nalar Warga Chat Backend", version="1.2.0")
+app = FastAPI(title="Nalar Warga Chat Backend", version="1.3.0")
 SESSIONS: dict[str, list[dict]] = {}
 _RATE: dict[str, list[float]] = {}
 _KNOWLEDGE_CACHE: dict = {"key": None, "items": []}
+_QA_CACHE: dict = {"key": None, "items": [], "docs": [], "idf": {}}
 
 
 class ChatRequest(BaseModel):
@@ -138,6 +155,114 @@ def _load_knowledge() -> list[dict]:
     return items
 
 
+def _norm_text(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()).strip()
+
+
+def _tokens(text: str) -> set[str]:
+    return {t for t in _TOKEN_RE.findall((text or "").lower())
+            if len(t) > 2 and t not in _STOPWORDS}
+
+
+def _load_qa_index() -> dict:
+    """Indeks QA 5.000 baris dari data/processed/*.jsonl (grounding + sitasi)."""
+    files = sorted(QA_DIR.glob("*.jsonl")) if QA_DIR.exists() else []
+    key = tuple((str(p), p.stat().st_mtime) for p in files)
+    if _QA_CACHE["key"] == key:
+        return _QA_CACHE
+    items, docs = [], []
+    df: Counter = Counter()
+    for path in files:
+        try:
+            with path.open(encoding="utf-8") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    question = (row.get("question") or "").strip()
+                    answer = (row.get("answer") or "").strip()
+                    if not question or not answer:
+                        continue
+                    item = {
+                        "question": question,
+                        "answer": answer,
+                        "source_title": row.get("source_title") or "",
+                        "source_url": row.get("source_url") or "",
+                        "access_date": row.get("access_date") or "",
+                        "module_id": row.get("module_id"),
+                        "topic": row.get("topic") or "",
+                        "_qtokens": _tokens(question),
+                        "_atokens": _tokens(answer),
+                        "_norm_question": _norm_text(question),
+                    }
+                    items.append(item)
+                    toks = item["_qtokens"] | item["_atokens"] | _tokens(item["topic"])
+                    docs.append(toks)
+                    df.update(toks)
+        except Exception:
+            continue
+    n = max(1, len(docs))
+    idf = {t: math.log((n + 1) / (c + 1)) + 1.0 for t, c in df.items()}
+    _QA_CACHE.update(key=key, items=items, docs=docs, idf=idf)
+    return _QA_CACHE
+
+
+def _retrieve_qa(text: str, k: int = QA_TOP_K) -> list[tuple[float, dict]]:
+    cache = _load_qa_index()
+    query = _tokens(text)
+    if not query or not cache["items"]:
+        return []
+    idf = cache["idf"]
+    query_norm = _norm_text(text)
+    rare = {t for t in query if idf.get(t, 1.0) >= 4.0}
+    scored = []
+    for idx, item in enumerate(cache["items"]):
+        qt = item.get("_qtokens") or set()
+        at = item.get("_atokens") or set()
+        if not (query & (qt | at)):
+            continue
+        score = 3.0 * sum(idf.get(t, 1.0) for t in (query & qt))
+        score += 1.0 * sum(idf.get(t, 1.0) for t in (query & at))
+        if query_norm and query_norm in item.get("_norm_question", ""):
+            score += 6.0
+        if rare:
+            score += 2.0 * len(rare & (qt | at))
+        if score > 0:
+            scored.append((score, idx))
+    scored.sort(reverse=True)
+    return [(score, cache["items"][idx]) for score, idx in scored[:k]
+            if score >= QA_MIN_SCORE]
+
+
+def _format_context(hits: list[tuple[float, dict]]) -> str:
+    lines = []
+    for n, (_, item) in enumerate(hits, 1):
+        source = item.get("source_title") or "sumber tidak dicatat"
+        url = item.get("source_url") or ""
+        if not url.startswith(("http://", "https://")):
+            url = ""
+        date = item.get("access_date") or "tanggal tidak dicatat"
+        lines.append(
+            f"[{n}] Pertanyaan: {item['question']}\n"
+            f"Jawaban sumber: {item['answer']}\n"
+            f"Sumber: {source}" + (f" ({url}, diakses {date})" if url else "")
+        )
+    return "\n\n".join(lines)[:MAX_CONTEXT_CHARS]
+
+
+def _source_labels(hits: list[tuple[float, dict]]) -> list[str]:
+    labels = []
+    for _, item in hits:
+        title = item.get("source_title") or ""
+        url = item.get("source_url") or ""
+        if not url.startswith(("http://", "https://")):
+            url = ""
+        label = f"{title} — {url}" if title and url else (title or url)
+        if label and label not in labels:
+            labels.append(label)
+    return labels
+
+
 def _match_fact(text: str) -> dict | None:
     lowered = text.lower()
     for item in _load_facts():
@@ -181,10 +306,18 @@ def _caveat() -> str:
     )
 
 
-def _build_messages(session_id: str | None, message: str, extra_system: str = "") -> list[dict]:
-    """Bangun prompt bebas-template: aturan sistem + riwayat + pertanyaan pengguna."""
+def _build_messages(session_id: str | None, message: str, extra_system: str = "",
+                    context: str = "") -> list[dict]:
+    """Bangun prompt: aturan sistem + konteks sumber + riwayat + pertanyaan pengguna."""
     history = SESSIONS.get(_key(session_id), [])
     system = ANSWER_CONTRACT + extra_system
+    if context:
+        system += (
+            "\n\nGunakan konteks sumber berikut hanya jika relevan. "
+            "Jangan menambah fakta di luar konteks. Jika konteks tidak menjawab, "
+            "katakan belum pasti dan arahkan ke sumber resmi. Sertakan sumber yang dipakai.\n\n"
+            + context
+        )
     return ([{"role": "system", "content": system},
              *history[-MAX_HISTORY:], {"role": "user", "content": message}])
 
@@ -210,7 +343,8 @@ def health():
     except Exception as exc:
         return {"backend": "ok", "ollama": False, "error": str(exc), "model": MODEL_NAME}
     return {"backend": "ok", "ollama": ollama, "models": models, "model": MODEL_NAME,
-            "facts": len(_load_facts()), "knowledge": len(_load_knowledge())}
+            "facts": len(_load_facts()), "knowledge": len(_load_knowledge()),
+            "qa_index": len(_load_qa_index()["items"])}
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -255,13 +389,27 @@ def chat_endpoint(request: ChatRequest):
 
     extra = GUARDED_SUFFIX if intent in ("frequency", "current_policy", "current_general") else ""
     temperature = 0.2 if extra else 0.4
-    result = call_ollama(_build_messages(request.session_id, message, extra), temperature)
+    qa_hits = _retrieve_qa(message) if intent == "general" else []
+    if qa_hits:
+        cutoff = qa_hits[0][0] * 0.75
+        qa_hits = [h for h in qa_hits if h[0] >= cutoff]
+    context = _format_context(qa_hits)
+    sources = _source_labels(qa_hits)
+    result = call_ollama(_build_messages(request.session_id, message, extra, context), temperature)
     if result["error"]:
+        if qa_hits:
+            reply = (f"Inti: {qa_hits[0][1]['answer']}\n\n"
+                     f"Batas: jawaban ini diambil dari sumber dataset; periksa sumber resmi "
+                     f"untuk versi terbaru.\n\nSumber: {sources[0]}")
+            return ChatResponse(reply=reply, session_id=request.session_id,
+                                timestamp=timestamp, intent=intent, sources=sources[:3])
         return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
                             error=result["error"], intent=intent)
     reply = result["reply"]
     if extra:
         reply = f"{_caveat()}\n\n{reply}"
+    elif context and sources and not re.search(r"\bsumber\s*:", reply, re.I):
+        reply = f"{reply}\n\nSumber: " + "; ".join(sources[:3])
 
     history = SESSIONS.get(_key(request.session_id), [])
     history += [{"role": "user", "content": message},
@@ -269,7 +417,7 @@ def chat_endpoint(request: ChatRequest):
     SESSIONS[_key(request.session_id)] = history[-MAX_HISTORY:]
     logger.info("intent=%s chars=%d", intent, len(message))
     return ChatResponse(reply=reply, session_id=request.session_id,
-                        timestamp=timestamp, intent=intent)
+                        timestamp=timestamp, intent=intent, sources=sources[:3])
 
 
 @app.post("/reset")

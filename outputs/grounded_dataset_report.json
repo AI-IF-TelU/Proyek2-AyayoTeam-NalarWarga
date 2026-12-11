@@ -1,0 +1,22 @@
+{
+  "source_dir": "data\\processed",
+  "output_dir": "data\\processed_grounded",
+  "splits": {
+    "train": 4000,
+    "validation": 500,
+    "test": 500
+  },
+  "total": 5000,
+  "modules": {
+    "1": 3939,
+    "3": 962,
+    "4": 99
+  },
+  "answer_length_min": 244,
+  "answer_length_median": 355,
+  "answer_length_max": 760,
+  "unique_topics": 4568,
+  "time_sensitive": 1207,
+  "citation_rows": 5000,
+  "note": "Format/sitasi mekanis; tidak menambah fakta. Dataset asli tidak diubah."
+}
