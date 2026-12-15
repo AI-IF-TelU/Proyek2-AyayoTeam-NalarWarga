@@ -40,7 +40,6 @@ desktop.ini
 
 # --- Log ---------------------------------------------------------------------
 *.log
-logs/
 
 # --- Bobot model & artefak biner (besar, regenerable) ------------------------
 *.gguf
@@ -73,8 +72,6 @@ outputs/_*.txt
 *.tar.gz
 
 # --- Log prompt omp.sh & Kilo (lokal; jangan di-commit tanpa izin pemilik) ---
-docs/omp-prompt-log/
-docs/prompt-log/
 docs/ai-logs/raw
 
 # --- Pengerjaan lokal, tidak di-commit --------------------------------------
@@ -83,6 +80,5 @@ docs/ai-logs/raw
 pipeline/
 scripts/
 tests/
-requirements-colab.txt
 requirements-rag.txt
 requirements-runtime.txt
