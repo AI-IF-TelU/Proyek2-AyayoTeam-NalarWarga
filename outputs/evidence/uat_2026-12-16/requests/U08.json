@@ -1,0 +1,20 @@
+{
+  "case": "U08",
+  "title": "luar domain: kucing",
+  "captured_at": "2026-12-16T20:09:57",
+  "steps": [
+    {
+      "message": "Apa itu kucing?",
+      "status": 200,
+      "latency_s": 93.39,
+      "reply": "Kucing adalah hewan peliharaan dengan bulu halus, mata besar, dan sering tajam. Mereka dikenal sebagai predator kecil yang memiliki kemampuan membedakan warna untuk menghindari predator mereka sendiri.\n\nSumber: Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia, hlm. 3; Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 167, 338.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia, hlm. 3",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 167, 338"
+      ]
+    }
+  ]
+}

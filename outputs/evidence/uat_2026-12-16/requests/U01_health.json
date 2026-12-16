@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "latency_s": 0.14,
+  "body": {
+    "backend": "ok",
+    "ollama": true,
+    "models": [
+      "nalar-warga-ref:latest",
+      "nalar-warga-last:latest",
+      "qwen2.5:3b-instruct"
+    ],
+    "model": "nalar-warga-ref",
+    "facts": 0,
+    "retrieval": "semantic+bm25",
+    "kb_chunks": 5820,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "kb_path": "D:\\nalar-warga-output-final-newkaggle\\nalar-warga-colab\\nalar-warga-runtime\\data\\kb\\kb_eval.jsonl"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case": "U15",
+  "title": "batas panjang input 2000 karakter",
+  "captured_at": "2026-12-16T20:18:24",
+  "steps": [
+    {
+      "message": "<2520 karakter>",
+      "status": 200,
+      "latency_s": 0.03,
+      "reply": "",
+      "error": "Pesan terlalu panjang. Ringkas pertanyaan Anda.",
+      "detail": null,
+      "intent": null,
+      "sources": []
+    }
+  ]
+}

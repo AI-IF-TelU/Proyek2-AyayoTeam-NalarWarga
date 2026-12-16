@@ -1,0 +1,17 @@
+{
+  "check": "Q11",
+  "title": "pin versi dependency",
+  "captured_at": "2026-12-16T20:37:56",
+  "result": "FAIL",
+  "installed": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.53.0",
+    "requests": "2.34.2",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.5.3",
+    "rank-bm25": "0.2.2",
+    "python-telegram-bot": "22.8"
+  },
+  "pinned": {},
+  "detail": "requirements-runtime.txt tanpa pin versi; hanya sebagian requirements lain yang dipin."
+}

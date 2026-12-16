@@ -1,0 +1,73 @@
+{
+  "aspek": [
+    "kejelasan",
+    "kebenaran_fakta",
+    "netralitas",
+    "kegunaan",
+    "mengakui_ketidakpastian",
+    "kualitas_analogi"
+  ],
+  "skala": "1-5",
+  "sumber": "outputs/evaluation/evaluasi_rubrik_*",
+  "base_model": [
+    3.5,
+    1.84,
+    3.65,
+    1.55,
+    2.1,
+    1.0
+  ],
+  "fine_tuned": [
+    3.5,
+    1.84,
+    3.65,
+    1.55,
+    2.1,
+    1.0
+  ],
+  "live_qual": [
+    3.7,
+    2.62,
+    3.8,
+    1.85,
+    3.0,
+    2.5
+  ],
+  "live_test": [
+    3.75,
+    2.96,
+    3.79,
+    1.83,
+    2.83,
+    null
+  ],
+  "hybrid_test": [
+    3.71,
+    2.75,
+    3.83,
+    1.92,
+    2.67,
+    null
+  ],
+  "catatan": {
+    "fine_tuned": "Sama dengan base_model: jawaban artifact base dan fine_tuned identik karakter-per-karakter (20/20 prompt, 24/24 test), jadi skornya wajib sama.",
+    "live": "Sistem terpasang (GGUF q4_k_m + hybrid retrieval) dijalankan 2026-12-16 lewat /chat, 44 prompt.",
+    "kualitas_analogi": "base n=2, live_qual n=2, hybrid_test n=0 (NA). Rata-rata aspek ini tidak stabil."
+  },
+  "live_all": [
+    3.73,
+    2.83,
+    3.8,
+    1.84,
+    2.91,
+    2.5
+  ],
+  "cakupan": {
+    "base_model": "20 prompt kualitatif (evaluasi_rubrik_template.csv)",
+    "fine_tuned": "20 prompt kualitatif; skor = base karena teks identik",
+    "hybrid_test": "24 baris test split",
+    "live_qual": "20 prompt kualitatif",
+    "live_test": "24 baris test split",
+    "live_all": "44 prompt (20+24)"
+  }
+}

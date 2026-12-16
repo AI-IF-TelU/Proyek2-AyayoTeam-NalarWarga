@@ -1,0 +1,8 @@
+{
+  "check": "Q01",
+  "title": "kompilasi backend + pipeline",
+  "captured_at": "2026-12-16T20:35:16",
+  "returncode": 0,
+  "result": "PASS",
+  "log": "logs/compileall.txt"
+}

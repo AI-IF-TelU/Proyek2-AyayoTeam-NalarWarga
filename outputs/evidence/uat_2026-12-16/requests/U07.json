@@ -1,0 +1,21 @@
+{
+  "case": "U07",
+  "title": "analogi: demokrasi",
+  "captured_at": "2026-12-16T20:08:24",
+  "steps": [
+    {
+      "message": "Apa itu demokrasi? Beri analogi sederhana.",
+      "status": 200,
+      "latency_s": 96.28,
+      "reply": "Demokrasi adalah sistem di mana warga negara dapat memberikan pernyataan kepada pemimpin mereka tentang bagaimana mereka ingin ditangani dan mengatur hidupnya. Ini mirip seperti ketika Anda memilih penjual makanan yang akan membawakan makanan Anda, berdasarkan preferensi Anda.\n\nSumber: Dasar-Dasar Ilmu Politik, hlm. 133, 137; Buku Sistem Politik Indonesia, hlm. 296; Buku Pintar Pemilu dan Demokrasi (KPU), hlm. 7.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Dasar-Dasar Ilmu Politik, hlm. 133, 137",
+        "Buku Sistem Politik Indonesia, hlm. 296",
+        "Buku Pintar Pemilu dan Demokrasi (KPU), hlm. 7"
+      ]
+    }
+  ]
+}

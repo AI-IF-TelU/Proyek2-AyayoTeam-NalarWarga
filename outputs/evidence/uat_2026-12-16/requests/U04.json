@@ -1,0 +1,19 @@
+{
+  "case": "U04",
+  "title": "definisi: apa itu serangan fajar",
+  "captured_at": "2026-12-16T20:02:46",
+  "steps": [
+    {
+      "message": "Apa itu serangan fajar?",
+      "status": 200,
+      "latency_s": 108.18,
+      "reply": "Serangan fajar merujuk pada praktik politik di mana uang tunai diberikan kepada pemilih untuk membeli suara mereka. Ini biasanya dilakukan sebelum hari pencoblosan, biasanya setelah puncaknya terjadi dan sebelum acara-acara penting lainnya seperti pembacaan daftar pemilih atau penandatanganan surat pernyataan hak memilih.\n\nSumber: Politik Uang di Indonesia, hlm. 340, 383, 407-408.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Politik Uang di Indonesia, hlm. 340, 383, 407-408"
+      ]
+    }
+  ]
+}

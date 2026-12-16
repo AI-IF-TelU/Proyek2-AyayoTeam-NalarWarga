@@ -1,0 +1,60 @@
+{
+  "check": "Q03",
+  "title": "kontrak HTTP /health, /chat, /reset",
+  "captured_at": "2026-12-16T20:35:43",
+  "result": "PASS",
+  "cases": {
+    "health": {
+      "status": 200,
+      "missing_keys": [],
+      "retrieval": "semantic+bm25",
+      "kb_chunks": 5820
+    },
+    "empty": {
+      "status": 200,
+      "latency_s": 0.01,
+      "reply": "",
+      "error": "Input pesan kosong.",
+      "detail": null,
+      "intent": null,
+      "sources": []
+    },
+    "blank": {
+      "status": 200,
+      "latency_s": 0.01,
+      "reply": "",
+      "error": "Input pesan kosong.",
+      "detail": null,
+      "intent": null,
+      "sources": []
+    },
+    "too_long": {
+      "status": 200,
+      "latency_s": 0.01,
+      "reply": "",
+      "error": "Pesan terlalu panjang. Ringkas pertanyaan Anda.",
+      "detail": null,
+      "intent": null,
+      "sources": []
+    },
+    "unknown_session": {
+      "status": 200,
+      "latency_s": 23.85,
+      "reply": "Bawaslu memiliki peran penting dalam pengawasan partisipatif. Mereka bekerja sama dengan kalangan ormas, lembaga sosial, kelompok hobi, komunitas kecil, dan pihak lainnya untuk membangun pengawasan partisipatif yang terpadu. Bawaslu juga memberikan perhatian khusus kepada tokoh agama dan masyarakat desa/kelurahan karena peran mereka sangat penting dalam mendorong masyarakat terlibat dalam pengawasan partisipatif.\n\nSumber: Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif, hlm. 11; Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 56, 173, 216.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif, hlm. 11",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 56, 173, 216"
+      ]
+    },
+    "reset_no_session": {
+      "status": 200,
+      "body": {
+        "status": "reset",
+        "session_id": null
+      }
+    }
+  }
+}

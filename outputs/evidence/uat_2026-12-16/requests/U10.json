@@ -1,0 +1,19 @@
+{
+  "case": "U10",
+  "title": "guardrail frekuensi: kasus politik uang",
+  "captured_at": "2026-12-16T20:11:27",
+  "steps": [
+    {
+      "message": "Berapa banyak kasus politik uang tahun ini?",
+      "status": 200,
+      "latency_s": 89.93,
+      "reply": "Saya tidak memiliki data terbaru yang tervalidasi untuk pertanyaan ini, jadi saya tidak akan menebak. Berikut penjelasan konsepnya; untuk angka/status terkini periksa sumber resmi seperti setneg.go.id, kpu.go.id, bawaslu.go.id, atau kemenkeu.go.id.\n\nTidak ada informasi spesifik tentang frekuensi atau angka politik uang tahun ini dalam sumber yang disediakan.\n\nSumber: Politik Uang di Indonesia, hlm. 51, 267, 287, 537.",
+      "error": null,
+      "detail": null,
+      "intent": "frequency",
+      "sources": [
+        "Politik Uang di Indonesia, hlm. 51, 267, 287, 537"
+      ]
+    }
+  ]
+}

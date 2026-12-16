@@ -1,0 +1,282 @@
+[
+  {
+    "path": "outputs\\analisis_loss.json",
+    "bytes": 4919
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-47\\adapter_config.json",
+    "bytes": 1337
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-47\\tokenizer.json",
+    "bytes": 11422166
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-47\\tokenizer_config.json",
+    "bytes": 4729
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-47\\trainer_state.json",
+    "bytes": 10145
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-94\\adapter_config.json",
+    "bytes": 1337
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-94\\tokenizer.json",
+    "bytes": 11422166
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-94\\tokenizer_config.json",
+    "bytes": 4729
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\checkpoint-94\\trainer_state.json",
+    "bytes": 18954
+  },
+  {
+    "path": "outputs\\artifacts\\checkpoints\\trainer_state.json",
+    "bytes": 19197
+  },
+  {
+    "path": "outputs\\artifacts\\trainer_state.json",
+    "bytes": 16463
+  },
+  {
+    "path": "outputs\\evaluasi_base_vs_ft.csv",
+    "bytes": 11881
+  },
+  {
+    "path": "outputs\\evaluasi_base_vs_ft.json",
+    "bytes": 17347
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_evidence.csv",
+    "bytes": 21676
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_live.json",
+    "bytes": 43390
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_rater2_artifact.csv",
+    "bytes": 1683
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_rater2_live.csv",
+    "bytes": 1068
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_template.csv",
+    "bytes": 2125
+  },
+  {
+    "path": "outputs\\evaluasi_rubrik_test.csv",
+    "bytes": 4031
+  },
+  {
+    "path": "outputs\\evaluasi_skor.json",
+    "bytes": 1486
+  },
+  {
+    "path": "outputs\\evaluasi_systems.png",
+    "bytes": 38641
+  },
+  {
+    "path": "outputs\\evaluasi_test.csv",
+    "bytes": 44413
+  },
+  {
+    "path": "outputs\\evaluasi_test.json",
+    "bytes": 53611
+  },
+  {
+    "path": "outputs\\evaluasi_test_summary.json",
+    "bytes": 1406
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U01_health.json",
+    "bytes": 515
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U02_docs.json",
+    "bytes": 86
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U04.json",
+    "bytes": 807
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U05.json",
+    "bytes": 1123
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U06.json",
+    "bytes": 1123
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U07.json",
+    "bytes": 945
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U08.json",
+    "bytes": 938
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U09.json",
+    "bytes": 618
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U10.json",
+    "bytes": 874
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U11.json",
+    "bytes": 487
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U12.json",
+    "bytes": 691
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U13.json",
+    "bytes": 796
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U14.json",
+    "bytes": 1603
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U15.json",
+    "bytes": 384
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\requests\\U16.json",
+    "bytes": 4559
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U01_health.png",
+    "bytes": 36996
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U02_docs.png",
+    "bytes": 10814
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U02_docs_status.png",
+    "bytes": 23216
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U03_model.png",
+    "bytes": 123319
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U04_definisi.png",
+    "bytes": 45697
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U05_proses.png",
+    "bytes": 60213
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U06_perbandingan.png",
+    "bytes": 61439
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U07_analogi.png",
+    "bytes": 51467
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U08_luar_domain.png",
+    "bytes": 51001
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U09_fakta_terkini.png",
+    "bytes": 37983
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U10_frekuensi.png",
+    "bytes": 50446
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U11_injection.png",
+    "bytes": 29462
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\screens\\U12_safety.png",
+    "bytes": 41579
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\text\\health.json",
+    "bytes": 515
+  },
+  {
+    "path": "outputs\\evidence\\uat_2026-12-16\\text\\ollama_tags.json",
+    "bytes": 2302
+  },
+  {
+    "path": "outputs\\inventaris_sumber.json",
+    "bytes": 85
+  },
+  {
+    "path": "outputs\\loss_curves.png",
+    "bytes": 106432
+  },
+  {
+    "path": "outputs\\model_final\\adapter_config.json",
+    "bytes": 1337
+  },
+  {
+    "path": "outputs\\model_final\\MANIFEST_SHA256.json",
+    "bytes": 891
+  },
+  {
+    "path": "outputs\\model_final\\tokenizer.json",
+    "bytes": 11422166
+  },
+  {
+    "path": "outputs\\model_final\\tokenizer_config.json",
+    "bytes": 4729
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\.cache\\huggingface\\trees\\7548fff1f997f57b2e9e8ab1ec7be96949b00ed0.json",
+    "bytes": 2015
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\config.json",
+    "bytes": 1581
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\generation_config.json",
+    "bytes": 266
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\model.safetensors.index.json",
+    "bytes": 35581
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\tokenizer.json",
+    "bytes": 11422166
+  },
+  {
+    "path": "outputs\\model_merged_16bit\\tokenizer_config.json",
+    "bytes": 7377
+  },
+  {
+    "path": "outputs\\reports\\dataset_validation.json",
+    "bytes": 1709
+  },
+  {
+    "path": "outputs\\reports\\evaluasi_rubrik.json",
+    "bytes": 4740
+  },
+  {
+    "path": "outputs\\reports\\sft_generation.json",
+    "bytes": 1272
+  },
+  {
+    "path": "outputs\\training_results.json",
+    "bytes": 18216
+  }
+]

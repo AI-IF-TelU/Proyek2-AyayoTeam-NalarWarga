@@ -1,0 +1,13 @@
+{
+  "check": "Q09",
+  "title": "latensi sistem live",
+  "captured_at": "2026-12-16T20:37:55",
+  "result": "INFO",
+  "n": 44,
+  "min": 0.02,
+  "p50": 79.545,
+  "p95": 136.05,
+  "max": 170.1,
+  "mean": 81.42,
+  "target": "< 10 s untuk chat interaktif"
+}

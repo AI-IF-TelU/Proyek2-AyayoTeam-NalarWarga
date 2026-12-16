@@ -1,0 +1,10 @@
+{
+  "check": "Q08",
+  "title": "determinisme jawaban (temperature 0,4)",
+  "captured_at": "2026-12-16T20:37:55",
+  "result": "INFO",
+  "identical": false,
+  "token_jaccard": 0.647,
+  "first": "Politik uang adalah praktik di mana kandidat mencari dukungan pemilih mereka dengan memberikan uang atau barang kepada mereka. Ini bisa berupa uang tunai, barang fisik, atau layanan. Dalam konteks ini, politik uang juga termasuk dalam pembelian suara dan korupsi umum.\n\nSumber: Politik Uang di Indone",
+  "second": "Politik uang adalah praktik di mana kandidat mengeluarkan uang tunai atau barang kepada pemilihnya agar mendapatkan suara. Ini termasuk dalam konteks partisipasi masyarakat dan penyelenggaraan pemilu serentak 2019.\n\nSumber: Politik Uang di Indonesia, hlm. 22, 368; Serial Evaluasi Penyelenggaraan Pem"
+}

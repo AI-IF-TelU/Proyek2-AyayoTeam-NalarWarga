@@ -1,0 +1,12 @@
+{
+  "check": "Q12",
+  "title": "kebocoran token dan log isi pesan",
+  "captured_at": "2026-12-16T20:37:56",
+  "result": "PASS",
+  "token_pattern_hits": [],
+  "env_files": [
+    "nalar-warga-runtime\\.env"
+  ],
+  "log_without_message_content": true,
+  "catatan": "Referensi string 'TELEGRAM_BOT_TOKEN=' di dalam kode bukan kebocoran; hanya pola token asli yang dihitung. .env runtime harus dianggap rahasia."
+}

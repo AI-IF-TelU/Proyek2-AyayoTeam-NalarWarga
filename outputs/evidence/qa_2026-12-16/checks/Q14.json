@@ -1,0 +1,18 @@
+{
+  "check": "Q14",
+  "title": "cakupan endpoint",
+  "captured_at": "2026-12-16T20:37:56",
+  "result": "PASS",
+  "endpoints": [
+    "GET /health",
+    "POST /chat",
+    "POST /reset"
+  ],
+  "tested": [
+    "GET /docs",
+    "GET /health",
+    "GET /openapi.json",
+    "POST /chat",
+    "POST /reset"
+  ]
+}

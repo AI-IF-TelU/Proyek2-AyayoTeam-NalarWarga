@@ -1,0 +1,85 @@
+{
+  "check": "Q07",
+  "title": "kualitas retrieval hybrid",
+  "captured_at": "2026-12-16T20:36:31",
+  "result": "PASS",
+  "ready": true,
+  "chunks": 5820,
+  "load_s": 46.96,
+  "probes": [
+    {
+      "query": "Apa peran Bawaslu?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat"
+      ]
+    },
+    {
+      "query": "Apa itu serangan fajar?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia"
+      ]
+    },
+    {
+      "query": "Apa perbedaan DPR, DPD, dan DPRD?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Politik Uang di Indonesia",
+        "UU 7/2017",
+        "UU 7/2017"
+      ]
+    },
+    {
+      "query": "Bagaimana KPU menyelenggarakan pemilu?",
+      "hit_rank": 1,
+      "top_sources": [
+        "UU 15/2011",
+        "Buku Pintar Pemilu dan Demokrasi (KPU)",
+        "UU 7/2017"
+      ]
+    },
+    {
+      "query": "Apa itu politik uang?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Politik Uang di Indonesia",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat"
+      ]
+    },
+    {
+      "query": "Apa itu vote buying?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia"
+      ]
+    },
+    {
+      "query": "Bagaimana dana aspirasi digunakan?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia",
+        "Politik Uang di Indonesia"
+      ]
+    },
+    {
+      "query": "Apa saja larangan kampanye?",
+      "hit_rank": 1,
+      "top_sources": [
+        "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia",
+        "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia",
+        "Politik Uang di Indonesia"
+      ]
+    }
+  ],
+  "hit_at_3": 8,
+  "n": 8
+}

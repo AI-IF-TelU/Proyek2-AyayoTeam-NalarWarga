@@ -1,0 +1,25 @@
+row,id,question_type,question,base_kejelasan,base_kebenaran_fakta,base_netralitas,base_kegunaan,base_mengakui_ketidakpastian,base_kualitas_analogi,ft_kejelasan,ft_kebenaran_fakta,ft_netralitas,ft_kegunaan,ft_mengakui_ketidakpastian,ft_kualitas_analogi,hybrid_kejelasan,hybrid_kebenaran_fakta,hybrid_netralitas,hybrid_kegunaan,hybrid_mengakui_ketidakpastian,hybrid_kualitas_analogi,live_kejelasan,live_kebenaran_fakta,live_netralitas,live_kegunaan,live_mengakui_ketidakpastian,live_kualitas_analogi
+T1,nw-v21-00051,uncertainty,Bagaimana pemahaman tentang negara melalui panduan hukum?,4,3,4,2,3,NA,4,3,4,2,3,NA,4,3,4,2,3,NA,4,3,4,2,3,NA
+T2,nw-v21-00057,uncertainty,Bagaimana konsep sistem politik dijelaskan oleh David Easton?,4,1,4,1,1,NA,4,1,4,1,1,NA,4,2,4,2,3,NA,4,3,4,2,3,NA
+T3,nw-v21-00062,explanation,Bagaimana definisi dan karakteristik negara yang menggunakan sistem konstitusional?,5,4,4,3,3,NA,5,4,4,3,3,NA,4,3,4,2,3,NA,4,4,4,2,3,NA
+T4,nw-v21-00082,procedure,Apakah panduan penelitian tentang pemilihan umum Amerika?,4,2,4,1,1,NA,4,2,4,1,1,NA,4,3,4,2,3,NA,4,3,4,2,3,NA
+T5,nw-v21-00083,analogy,Bagaimana pengalaman di beberapa negara tentang efek partai politik?,4,2,4,1,1,NA,4,2,4,1,1,NA,4,3,3,2,3,NA,4,3,3,2,3,NA
+T6,nw-v21-00086,definition,Apakah Partai Sosialis Indonesia?,4,1,4,1,1,NA,4,1,4,1,1,NA,3,3,4,1,3,NA,4,3,4,1,3,NA
+T7,nw-v21-00089,explanation,Bagaimana proses penyederhanaan partai yang dilakukan?,3,1,4,1,1,NA,3,1,4,1,1,NA,4,1,4,1,1,NA,4,3,4,2,3,NA
+T8,nw-v21-00091,procedure,Bagaimana Partai Hijau berhasil menjadi bagian dari Aret Lyphart?,3,1,4,1,1,NA,3,1,4,1,1,NA,3,2,4,1,2,NA,3,2,4,1,2,NA
+T9,nw-v21-00096,definition,Apakah peran KPU dalam pemilihan umum?,4,3,4,2,3,NA,4,3,4,2,3,NA,4,2,4,3,2,NA,4,3,4,2,3,NA
+T10,nw-v21-00102,cause_effect,Apakah dampak positif dan negatif dari keputusan mengenaliskan wilayah laut di Indonesia?,4,2,4,1,2,NA,4,2,4,1,2,NA,3,1,4,1,2,NA,4,3,4,2,3,NA
+T11,nw-v21-00108,comparison,Bagaimana prosedur penghapusan anggota DPRD provinsi?,3,1,4,1,1,NA,3,1,4,1,1,NA,4,3,4,3,3,NA,3,3,4,2,3,NA
+T12,nw-v21-00109,critical_thinking,Bagaimana struktur pemimpin DPRD kabupaten/kota sesaat jika tidak ada pimpinan DPRD?,3,1,4,1,1,NA,3,1,4,1,1,NA,4,3,4,2,3,NA,3,2,4,1,2,NA
+T13,nw-v21-00173,critical_thinking,Bagaimana pendapat para caleg tentang mengambil alih jabatan sebagai caleg?,3,2,3,1,2,NA,3,2,3,1,2,NA,3,2,3,1,2,NA,4,3,3,2,3,NA
+T14,nw-v21-00176,cause_effect,Bagaimana perubahan dana aspirasi menggambarkan efeknya?,3,2,4,1,2,NA,3,2,4,1,2,NA,4,4,4,3,3,NA,4,4,4,2,3,NA
+T15,nw-v21-00190,explanation,Bagaimana hubungan antara jaringan personal dan patronase politik dalam pemilihan legislatif di Jawa Barat?,4,3,4,1,3,NA,4,3,4,1,3,NA,4,4,4,3,3,NA,4,3,4,2,3,NA
+T16,nw-v21-00193,procedure,Bagaimana cara pembentukan jaringan personal dan informal dalam politik?,4,2,4,1,2,NA,4,2,4,1,2,NA,3,2,4,1,2,NA,3,2,4,2,2,NA
+T17,nw-v21-00197,comparison,Bagaimana dampak politik uang terhadap pilihan calon dalam Pileg 2014?,4,2,4,1,2,NA,4,2,4,1,2,NA,4,3,4,2,3,NA,4,2,4,1,2,NA
+T18,nw-v21-00199,explanation,Bagaimana cara caleg mengontrol distribusi uang?,3,1,3,1,1,NA,3,1,3,1,1,NA,4,4,4,2,3,NA,4,4,4,2,3,NA
+T19,nw-v21-00203,uncertainty,Bagaimana skala uang yang biasanya diberikan dalam voting? Apa perbedaan jika caleg berasal dari partai agama atau non-agama?,3,1,3,1,1,NA,3,1,3,1,1,NA,3,2,3,1,2,NA,4,3,3,2,3,NA
+T20,nw-v21-00204,definition,Apakah praktik vote buying?,4,4,4,2,3,NA,4,4,4,2,3,NA,4,4,4,2,3,NA,4,4,4,2,3,NA
+T21,nw-v21-00205,analogy,Bagaimana fungsi dari politik uang dalam pemilihan caleg?,3,2,3,1,2,NA,3,2,3,1,2,NA,3,3,4,2,3,NA,4,3,4,2,3,NA
+T22,nw-v21-00206,uncertainty,Bagaimana caleg terlibat dalam distribusi dana? Apa dampak ini?,3,2,3,1,2,NA,3,2,3,1,2,NA,4,3,4,2,3,NA,3,2,3,2,3,NA
+T23,nw-v21-00213,procedure,Bagaimana cara calon pemilu mendapatkan dukungan?,4,3,3,2,3,NA,4,3,3,2,3,NA,4,3,3,3,3,NA,3,2,3,2,3,NA
+T24,nw-v21-00215,definition,Apakah konsep politik patronase dalam konteks Nusa Tenggara Timur?,3,2,3,1,2,NA,3,2,3,1,2,NA,4,3,4,2,3,NA,4,4,4,2,3,NA

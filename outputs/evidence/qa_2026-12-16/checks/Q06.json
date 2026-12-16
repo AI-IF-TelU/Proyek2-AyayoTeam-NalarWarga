@@ -1,0 +1,15 @@
+{
+  "check": "Q06",
+  "title": "integritas knowledge base + embedding",
+  "captured_at": "2026-12-16T20:35:44",
+  "result": "PASS",
+  "kb_chunks": 5820,
+  "embedding_shape": [
+    5820,
+    384
+  ],
+  "dtype": "float32",
+  "rows_match": true,
+  "non_finite": 0,
+  "zero_vectors": 0
+}

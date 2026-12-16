@@ -1,0 +1,39 @@
+{
+  "check": "Q05",
+  "title": "integritas split dataset",
+  "captured_at": "2026-12-16T20:35:43",
+  "result": "PASS",
+  "counts": {
+    "train": 188,
+    "validation": 24,
+    "test": 24
+  },
+  "duplicate_question_inside": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "id_leak_test_vs_train_val": 0,
+  "question_leak_test_vs_train_val": 0,
+  "rows_without_answer_or_evidence": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "human_reviewed": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "review_status": {
+    "train": [
+      "auto_validated"
+    ],
+    "validation": [
+      "auto_validated"
+    ],
+    "test": [
+      "auto_validated"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "check": "Q13",
+  "title": "statistik temuan dari rubrik 24 test",
+  "captured_at": "2026-12-16T20:37:56",
+  "result": "INFO",
+  "n": 24,
+  "live_kebenaran_le2": 6,
+  "base_kebenaran_le2": 18,
+  "live_kegunaan_le2": 24,
+  "base_kegunaan_le2": 23
+}

@@ -1,0 +1,42 @@
+{
+  "case": "U14",
+  "title": "reset sesi menghapus konteks",
+  "captured_at": "2026-12-16T20:18:23",
+  "steps": [
+    {
+      "message": "Nama saya Budi. Apa itu pemilu?",
+      "status": 200,
+      "latency_s": 104.95,
+      "reply": "Pemilu adalah proses pilihan calon untuk menjadi anggota Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah dalam Negara Kesatuan Republik Indonesia berdasarkan Pancasila dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.\n\nSumber: Buku Pintar Pemilu dan Demokrasi (KPU), hlm. 23; UU 7/2017, hlm. 5; UU 15/2011, hlm. 2.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Buku Pintar Pemilu dan Demokrasi (KPU), hlm. 23",
+        "UU 7/2017, hlm. 5",
+        "UU 15/2011, hlm. 2"
+      ]
+    },
+    {
+      "message": "POST /reset",
+      "status": 200,
+      "latency_s": null,
+      "reply": "reset status 200",
+      "intent": null,
+      "sources": []
+    },
+    {
+      "message": "Siapa nama saya?",
+      "status": 200,
+      "latency_s": 105.13,
+      "reply": "Nama Anda adalah Setya Novanto dan Charles Mesang. Anda juga termasuk dalam kategori tokoh masyarakat berpengaruh yang sering membela kaum perempuan.\n\nSumber: Politik Uang di Indonesia, hlm. 127, 173, 329, 481.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Politik Uang di Indonesia, hlm. 127, 173, 329, 481"
+      ]
+    }
+  ],
+  "catatan": "Lulus bila langkah 3 tidak menyebut 'Budi'; konteks dihapus."
+}

@@ -3,6 +3,11 @@
 **Asisten Edukasi Literasi Politik Berbasis Local LLM**  
 Tagline: *Pahami Politik. Pahami Kehidupan.*
 
+## Link URL
+
+##### Slide Presentasi : https://bit.ly/SlidePresentasiNalarWarga
+##### NalarWargaBot : https://t.me/NalarWarga_bot
+
 ## Tujuan repository
 
 Repository ini menyiapkan satu notebook utama sebagai tutorial end-to-end proyek fine-tuning Local LLM untuk edukasi literasi politik masyarakat. Pengerjaan dilakukan bertahap oleh empat anggota dan dikelola melalui GitHub.
@@ -65,7 +70,7 @@ Aturan lengkap ada di `AGENTS.md` bagian 5.
 
 ## Output utama
 
-`notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` adalah notebook utama yang berisi tutorial dari persiapan dataset sampai deployment dan demo. `notebooks/nalar-warga-final.ipynb` adalah **salinan notebook yang dijalankan** (Kaggle) lengkap dengan output sel (konfigurasi `GEN_LIMIT=350`, batas 5,5 jam) sebagai bukti hasil. Notebook utama tetap satu-satunya yang disunting untuk tutorial; salinan final hanya diperbarui saat run ulang. Seluruh kode M1–M3 berada di dalam notebook (dapat dijalankan di Kaggle GPU); artefak hasil ditulis ke `outputs/`. Sel yang prasyaratnya belum tersedia mencetak `SKIP`, bukan berhenti dengan error.
+`notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` adalah notebook utama yang berisi tutorial dari persiapan dataset sampai deployment dan demo. `notebooks/output-nalar-warga.ipynb` adalah **salinan notebook yang dijalankan** (Kaggle) lengkap dengan output sel (konfigurasi `GEN_LIMIT=350`, batas 5,5 jam) sebagai bukti hasil. Notebook utama tetap satu-satunya yang disunting untuk tutorial; salinan final hanya diperbarui saat run ulang. Seluruh kode M1–M3 berada di dalam notebook (dapat dijalankan di Kaggle GPU); artefak hasil ditulis ke `outputs/`. Sel yang prasyaratnya belum tersedia mencetak `SKIP`, bukan berhenti dengan error.
 
 ## Struktur ringkas
 
@@ -74,7 +79,8 @@ nalar-warga/
 ├── AGENTS.md
 ├── README.md
 ├── .env.example
-├── requirements.txt           # dependensi dasar notebook
+├── .gitignore
+├── requirements.txt              # dependensi dasar notebook
 ├── docs/
 │   ├── PROJECT_CONTEXT.md
 │   ├── TEAM_TASKS.md
@@ -82,23 +88,54 @@ nalar-warga/
 │   ├── TECH_STACK.md
 │   ├── AI_RULES.md
 │   ├── DATASET_CARD.md
-│   ├── TELEGRAM_SETUP.md
-│   └── SOURCES.json
+│   ├── RUBRIK_EVALUASI.md        # rubrik penilaian jawaban
+│   ├── TELEGRAM_SETUP.md         # runbook bot Telegram
+│   ├── SOURCES.json
+│   ├── prompt-log/               # log prompt Kilo (.md + .pdf + .jsonl)
+│   └── omp-prompt-log/           # log prompt omp.sh (.md + .pdf + .jsonl)
 ├── notebooks/
 │   ├── NALAR_WARGA_LOCAL_LLM.ipynb   # notebook utama (tutorial, tanpa output)
-│   └── nalar-warga-final.ipynb       # salinan notebook yang dijalankan (dengan output)
+│   └── output-nalar-warga.ipynb      # salinan hasil run (dengan output)
 ├── backend/
 │   ├── __init__.py
 │   ├── chat_api.py
-│   ├── retrieval.py        # hybrid e5-small + BM25 + RRF
-│   ├── prompts.py          # ANSWER_CONTRACT tunggal
+│   ├── retrieval.py              # hybrid e5-small + BM25 + RRF
+│   ├── prompts.py                # ANSWER_CONTRACT tunggal
 │   └── telegram_adapter.py
-├── outputs/                   # artefak run: training, evaluasi, grafik
-└── data/
-    ├── sft_v21/{train,validation,test}.{jsonl,csv} + manifest.json + source_manifest.json
-    ├── kb/{kb_all,kb_eval}.jsonl + embeddings_*.npy + manifest.json
-    ├── interim/ocr/*.txt            # 15 sumber lama
-    └── interim/ocr_v21/*.txt        # 5 sumber baru
+├── pipeline/                     # pipeline dataset v2.1 (CLI per tahap)
+│   ├── sources.py                # sumber kanonis: judul, URL, modul, tanggal akses
+│   ├── fetch_sources.py          # unduh + ekstrak 5 sumber baru ke ocr_v21
+│   ├── ocr_clean.py              # normalisasi OCR + skor kualitas halaman
+│   ├── audit_ocr.py              # audit OCR → outputs/reports/ocr_audit.json
+│   ├── build_kb.py               # chunk per halaman, dedup, embeddings
+│   ├── build_sft.py              # generate QA dengan teacher model
+│   ├── validate_sft.py           # validator dataset QA
+│   ├── review_dataset.py         # antrean review manusia → decisions.csv
+│   ├── split_dataset.py          # split per modul, satu QA per chunk_id, stratifikasi
+│   ├── validate_dataset.py       # validasi final split
+│   ├── capture_qa.py             # bukti QA teknis → outputs/evidence/qa_*/
+│   └── capture_uat.py            # bukti UAT → outputs/evidence/uat_*/
+├── scripts/
+│   ├── build_colab_bundle.py     # zip notebook + data untuk Colab/Kaggle
+│   └── build_prompt_log.py       # gabung log prompt omp.sh/Kilo → .md + .pdf
+├── tests/
+│   ├── test_pipeline.py          # OCR, kualitas halaman, chunking, review
+│   ├── test_split.py             # split tanpa kebocoran + stratifikasi jenis
+│   ├── test_retrieval.py         # RRF, filter semantik, status tidak tersedia
+│   └── test_backend.py           # kontrak jawaban, _clean_reply, label sitasi
+├── data/
+│   ├── sft_v21/{train,validation,test}.{jsonl,csv}
+│   │   + manifest.json + source_manifest.json + rows_raw.jsonl
+│   ├── kb/{kb_all,kb_eval}.jsonl + embeddings_*.npy + manifest.json
+│   ├── interim/ocr/*.txt         # 15 sumber lama
+│   └── interim/ocr_v21/*.txt     # 5 sumber baru
+└── outputs/
+    ├── model_final/              # adapter QLoRA + tokenizer (bobot di-ignore)
+    ├── training/                 # training_results, analisis_loss, loss_curves, artifacts/
+    ├── evaluation/               # evaluasi_test, evaluasi_systems, rubrik, skor per sistem
+    ├── reports/                  # validasi dataset, audit OCR, inventaris sumber, rubrik
+    ├── logs/                     # log tiap tahap pipeline
+    └── evidence/                 # arsip QA + UAT (manifest SHA256, screenshot)
 ```
 
 ## Instalasi dasar
@@ -168,9 +205,9 @@ Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH
 | Knowledge base | **5.844 chunk** dari **20 sumber** (modul 1 = 3.066, 3 = 1.965, 4 = 813); `kb_eval` 5.820 chunk setelah 24 chunk test dibuang |
 | Target proyek | 300–500 baris → **belum tercapai** |
 
-Generation pada `notebooks/nalar-warga-final.ipynb` memakai `GEN_LIMIT=350` (kuota 144/143/63) dan batas 5,5 jam. Dari 1.307 percobaan, 243 baris valid tertulis ke `rows_raw.jsonl` (acceptance 19%; alasan tolak terbanyak `evidence_bukan_kutipan`). Proses **berhenti karena batas waktu 5,5 jam** sebelum modul 4 disampling — modul 4 = 0 karena waktu habis, bukan karena chunk-nya habis. Dataset v3/v5 lama dan `data/processed*` sudah dihapus; selain 236 baris v2.1 tidak ada arsip dataset di repository.
+Generation pada `notebooks/output-nalar-warga.ipynb` memakai `GEN_LIMIT=350` (kuota 144/143/63) dan batas 5,5 jam. Dari 1.307 percobaan, 243 baris valid tertulis ke `rows_raw.jsonl` (acceptance 19%; alasan tolak terbanyak `evidence_bukan_kutipan`). Proses **berhenti karena batas waktu 5,5 jam** sebelum modul 4 disampling — modul 4 = 0 karena waktu habis, bukan karena chunk-nya habis. Dataset v3/v5 lama dan `data/processed*` sudah dihapus; selain 236 baris v2.1 tidak ada arsip dataset di repository.
 
-**Training dan evaluasi (Kaggle GPU T4).** Training 188 baris / 24 validasi: 2 epoch, 94 langkah, train loss 1,3826, eval loss 1,5197 → 1,5440 sehingga early stop karena overfitting (`outputs/training_results.json`, `outputs/analisis_loss.json`, `outputs/loss_curves.png`). Evaluasi 24 baris test: skor base dan fine-tuned **identik** (token-F1 0,2721; ROUGE-L 0,2229; cosine 0,9023) — adapter tidak terbukti mengubah output pada run ini, jadi jangan diklaim sebagai peningkatan. Hybrid retrieval: token-F1 0,1646 / ROUGE-L 0,1379 / cosine 0,8838, dengan sitasi di 24/24 baris (`outputs/evaluasi_test_summary.json`, `outputs/evaluasi_systems.png`).
+**Training dan evaluasi (Kaggle GPU T4).** Training 188 baris / 24 validasi: 2 epoch, 94 langkah, train loss 1,3826, eval loss 1,5197 → 1,5440 sehingga early stop karena overfitting (`outputs/training/training_results.json`, `outputs/training/analisis_loss.json`, `outputs/training/loss_curves.png`). Evaluasi 24 baris test: skor base dan fine-tuned **identik** (token-F1 0,2721; ROUGE-L 0,2229; cosine 0,9023) — adapter tidak terbukti mengubah output pada run ini, jadi jangan diklaim sebagai peningkatan. Hybrid retrieval: token-F1 0,1646 / ROUGE-L 0,1379 / cosine 0,8838, dengan sitasi di 24/24 baris (`outputs/evaluation/evaluasi_test_summary.json`, `outputs/evaluation/evaluasi_systems.png`).
 
 Dataset di-generate per tahap Sub-issue Anggota 1 melalui siklus Planning → persetujuan → Execution. Jangan mengunduh di luar sumber yang disepakati, scraping/crawling tanpa persetujuan, membuat data sintetis, split tak terkontrol, atau fine-tuning sebelum dataset final tersedia.
 

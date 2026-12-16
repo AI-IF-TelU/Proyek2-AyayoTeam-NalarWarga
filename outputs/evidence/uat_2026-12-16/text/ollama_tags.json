@@ -1,0 +1,79 @@
+{
+  "status": 200,
+  "body": {
+    "models": [
+      {
+        "name": "nalar-warga-ref:latest",
+        "model": "nalar-warga-ref:latest",
+        "modified_at": "2026-12-15T16:11:23.7651014+07:00",
+        "size": 1929903654,
+        "digest": "fec3a3bef23ea59afd2dffbb2d60413c6a07390a4d72dd519dfd632358d41dbc",
+        "details": {
+          "parent_model": "nalar-warga-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "tools",
+          "completion"
+        ]
+      },
+      {
+        "name": "nalar-warga-last:latest",
+        "model": "nalar-warga-last:latest",
+        "modified_at": "2026-12-15T15:30:22.1885785+07:00",
+        "size": 1929903622,
+        "digest": "f78298b79ca06d1b6c751dee78511795efd3b2b68daa09d196b88d37a276246a",
+        "details": {
+          "parent_model": "nalar-warga-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "tools",
+          "completion"
+        ]
+      },
+      {
+        "name": "qwen2.5:3b-instruct",
+        "model": "qwen2.5:3b-instruct",
+        "modified_at": "2026-12-14T01:07:15.543649+07:00",
+        "size": 1929912432,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  }
+}

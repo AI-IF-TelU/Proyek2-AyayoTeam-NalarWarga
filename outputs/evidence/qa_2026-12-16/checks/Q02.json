@@ -1,0 +1,8 @@
+{
+  "check": "Q02",
+  "title": "import modul backend",
+  "captured_at": "2026-12-16T20:35:19",
+  "returncode": 0,
+  "result": "PASS",
+  "log": "logs/imports.txt"
+}

@@ -77,8 +77,5 @@ docs/ai-logs/raw
 # --- Pengerjaan lokal, tidak di-commit --------------------------------------
 # File tetap ada di disk agar notebook & deploy jalan; hapus baris terkait
 # atau `git add -f` bila suatu saat akan di-commit.
-pipeline/
-scripts/
-tests/
 requirements-rag.txt
 requirements-runtime.txt

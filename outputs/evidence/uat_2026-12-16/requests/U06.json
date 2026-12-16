@@ -1,0 +1,21 @@
+{
+  "case": "U06",
+  "title": "perbandingan: DPR, DPD, DPRD",
+  "captured_at": "2026-12-16T20:06:48",
+  "steps": [
+    {
+      "message": "Apa perbedaan DPR, DPD, dan DPRD?",
+      "status": 200,
+      "latency_s": 134.87,
+      "reply": "Dewan Perwakilan Rakyat (DPR) adalah Dewan Perwakilan Rakyat sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945. Dewan Perwakilan Daerah (DPD) adalah Dewan Perwakilan Daerah sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945. Dewan Perwakilan Rakyat Daerah (DPRD) adalah Dewan Perwakilan Rakyat Daerah provinsi dan Dewan Perwakilan Rakyat Daerah kabupaten/kota sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.\n\nSumber: Politik Uang di Indonesia, hlm. 31; UU 7/2017, hlm. 3, 117; Buku Sistem Politik Indonesia, hlm. 105.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Politik Uang di Indonesia, hlm. 31",
+        "UU 7/2017, hlm. 3, 117",
+        "Buku Sistem Politik Indonesia, hlm. 105"
+      ]
+    }
+  ]
+}

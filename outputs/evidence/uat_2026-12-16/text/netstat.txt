@@ -1,0 +1,2 @@
+captured_at=2026-12-16T20:18:25
+platform=Windows-11-10.0.26300-SP0

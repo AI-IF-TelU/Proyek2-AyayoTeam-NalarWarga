@@ -1,0 +1,7 @@
+{
+  "check": "Q04",
+  "title": "ketersediaan unit test",
+  "captured_at": "2026-12-16T20:35:43",
+  "result": "FAIL",
+  "detail": "Tidak ada direktori tests/ atau berkas test_*.py; regresi hanya dijaga skrip validasi pipeline."
+}

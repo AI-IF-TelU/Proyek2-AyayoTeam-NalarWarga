@@ -1,0 +1,20 @@
+{
+  "case": "U05",
+  "title": "proses: peran Bawaslu",
+  "captured_at": "2026-12-16T20:04:33",
+  "steps": [
+    {
+      "message": "Apa peran Bawaslu?",
+      "status": 200,
+      "latency_s": 106.82,
+      "reply": "Bawaslu bekerja sama dengan kalangan ormas, lembaga sosial, kelompok hobi, komunitas kecil, dan pihak-pihak lainnya untuk membangun pengawasan partisipatif yang terpadu. Bawaslu juga memberikan perhatian khusus kepada tokoh agama dan tokoh masyarakat di tingkat desa/kelurahan karena peran mereka sangat penting dalam mendorong masyarakat terlibat dalam pengawasan partisipatif.\n\nSumber: Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif, hlm. 11; Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 56, 173, 216.",
+      "error": null,
+      "detail": null,
+      "intent": "general",
+      "sources": [
+        "Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif, hlm. 11",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat, hlm. 56, 173, 216"
+      ]
+    }
+  ]
+}
