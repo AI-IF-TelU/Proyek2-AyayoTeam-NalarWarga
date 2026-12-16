@@ -27,7 +27,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 - Kemampuan literasi informasi lintas modul: memeriksa sumber, tanggal, konteks, fakta, opini, dan informasi menyesatkan.
 - Respons yang disampaikan melalui kanal teks **Telegram Bot** yang dibuat via **@BotFather**; Telegram Bot via @BotFather adalah kanal final.
 - Backend yang memisahkan logika chatbot dari kanal antarmuka.
-- Model lokal hasil fine-tuning (**Qwen2.5-3B-Instruct**, **QLoRA via Unsloth**) sebagai komponen inti, dengan opsi retrieval/RAG (**LlamaIndex**) sebagai pengembangan lanjutan.
+- Model lokal hasil fine-tuning (**Qwen2.5-3B-Instruct**, **QLoRA via Unsloth**) sebagai komponen inti, dengan opsi retrieval/RAG (**hybrid `multilingual-e5-small` + BM25 + RRF**) sebagai pengembangan lanjutan.
 
 ### 4.2 Out of scope
 
@@ -65,7 +65,7 @@ Banyak warga memahami politik secara sempit dan kurang memahami hubungan antara 
 ### 5.4 Data dan pengetahuan
 
 1. Model dapat merespons berdasarkan pengetahuan yang dihasilkan melalui fine-tuning pada kurasi dataset edukatif.
-2. Informasi yang sering berubah dapat ditangani dengan retrieval/RAG (**LlamaIndex**) dari sumber yang diperbarui, pada tahap pengembangan lanjutan.
+2. Informasi yang sering berubah dapat ditangani dengan retrieval/RAG (**hybrid `multilingual-e5-small` + BM25 + RRF**) dari sumber yang diperbarui, pada tahap pengembangan lanjutan.
 3. Chatbot dapat menyebut sumber atau tanggal bila tersedia, dan menyatakan ketidakpastian bila tidak ada dasar yang cukup.
 
 ## 6. Non-functional requirements

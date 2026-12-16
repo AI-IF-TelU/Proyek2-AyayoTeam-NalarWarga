@@ -1,0 +1,2747 @@
+{
+  "version": "2.1",
+  "documents": [
+    {
+      "doc_id": "bu_wangsih_full_isbn",
+      "source_title": "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/BU_WANGSIH_FULL_ISBN.txt",
+      "page_count": 75,
+      "chars": 123081,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 72,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.68,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 2,
+          "length": 72,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.68,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 4,
+          "length": 72,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.68,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 7,
+          "length": 1757,
+          "alpha_ratio": 0.412,
+          "bad_token_ratio": 0.083,
+          "symbol_ratio": 0.0,
+          "score": 0.795,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 8,
+          "length": 359,
+          "alpha_ratio": 0.39,
+          "bad_token_ratio": 0.048,
+          "symbol_ratio": 0.0,
+          "score": 0.808,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 9,
+          "length": 119,
+          "alpha_ratio": 0.351,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.559,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 54,
+          "length": 1337,
+          "alpha_ratio": 0.499,
+          "bad_token_ratio": 0.012,
+          "symbol_ratio": 0.0,
+          "score": 0.939,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 75,
+          "length": 72,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.68,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 8,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "buku_pintar_pemilu_dan_demokrasi",
+      "source_title": "Buku Pintar Pemilu dan Demokrasi (KPU)",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/Buku_Pintar_Pemilu_dan_Demokrasi.txt",
+      "page_count": 38,
+      "chars": 36559,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 38,
+          "alpha_ratio": 0.906,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.595,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 3,
+          "length": 1528,
+          "alpha_ratio": 0.762,
+          "bad_token_ratio": 0.291,
+          "symbol_ratio": 0.0,
+          "score": 0.711,
+          "flagged": true,
+          "reasons": [
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 6,
+          "length": 92,
+          "alpha_ratio": 0.92,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.73,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 11,
+          "length": 183,
+          "alpha_ratio": 0.924,
+          "bad_token_ratio": 0.042,
+          "symbol_ratio": 0.0,
+          "score": 0.958,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 13,
+          "length": 81,
+          "alpha_ratio": 0.831,
+          "bad_token_ratio": 0.105,
+          "symbol_ratio": 0.0,
+          "score": 0.636,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 15,
+          "length": 6,
+          "alpha_ratio": 0.5,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.455,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 18,
+          "length": 30,
+          "alpha_ratio": 0.818,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.575,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 20,
+          "length": 149,
+          "alpha_ratio": 0.915,
+          "bad_token_ratio": 0.222,
+          "symbol_ratio": 0.0,
+          "score": 0.666,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 26,
+          "length": 97,
+          "alpha_ratio": 0.836,
+          "bad_token_ratio": 0.15,
+          "symbol_ratio": 0.0,
+          "score": 0.623,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 27,
+          "length": 79,
+          "alpha_ratio": 0.931,
+          "bad_token_ratio": 0.167,
+          "symbol_ratio": 0.0,
+          "score": 0.557,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 28,
+          "length": 150,
+          "alpha_ratio": 0.911,
+          "bad_token_ratio": 0.171,
+          "symbol_ratio": 0.0,
+          "score": 0.729,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 36,
+          "length": 29,
+          "alpha_ratio": 0.696,
+          "bad_token_ratio": 0.333,
+          "symbol_ratio": 0.0,
+          "score": 0.233,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 37,
+          "length": 141,
+          "alpha_ratio": 0.938,
+          "bad_token_ratio": 0.071,
+          "symbol_ratio": 0.0,
+          "score": 0.827,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 38,
+          "length": 142,
+          "alpha_ratio": 0.957,
+          "bad_token_ratio": 0.1,
+          "symbol_ratio": 0.0,
+          "score": 0.795,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 14,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "Pendahuluan ......c.c..c....c.ccccccccccccccccrrrmeseserereer esa |",
+        "Kata Pengantar .........c..c..c..c..cc..ccececcessessesesenenneenananenaanaenanananan AV",
+        "Daftar ISi ......cccmcocococomereeseeseseneneeseeeeeeneneesereneneneeseeeeeenenasenann dl"
+      ]
+    },
+    {
+      "doc_id": "buku_sistem_politik_indonesia",
+      "source_title": "Buku Sistem Politik Indonesia",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt",
+      "page_count": 319,
+      "chars": 560430,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 98,
+          "alpha_ratio": 0.849,
+          "bad_token_ratio": 0.474,
+          "symbol_ratio": 0.0,
+          "score": 0.237,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 2,
+          "length": 144,
+          "alpha_ratio": 0.873,
+          "bad_token_ratio": 0.417,
+          "symbol_ratio": 0.0,
+          "score": 0.42,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 4,
+          "length": 24,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.56,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 5,
+          "length": 16,
+          "alpha_ratio": 0.867,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.54,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 6,
+          "length": 180,
+          "alpha_ratio": 0.903,
+          "bad_token_ratio": 0.345,
+          "symbol_ratio": 0.0,
+          "score": 0.596,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 11,
+          "length": 163,
+          "alpha_ratio": 0.965,
+          "bad_token_ratio": 0.091,
+          "symbol_ratio": 0.0,
+          "score": 0.858,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 12,
+          "length": 1558,
+          "alpha_ratio": 0.334,
+          "bad_token_ratio": 0.108,
+          "symbol_ratio": 0.0,
+          "score": 0.671,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 13,
+          "length": 2228,
+          "alpha_ratio": 0.295,
+          "bad_token_ratio": 0.144,
+          "symbol_ratio": 0.0,
+          "score": 0.581,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 14,
+          "length": 2007,
+          "alpha_ratio": 0.299,
+          "bad_token_ratio": 0.138,
+          "symbol_ratio": 0.0,
+          "score": 0.593,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 15,
+          "length": 28,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.57,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 123,
+          "length": 25,
+          "alpha_ratio": 0.864,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.562,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 187,
+          "length": 28,
+          "alpha_ratio": 0.88,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.57,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 313,
+          "length": 39,
+          "alpha_ratio": 0.914,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.597,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 13,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "Prof. Dr. H.Asep Kartiwa, Drs., S.H., M.S",
+        "Prof. Dr.H. Asep Kartiwa, Drs., S.H., M.S.",
+        "Prof. Dr. H. Asep Kartiwa, Drs., S.H., M.S."
+      ]
+    },
+    {
+      "doc_id": "dasar_dasar_ilmu_politik",
+      "source_title": "Dasar-Dasar Ilmu Politik",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt",
+      "page_count": 546,
+      "chars": 1074319,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 2,
+          "length": 24,
+          "alpha_ratio": 0.955,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.56,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 4,
+          "length": 109,
+          "alpha_ratio": 0.926,
+          "bad_token_ratio": 0.067,
+          "symbol_ratio": 0.0,
+          "score": 0.752,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 6,
+          "length": 2075,
+          "alpha_ratio": 0.261,
+          "bad_token_ratio": 0.194,
+          "symbol_ratio": 0.0,
+          "score": 0.481,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 7,
+          "length": 2489,
+          "alpha_ratio": 0.239,
+          "bad_token_ratio": 0.238,
+          "symbol_ratio": 0.0,
+          "score": 0.401,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 8,
+          "length": 2162,
+          "alpha_ratio": 0.368,
+          "bad_token_ratio": 0.159,
+          "symbol_ratio": 0.002,
+          "score": 0.651,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 9,
+          "length": 2172,
+          "alpha_ratio": 0.366,
+          "bad_token_ratio": 0.163,
+          "symbol_ratio": 0.0,
+          "score": 0.643,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 10,
+          "length": 2270,
+          "alpha_ratio": 0.379,
+          "bad_token_ratio": 0.179,
+          "symbol_ratio": 0.0,
+          "score": 0.64,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 11,
+          "length": 2017,
+          "alpha_ratio": 0.376,
+          "bad_token_ratio": 0.169,
+          "symbol_ratio": 0.001,
+          "score": 0.648,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 12,
+          "length": 2034,
+          "alpha_ratio": 0.345,
+          "bad_token_ratio": 0.217,
+          "symbol_ratio": 0.005,
+          "score": 0.553,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 13,
+          "length": 2215,
+          "alpha_ratio": 0.368,
+          "bad_token_ratio": 0.189,
+          "symbol_ratio": 0.0,
+          "score": 0.614,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 14,
+          "length": 2213,
+          "alpha_ratio": 0.364,
+          "bad_token_ratio": 0.201,
+          "symbol_ratio": 0.002,
+          "score": 0.595,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 15,
+          "length": 1602,
+          "alpha_ratio": 0.292,
+          "bad_token_ratio": 0.173,
+          "symbol_ratio": 0.002,
+          "score": 0.542,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 16,
+          "length": 1087,
+          "alpha_ratio": 0.462,
+          "bad_token_ratio": 0.051,
+          "symbol_ratio": 0.001,
+          "score": 0.894,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 17,
+          "length": 1400,
+          "alpha_ratio": 0.442,
+          "bad_token_ratio": 0.01,
+          "symbol_ratio": 0.0,
+          "score": 0.871,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 18,
+          "length": 1437,
+          "alpha_ratio": 0.416,
+          "bad_token_ratio": 0.043,
+          "symbol_ratio": 0.0,
+          "score": 0.839,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 19,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 20,
+          "length": 317,
+          "alpha_ratio": 0.385,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.802,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 21,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 29,
+          "length": 24,
+          "alpha_ratio": 0.955,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.56,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 30,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 31,
+          "length": 1858,
+          "alpha_ratio": 0.261,
+          "bad_token_ratio": 0.216,
+          "symbol_ratio": 0.0,
+          "score": 0.454,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 32,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 67,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 68,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 69,
+          "length": 1530,
+          "alpha_ratio": 0.193,
+          "bad_token_ratio": 0.25,
+          "symbol_ratio": 0.0,
+          "score": 0.332,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 70,
+          "length": 2,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 96,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 97,
+          "length": 979,
+          "alpha_ratio": 0.302,
+          "bad_token_ratio": 0.227,
+          "symbol_ratio": 0.0,
+          "score": 0.49,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 98,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 129,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 130,
+          "length": 54,
+          "alpha_ratio": 0.979,
+          "bad_token_ratio": 0.25,
+          "symbol_ratio": 0.0,
+          "score": 0.395,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 131,
+          "length": 1363,
+          "alpha_ratio": 0.355,
+          "bad_token_ratio": 0.156,
+          "symbol_ratio": 0.0,
+          "score": 0.639,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 132,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 164,
+          "length": 64,
+          "alpha_ratio": 0.927,
+          "bad_token_ratio": 0.1,
+          "symbol_ratio": 0.0,
+          "score": 0.6,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 165,
+          "length": 799,
+          "alpha_ratio": 0.385,
+          "bad_token_ratio": 0.17,
+          "symbol_ratio": 0.0,
+          "score": 0.658,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 166,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 194,
+          "length": 126,
+          "alpha_ratio": 0.888,
+          "bad_token_ratio": 0.056,
+          "symbol_ratio": 0.0,
+          "score": 0.808,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 195,
+          "length": 1491,
+          "alpha_ratio": 0.362,
+          "bad_token_ratio": 0.153,
+          "symbol_ratio": 0.0,
+          "score": 0.65,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 196,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 236,
+          "length": 97,
+          "alpha_ratio": 0.976,
+          "bad_token_ratio": 0.067,
+          "symbol_ratio": 0.0,
+          "score": 0.722,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 237,
+          "length": 1650,
+          "alpha_ratio": 0.399,
+          "bad_token_ratio": 0.172,
+          "symbol_ratio": 0.001,
+          "score": 0.672,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 238,
+          "length": 1326,
+          "alpha_ratio": 0.341,
+          "bad_token_ratio": 0.195,
+          "symbol_ratio": 0.0,
+          "score": 0.576,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 292,
+          "length": 139,
+          "alpha_ratio": 0.836,
+          "bad_token_ratio": 0.062,
+          "symbol_ratio": 0.0,
+          "score": 0.833,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 293,
+          "length": 1407,
+          "alpha_ratio": 0.373,
+          "bad_token_ratio": 0.152,
+          "symbol_ratio": 0.0,
+          "score": 0.665,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 294,
+          "length": 3,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 320,
+          "length": 98,
+          "alpha_ratio": 0.953,
+          "bad_token_ratio": 0.077,
+          "symbol_ratio": 0.0,
+          "score": 0.713,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 321,
+          "length": 1819,
+          "alpha_ratio": 0.33,
+          "bad_token_ratio": 0.21,
+          "symbol_ratio": 0.002,
+          "score": 0.544,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 322,
+          "length": 1534,
+          "alpha_ratio": 0.426,
+          "bad_token_ratio": 0.167,
+          "symbol_ratio": 0.005,
+          "score": 0.711,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 392,
+          "length": 51,
+          "alpha_ratio": 0.956,
+          "bad_token_ratio": 0.143,
+          "symbol_ratio": 0.0,
+          "score": 0.516,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 393,
+          "length": 1114,
+          "alpha_ratio": 0.385,
+          "bad_token_ratio": 0.215,
+          "symbol_ratio": 0.0,
+          "score": 0.603,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 394,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 421,
+          "length": 36,
+          "alpha_ratio": 0.871,
+          "bad_token_ratio": 0.2,
+          "symbol_ratio": 0.0,
+          "score": 0.41,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 422,
+          "length": 1914,
+          "alpha_ratio": 0.303,
+          "bad_token_ratio": 0.212,
+          "symbol_ratio": 0.001,
+          "score": 0.509,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 423,
+          "length": 500,
+          "alpha_ratio": 0.409,
+          "bad_token_ratio": 0.219,
+          "symbol_ratio": 0.009,
+          "score": 0.629,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 448,
+          "length": 1230,
+          "alpha_ratio": 0.411,
+          "bad_token_ratio": 0.014,
+          "symbol_ratio": 0.0,
+          "score": 0.834,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 461,
+          "length": 820,
+          "alpha_ratio": 0.542,
+          "bad_token_ratio": 0.25,
+          "symbol_ratio": 0.0,
+          "score": 0.751,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 485,
+          "length": 108,
+          "alpha_ratio": 0.968,
+          "bad_token_ratio": 0.071,
+          "symbol_ratio": 0.0,
+          "score": 0.744,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 486,
+          "length": 1365,
+          "alpha_ratio": 0.39,
+          "bad_token_ratio": 0.186,
+          "symbol_ratio": 0.002,
+          "score": 0.645,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 487,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 508,
+          "length": 1061,
+          "alpha_ratio": 0.549,
+          "bad_token_ratio": 0.025,
+          "symbol_ratio": 0.0,
+          "score": 0.999,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 531,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 532,
+          "length": 1734,
+          "alpha_ratio": 0.787,
+          "bad_token_ratio": 0.293,
+          "symbol_ratio": 0.001,
+          "score": 0.709,
+          "flagged": true,
+          "reasons": [
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 534,
+          "length": 148,
+          "alpha_ratio": 0.872,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.87,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 535,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 536,
+          "length": 1885,
+          "alpha_ratio": 0.202,
+          "bad_token_ratio": 0.098,
+          "symbol_ratio": 0.0,
+          "score": 0.524,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 537,
+          "length": 2651,
+          "alpha_ratio": 0.205,
+          "bad_token_ratio": 0.085,
+          "symbol_ratio": 0.0,
+          "score": 0.545,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 538,
+          "length": 2930,
+          "alpha_ratio": 0.152,
+          "bad_token_ratio": 0.054,
+          "symbol_ratio": 0.0,
+          "score": 0.518,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 539,
+          "length": 3158,
+          "alpha_ratio": 0.083,
+          "bad_token_ratio": 0.062,
+          "symbol_ratio": 0.0,
+          "score": 0.425,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 540,
+          "length": 2258,
+          "alpha_ratio": 0.185,
+          "bad_token_ratio": 0.133,
+          "symbol_ratio": 0.0,
+          "score": 0.462,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 541,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 545,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 546,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        }
+      ],
+      "flagged_count": 73,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "(1981) ..................................................................................................239",
+        "Volksraad: 1918−1942 ...................................................330",
+        "1956−1959 .........................................................................333",
+        "1949−1950 .........................................................................332",
+        "1977-1997 ...............................................................................................477",
+        "1908-2006 ...............................................................................................455",
+        "(1955-2004) ........................................................................................486",
+        "(1981) ..................................................................................................239",
+        "Volksraad:.1918−1942....................................................330",
+        "1949−1950..........................................................................332",
+        "(DPR.Peralihan):.1959−1960........................................333",
+        "Halaman 136 http://www.komunisti.sk/hlavnastranka.htm",
+        "Halaman 67 http://www.yale.edu/opa/v29.n6/story3.html",
+        "Halaman 63 http://www.sociologyprofessor.com/socialtheorists/talcottparsons.php",
+        "Assembly, 125, 126, 224, 287, 305, 315,",
+        "76, 79, 82, 99, 105, 106, 107, 108,",
+        "354, 355, 356, 357, 358, 360, 411,",
+        "453, 455, 456, 461, 473, 474, 475,",
+        "450, 452, 453, 454, 457, 476, 477,",
+        "440, 441, 442, 446, 447, 448, 452,"
+      ]
+    },
+    {
+      "doc_id": "pendidikan_politik_proses_belajar",
+      "source_title": "Pendidikan Politik sebagai Proses Belajar",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/PENDIDIKAN_POLITIK_SEBAGAI_PROSES_BELAJAR_MEMBENTUK_KESADARAN_POLITIK_PERAN_KEWARGANEGARAAN.txt",
+      "page_count": 16,
+      "chars": 60830,
+      "flagged_pages": [
+        {
+          "page": 16,
+          "length": 128,
+          "alpha_ratio": 0.927,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.82,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 1,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "everyday_politics_everyday_consumption_and_social_change",
+      "source_title": "How Everyday Life Matters (terjemahan)",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/everyday_politics_everyday_consumption_and_social_change.txt",
+      "page_count": 26,
+      "chars": 87026,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "politik_uang_di_indonesia",
+      "source_title": "Politik Uang di Indonesia",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/politik_uang_di_indonesia.txt",
+      "page_count": 582,
+      "chars": 976664,
+      "flagged_pages": [
+        {
+          "page": 2,
+          "length": 124,
+          "alpha_ratio": 0.944,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.81,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 8,
+          "length": 1101,
+          "alpha_ratio": 0.462,
+          "bad_token_ratio": 0.037,
+          "symbol_ratio": 0.0,
+          "score": 0.894,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 10,
+          "length": 915,
+          "alpha_ratio": 0.471,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.906,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 16,
+          "length": 941,
+          "alpha_ratio": 0.51,
+          "bad_token_ratio": 0.063,
+          "symbol_ratio": 0.0,
+          "score": 0.936,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 18,
+          "length": 470,
+          "alpha_ratio": 0.441,
+          "bad_token_ratio": 0.097,
+          "symbol_ratio": 0.0,
+          "score": 0.813,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 19,
+          "length": 16,
+          "alpha_ratio": 0.867,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.54,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 556,
+          "length": 1439,
+          "alpha_ratio": 0.54,
+          "bad_token_ratio": 0.084,
+          "symbol_ratio": 0.0,
+          "score": 0.947,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 557,
+          "length": 1999,
+          "alpha_ratio": 0.473,
+          "bad_token_ratio": 0.008,
+          "symbol_ratio": 0.0,
+          "score": 0.908,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 558,
+          "length": 2024,
+          "alpha_ratio": 0.529,
+          "bad_token_ratio": 0.007,
+          "symbol_ratio": 0.002,
+          "score": 0.975,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 559,
+          "length": 2033,
+          "alpha_ratio": 0.382,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.798,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 560,
+          "length": 2043,
+          "alpha_ratio": 0.428,
+          "bad_token_ratio": 0.027,
+          "symbol_ratio": 0.0,
+          "score": 0.854,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 561,
+          "length": 1925,
+          "alpha_ratio": 0.39,
+          "bad_token_ratio": 0.078,
+          "symbol_ratio": 0.0,
+          "score": 0.774,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 562,
+          "length": 1786,
+          "alpha_ratio": 0.432,
+          "bad_token_ratio": 0.072,
+          "symbol_ratio": 0.0,
+          "score": 0.832,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 563,
+          "length": 2010,
+          "alpha_ratio": 0.514,
+          "bad_token_ratio": 0.022,
+          "symbol_ratio": 0.0,
+          "score": 0.957,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 565,
+          "length": 1913,
+          "alpha_ratio": 0.494,
+          "bad_token_ratio": 0.042,
+          "symbol_ratio": 0.0,
+          "score": 0.932,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 566,
+          "length": 1842,
+          "alpha_ratio": 0.525,
+          "bad_token_ratio": 0.017,
+          "symbol_ratio": 0.0,
+          "score": 0.97,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 567,
+          "length": 2321,
+          "alpha_ratio": 0.314,
+          "bad_token_ratio": 0.053,
+          "symbol_ratio": 0.0,
+          "score": 0.713,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 568,
+          "length": 2661,
+          "alpha_ratio": 0.196,
+          "bad_token_ratio": 0.057,
+          "symbol_ratio": 0.0,
+          "score": 0.566,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 569,
+          "length": 2328,
+          "alpha_ratio": 0.394,
+          "bad_token_ratio": 0.009,
+          "symbol_ratio": 0.0,
+          "score": 0.813,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 570,
+          "length": 2228,
+          "alpha_ratio": 0.208,
+          "bad_token_ratio": 0.016,
+          "symbol_ratio": 0.0,
+          "score": 0.59,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 571,
+          "length": 2187,
+          "alpha_ratio": 0.537,
+          "bad_token_ratio": 0.044,
+          "symbol_ratio": 0.0,
+          "score": 0.984,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 572,
+          "length": 1909,
+          "alpha_ratio": 0.511,
+          "bad_token_ratio": 0.044,
+          "symbol_ratio": 0.0,
+          "score": 0.953,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 574,
+          "length": 1947,
+          "alpha_ratio": 0.471,
+          "bad_token_ratio": 0.025,
+          "symbol_ratio": 0.002,
+          "score": 0.905,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 575,
+          "length": 1978,
+          "alpha_ratio": 0.466,
+          "bad_token_ratio": 0.063,
+          "symbol_ratio": 0.0,
+          "score": 0.882,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 576,
+          "length": 2086,
+          "alpha_ratio": 0.359,
+          "bad_token_ratio": 0.109,
+          "symbol_ratio": 0.0,
+          "score": 0.699,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 577,
+          "length": 545,
+          "alpha_ratio": 0.36,
+          "bad_token_ratio": 0.037,
+          "symbol_ratio": 0.0,
+          "score": 0.772,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        }
+      ],
+      "flagged_count": 26,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "81, 82, 83, 84, 85, 86, 91, 92, 93,",
+        "63, 64, 65, 69, 71, 74, 79, 80, 95",
+        "515, 517, 518, 519, 520, 521, 522,",
+        "60, 61, 66, 93, 101, 123, 134, 167,",
+        "523, 524, 525, 526, 527, 528, 529,",
+        "361, 377, 405, 417, 439, 440, 441,",
+        "93, 94, 95, 96, 97, 98, 99",
+        "80, 81, 82, 83, 84, 85, 86, 91, 92,",
+        "73, 75, 79, 80, 81, 82, 83, 95, 105,",
+        "93, 166, 168, 298, 329, 331, 353,",
+        "93, 166, 168, 195, 196, 199, 217,",
+        "8, 91, 128, 147, 148, 156, 171,",
+        "DPRD 3, 7, 9, 12, 16, 17, 18, 28,",
+        "95, 100, 101, 102, 103, 104, 105,",
+        "91, 92, 150, 155, 162, 172, 174,",
+        "529, 530, 531, 532, 533, 534, 535,",
+        "522, 523, 524, 525, 526, 527, 528,",
+        "514, 515, 516, 517, 518, 519, 520,",
+        "92, 93, 94, 95, 96, 97, 98, 99",
+        "79, 80, 81, 82, 83, 84, 85, 86, 91,"
+      ]
+    },
+    {
+      "doc_id": "pp61_2010_kip",
+      "source_title": "PP 61/2010",
+      "module_id": 4,
+      "source_file": "data/interim/ocr/pp61_2010_kip.txt",
+      "page_count": 21,
+      "chars": 24521,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu14_2008_keterbukaan_informasi",
+      "source_title": "UU 14/2008",
+      "module_id": 4,
+      "source_file": "data/interim/ocr/uu14_2008_keterbukaan_informasi.txt",
+      "page_count": 53,
+      "chars": 67757,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu15_2011_penyelenggara_pemilu",
+      "source_title": "UU 15/2011",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/uu15_2011_penyelenggara_pemilu.txt",
+      "page_count": 165,
+      "chars": 199966,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu23_2014_pemerintahan_daerah",
+      "source_title": "UU 23/2014",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/uu23_2014_pemerintahan_daerah.txt",
+      "page_count": 460,
+      "chars": 567425,
+      "flagged_pages": [
+        {
+          "page": 386,
+          "length": 195,
+          "alpha_ratio": 0.94,
+          "bad_token_ratio": 0.036,
+          "symbol_ratio": 0.0,
+          "score": 0.988,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 402,
+          "length": 177,
+          "alpha_ratio": 0.922,
+          "bad_token_ratio": 0.087,
+          "symbol_ratio": 0.0,
+          "score": 0.898,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 434,
+          "length": 157,
+          "alpha_ratio": 0.942,
+          "bad_token_ratio": 0.053,
+          "symbol_ratio": 0.0,
+          "score": 0.889,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 3,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu2_2008_partai_politik",
+      "source_title": "UU 2/2008",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/uu2_2008_partai_politik.txt",
+      "page_count": 31,
+      "chars": 40423,
+      "flagged_pages": [
+        {
+          "page": 31,
+          "length": 103,
+          "alpha_ratio": 0.841,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.758,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 1,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu2_2011_partai_politik",
+      "source_title": "UU 2/2011",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/uu2_2011_partai_politik.txt",
+      "page_count": 21,
+      "chars": 25012,
+      "flagged_pages": [
+        {
+          "page": 21,
+          "length": 194,
+          "alpha_ratio": 0.848,
+          "bad_token_ratio": 0.071,
+          "symbol_ratio": 0.0,
+          "score": 0.959,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 1,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uu7_2017_pemilu",
+      "source_title": "UU 7/2017",
+      "module_id": 3,
+      "source_file": "data/interim/ocr/uu7_2017_pemilu.txt",
+      "page_count": 150,
+      "chars": 210800,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "uud_1945",
+      "source_title": "UUD 1945",
+      "module_id": 1,
+      "source_file": "data/interim/ocr/uud_1945.txt",
+      "page_count": 9,
+      "chars": 10689,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "bawaslu_parmas_2019",
+      "source_title": "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat",
+      "module_id": 4,
+      "source_file": "data/interim/ocr_v21/bawaslu_parmas_2019.txt",
+      "page_count": 448,
+      "chars": 698768,
+      "flagged_pages": [
+        {
+          "page": 2,
+          "length": 53,
+          "alpha_ratio": 1.0,
+          "bad_token_ratio": 0.385,
+          "symbol_ratio": 0.0,
+          "score": 0.231,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 5,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 10,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 11,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 39,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 40,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 41,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 72,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 73,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 88,
+          "length": 2,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 102,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 103,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 139,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 140,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 141,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 180,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 181,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 219,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 220,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 221,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 256,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 257,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 298,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 299,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 327,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 328,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 329,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 371,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 372,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 373,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 382,
+          "length": 3,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 400,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 401,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 437,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 438,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 439,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 447,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        }
+      ],
+      "flagged_count": 37,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "bawaslu_pusat_pengawasan_2017",
+      "source_title": "Panduan Pusat Pengawasan Partisipatif",
+      "module_id": 4,
+      "source_file": "data/interim/ocr_v21/bawaslu_pusat_pengawasan_2017.txt",
+      "page_count": 30,
+      "chars": 51489,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 85,
+          "alpha_ratio": 0.933,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.713,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        }
+      ],
+      "flagged_count": 1,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "bawaslu_perbawaslu_2_2023",
+      "source_title": "Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif",
+      "module_id": 4,
+      "source_file": "data/interim/ocr_v21/bawaslu_perbawaslu_2_2023.txt",
+      "page_count": 15,
+      "chars": 27215,
+      "flagged_pages": [],
+      "flagged_count": 0,
+      "overridden_pages": 0,
+      "suspicious_lines": []
+    },
+    {
+      "doc_id": "kpu_pedoman_pendidikan_pemilih",
+      "source_title": "Buku Pedoman Pendidikan Pemilih (KPU)",
+      "module_id": 3,
+      "source_file": "data/interim/ocr_v21/kpu_pedoman_pendidikan_pemilih.txt",
+      "page_count": 23,
+      "chars": 39340,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 19,
+          "length": 132,
+          "alpha_ratio": 0.938,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.83,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 22,
+          "length": 2392,
+          "alpha_ratio": 0.306,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.707,
+          "flagged": true,
+          "reasons": [
+            "alpha_ratio"
+          ]
+        },
+        {
+          "page": 23,
+          "length": 0,
+          "alpha_ratio": 0.0,
+          "bad_token_ratio": 1.0,
+          "symbol_ratio": 0.0,
+          "score": 0.0,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "alpha_ratio",
+            "bad_token_ratio"
+          ]
+        }
+      ],
+      "flagged_count": 4,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "-----------------------------------------------------------------------",
+        "-----------------------------------------------------------------------",
+        "-----------------------------------------------------------------------"
+      ]
+    },
+    {
+      "doc_id": "kpu_indeks_partisipasi_2024",
+      "source_title": "Indeks Partisipasi Pemilu 2024 (KPU)",
+      "module_id": 3,
+      "source_file": "data/interim/ocr_v21/kpu_indeks_partisipasi_2024.txt",
+      "page_count": 71,
+      "chars": 104224,
+      "flagged_pages": [
+        {
+          "page": 1,
+          "length": 71,
+          "alpha_ratio": 0.937,
+          "bad_token_ratio": 0.0,
+          "symbol_ratio": 0.0,
+          "score": 0.677,
+          "flagged": true,
+          "reasons": [
+            "short"
+          ]
+        },
+        {
+          "page": 9,
+          "length": 67,
+          "alpha_ratio": 0.765,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.035,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 17,
+          "length": 68,
+          "alpha_ratio": 0.743,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.038,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 23,
+          "length": 68,
+          "alpha_ratio": 0.743,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.038,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 49,
+          "length": 68,
+          "alpha_ratio": 0.743,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.038,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 58,
+          "length": 68,
+          "alpha_ratio": 0.743,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.038,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 70,
+          "length": 642,
+          "alpha_ratio": 0.825,
+          "bad_token_ratio": 0.27,
+          "symbol_ratio": 0.0,
+          "score": 0.736,
+          "flagged": true,
+          "reasons": [
+            "bad_token_ratio"
+          ]
+        },
+        {
+          "page": 71,
+          "length": 68,
+          "alpha_ratio": 0.743,
+          "bad_token_ratio": 0.577,
+          "symbol_ratio": 0.0,
+          "score": 0.038,
+          "flagged": true,
+          "reasons": [
+            "short",
+            "bad_token_ratio"
+          ]
+        }
+      ],
+      "flagged_count": 8,
+      "overridden_pages": 0,
+      "suspicious_lines": [
+        "8 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "16 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "22 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "48 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "57 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "69 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4",
+        "politica, 49, pp.349-367.",
+        "70 | I n d e k s P a r t i s i p a s i P e m i l u ( I P P ) 2 0 2 4"
+      ]
+    }
+  ],
+  "totals": {
+    "documents": 20,
+    "pages": 3099,
+    "chars": 4986538,
+    "flagged_pages": 190,
+    "overridden_pages": 0
+  },
+  "ocr_fixes": {
+    "iti_ik_before": 1,
+    "iti_ik_after_fix": 0,
+    "sistem_politik_indonesia": 3
+  },
+  "overrides_file": "data\\sft_v21\\ocr_overrides.json"
+}

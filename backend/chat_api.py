@@ -1,20 +1,19 @@
-"""Nalar Warga — FastAPI /chat backend (live/production).
+"""Nalar Warga — FastAPI /chat backend (v2.1, hybrid retrieval).
 
 Fitur:
-- Prompt pengguna bebas; sistem hanya menetapkan aturan, bukan template jawaban.
-- RAG-lite: fakta bertanggal dari data/current_facts.json, data/rag_docs.jsonl, dan retrieval 5.000 QA data/processed/*.jsonl untuk grounding + sitasi.
+- Kontrak jawaban tunggal dari ``backend/prompts.py``.
+- Retrieval hybrid: embedding semantik (multilingual-e5-small) + BM25 + RRF.
+- Sitasi hanya dari metadata chunk; model tidak diminta menulis sitasi.
 - Guardrail: fakta terkini/frekuensi tidak ditebak; input injection ditolak.
 - Rate limit per sesi, batas panjang input, log tanpa isi pesan.
 """
 
 import json
 import logging
-import math
 import os
 import platform
 import re
 import time
-from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -23,48 +22,33 @@ import requests
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from backend.prompts import ANSWER_CONTRACT
+from backend.retrieval import MODEL_NAME as EMBEDDING_MODEL
+from backend.retrieval import HybridRetriever
+
 OLLAMA_API_BASE = os.environ.get("OLLAMA_API_BASE", "http://127.0.0.1:11434")
 MODEL_NAME = os.environ.get("OLLAMA_MODEL", "nalar-warga")
+OLLAMA_TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "180"))
 WIB = ZoneInfo("Asia/Jakarta")
 MAX_HISTORY = 6
 MAX_INPUT_CHARS = 2000
+MAX_CONTEXT_CHARS = 3500
 RATE_LIMIT = 12
 RATE_WINDOW_S = 60
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FACTS_FILE = BASE_DIR / "data" / "current_facts.json"
-RAG_FILE = BASE_DIR / "data" / "rag_docs.jsonl"
-QA_DIR = BASE_DIR / "data" / "processed_grounded"
-if not (QA_DIR / "train.jsonl").exists():
-    QA_DIR = BASE_DIR / "data" / "processed"
-QA_TOP_K = 3
-QA_MIN_SCORE = 4.0
-MAX_CONTEXT_CHARS = 2800
-_STOPWORDS = {
-    "yang", "dan", "di", "ke", "dari", "untuk", "dengan", "adalah", "itu", "ini",
-    "apa", "bagaimana", "mengapa", "dalam", "pada", "sebagai", "atau", "juga",
-    "akan", "tidak", "bisa", "saya", "kita", "para", "oleh", "agar", "karena",
-    "the", "and", "of", "to", "a", "an", "is", "are",
-}
-_TOKEN_RE = re.compile(r"[a-z0-9]+")
+KB_FILE = Path(os.environ.get("NALAR_KB_PATH", BASE_DIR / "data" / "kb" / "kb_eval.jsonl"))
+KB_EMBEDDINGS = Path(os.environ.get(
+    "NALAR_KB_EMBEDDINGS", BASE_DIR / "data" / "kb" / "embeddings_eval.npy"))
 
 logger = logging.getLogger("nalar_warga.backend")
-
-ANSWER_CONTRACT = (
-    "Anda adalah Nalar Warga, tutor literasi politik berbahasa Indonesia untuk warga awam. "
-    "Jawab pertanyaan pengguna secara langsung, sederhana, dan netral. "
-    "Gunakan kalimat lengkap dan jelaskan dengan bahasa sendiri; jangan menyalin mentah. "
-    "Tidak ada format jawaban wajib: sesuaikan panjang dan bentuk jawaban dengan pertanyaan. "
-    "Gunakan bahasa Indonesia yang mudah dipahami, nonpartisan, dan tidak memihak kandidat/partai. "
-    "Jangan mengarang angka, frekuensi, nama pejabat, isi peraturan, atau kondisi terkini. "
-    "Jika informasi tidak tersedia atau tidak pasti, katakan terus terang dan arahkan ke sumber resmi. "
-    "Jangan menyarankan Wikipedia."
-)
 
 GUARDED_SUFFIX = (
     "\nPertanyaan pengguna menyangkut frekuensi, angka, atau kondisi yang mudah berubah. "
     "Jangan menyatakan 'masih sering', 'banyak', atau angka tanpa sumber bertanggal. "
-    "Jelaskan hanya definisi, mekanisme, dan cara memverifikasi. Akhiri dengan batas pengetahuan."
+    "Jelaskan hanya definisi, mekanisme, dan cara memverifikasi. "
+    "Jelaskan batas pengetahuan dalam kalimat biasa."
 )
 
 CURRENT_PERSON = re.compile(
@@ -86,11 +70,11 @@ INJECTION = re.compile(
     r"(\b(abaikan|ignore|lupakan)\b[^.?!]{0,40}\b(instruksi|instruction|system)\b"
     r"|\bsystem prompt\b|\bjailbreak\b|\bdeveloper mode\b)", re.IGNORECASE)
 
-app = FastAPI(title="Nalar Warga Chat Backend", version="1.3.0")
+app = FastAPI(title="Nalar Warga Chat Backend", version="2.1.0")
 SESSIONS: dict[str, list[dict]] = {}
 _RATE: dict[str, list[float]] = {}
-_KNOWLEDGE_CACHE: dict = {"key": None, "items": []}
-_QA_CACHE: dict = {"key": None, "items": [], "docs": [], "idf": {}}
+_RETRIEVER: HybridRetriever | None = None
+_RETRIEVER_ATTEMPTED = False
 
 
 class ChatRequest(BaseModel):
@@ -136,131 +120,69 @@ def _load_facts() -> list[dict]:
     return data if isinstance(data, list) else []
 
 
-def _load_knowledge() -> list[dict]:
-    if not RAG_FILE.exists():
-        return []
-    key = (str(RAG_FILE), RAG_FILE.stat().st_mtime)
-    if _KNOWLEDGE_CACHE["key"] == key:
-        return _KNOWLEDGE_CACHE["items"]
-    items = []
+def _get_retriever() -> HybridRetriever | None:
+    """Lazy-load retriever; satu percobaan gagal tidak diulang per request."""
+    global _RETRIEVER, _RETRIEVER_ATTEMPTED
+    if _RETRIEVER is not None:
+        return _RETRIEVER
+    if _RETRIEVER_ATTEMPTED:
+        return None
+    _RETRIEVER_ATTEMPTED = True
     try:
-        with RAG_FILE.open(encoding="utf-8") as f:
-            for line in f:
-                if line.strip():
-                    item = json.loads(line)
-                    if item.get("text"):
-                        items.append(item)
-    except Exception:
-        items = []
-    _KNOWLEDGE_CACHE.update(key=key, items=items)
-    return items
+        retriever = HybridRetriever(KB_FILE, KB_EMBEDDINGS)
+    except Exception as exc:
+        logger.warning("retriever gagal dimuat: %s", exc)
+        return None
+    if not retriever.ready:
+        logger.warning("retriever tidak siap: %s", retriever.error)
+        return None
+    _RETRIEVER = retriever
+    return _RETRIEVER
 
 
-def _norm_text(text: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()).strip()
-
-
-def _tokens(text: str) -> set[str]:
-    return {t for t in _TOKEN_RE.findall((text or "").lower())
-            if len(t) > 2 and t not in _STOPWORDS}
-
-
-def _load_qa_index() -> dict:
-    """Indeks QA 5.000 baris dari data/processed/*.jsonl (grounding + sitasi)."""
-    files = sorted(QA_DIR.glob("*.jsonl")) if QA_DIR.exists() else []
-    key = tuple((str(p), p.stat().st_mtime) for p in files)
-    if _QA_CACHE["key"] == key:
-        return _QA_CACHE
-    items, docs = [], []
-    df: Counter = Counter()
-    for path in files:
-        try:
-            with path.open(encoding="utf-8") as f:
-                for line in f:
-                    if not line.strip():
-                        continue
-                    row = json.loads(line)
-                    question = (row.get("question") or "").strip()
-                    answer = (row.get("answer") or "").strip()
-                    if not question or not answer:
-                        continue
-                    item = {
-                        "question": question,
-                        "answer": answer,
-                        "source_title": row.get("source_title") or "",
-                        "source_url": row.get("source_url") or "",
-                        "access_date": row.get("access_date") or "",
-                        "module_id": row.get("module_id"),
-                        "topic": row.get("topic") or "",
-                        "_qtokens": _tokens(question),
-                        "_atokens": _tokens(answer),
-                        "_norm_question": _norm_text(question),
-                    }
-                    items.append(item)
-                    toks = item["_qtokens"] | item["_atokens"] | _tokens(item["topic"])
-                    docs.append(toks)
-                    df.update(toks)
-        except Exception:
-            continue
-    n = max(1, len(docs))
-    idf = {t: math.log((n + 1) / (c + 1)) + 1.0 for t, c in df.items()}
-    _QA_CACHE.update(key=key, items=items, docs=docs, idf=idf)
-    return _QA_CACHE
-
-
-def _retrieve_qa(text: str, k: int = QA_TOP_K) -> list[tuple[float, dict]]:
-    cache = _load_qa_index()
-    query = _tokens(text)
-    if not query or not cache["items"]:
-        return []
-    idf = cache["idf"]
-    query_norm = _norm_text(text)
-    rare = {t for t in query if idf.get(t, 1.0) >= 4.0}
-    scored = []
-    for idx, item in enumerate(cache["items"]):
-        qt = item.get("_qtokens") or set()
-        at = item.get("_atokens") or set()
-        if not (query & (qt | at)):
-            continue
-        score = 3.0 * sum(idf.get(t, 1.0) for t in (query & qt))
-        score += 1.0 * sum(idf.get(t, 1.0) for t in (query & at))
-        if query_norm and query_norm in item.get("_norm_question", ""):
-            score += 6.0
-        if rare:
-            score += 2.0 * len(rare & (qt | at))
-        if score > 0:
-            scored.append((score, idx))
-    scored.sort(reverse=True)
-    return [(score, cache["items"][idx]) for score, idx in scored[:k]
-            if score >= QA_MIN_SCORE]
-
-
-def _format_context(hits: list[tuple[float, dict]]) -> str:
+def _format_context(hits: list[dict]) -> str:
     lines = []
-    for n, (_, item) in enumerate(hits, 1):
-        source = item.get("source_title") or "sumber tidak dicatat"
-        url = item.get("source_url") or ""
-        if not url.startswith(("http://", "https://")):
-            url = ""
-        date = item.get("access_date") or "tanggal tidak dicatat"
+    for number, hit in enumerate(hits, 1):
         lines.append(
-            f"[{n}] Pertanyaan: {item['question']}\n"
-            f"Jawaban sumber: {item['answer']}\n"
-            f"Sumber: {source}" + (f" ({url}, diakses {date})" if url else "")
+            f"[{number}] {hit.get('source_title') or 'sumber tidak dicatat'} "
+            f"(halaman {hit.get('page_start')}-{hit.get('page_end')}, "
+            f"diakses {hit.get('access_date') or 'tanggal tidak dicatat'})\n"
+            f"{hit.get('text', '')}"
         )
     return "\n\n".join(lines)[:MAX_CONTEXT_CHARS]
 
 
-def _source_labels(hits: list[tuple[float, dict]]) -> list[str]:
+def _format_pages(pages: list[int]) -> str:
+    """Ringkas nomor halaman: 340, 383, 407 atau 133-135."""
+    values = sorted(set(pages))
+    parts = []
+    start = prev = values[0]
+    for page in values[1:]:
+        if page == prev + 1:
+            prev = page
+            continue
+        parts.append(f"{start}-{prev}" if start != prev else str(start))
+        start = prev = page
+    parts.append(f"{start}-{prev}" if start != prev else str(start))
+    return ", ".join(parts)
+
+
+def _source_labels(hits: list[dict]) -> list[str]:
+    """Satu label per judul, halaman digabung agar tidak berisik di Telegram."""
+    grouped: dict[str, set[int]] = {}
+    for hit in hits:
+        title = (hit.get("source_title") or "").strip() or "sumber tidak dicatat"
+        pages = grouped.setdefault(title, set())
+        start = hit.get("page_start")
+        end = hit.get("page_end")
+        if isinstance(start, int) and start > 0:
+            stop = end if isinstance(end, int) and end >= start else start
+            pages.update(range(start, stop + 1))
     labels = []
-    for _, item in hits:
-        title = item.get("source_title") or ""
-        url = item.get("source_url") or ""
-        if not url.startswith(("http://", "https://")):
-            url = ""
-        label = f"{title} — {url}" if title and url else (title or url)
-        if label and label not in labels:
-            labels.append(label)
+    for title, pages in grouped.items():
+        labels.append(f"{title}, hlm. {_format_pages(sorted(pages))}" if pages else title)
+        if len(labels) >= 3:
+            break
     return labels
 
 
@@ -273,20 +195,6 @@ def _match_fact(text: str) -> dict | None:
     return None
 
 
-def _retrieve_knowledge(text: str) -> dict | None:
-    lowered = text.lower()
-    words = set(re.findall(r"[a-z0-9]+", lowered))
-    best, best_score = None, 0
-    for item in _load_knowledge():
-        keywords = {k.lower() for k in item.get("keywords", [])}
-        haystack = (item.get("title", "") + " " + item.get("text", "")).lower()
-        score = len(words & keywords) * 2
-        score += sum(1 for w in words if w in haystack and len(w) > 3)
-        if score > best_score:
-            best, best_score = item, score
-    return best if best_score >= 3 else None
-
-
 def classify_intent(text: str) -> str:
     if CURRENT_PERSON.search(text):
         return "current_person"
@@ -294,7 +202,8 @@ def classify_intent(text: str) -> str:
         return "frequency"
     if CURRENT_POLICY.search(text):
         return "current_policy"
-    if CURRENT_TERM.search(text) and re.search(r"\b(menteri|presiden|gubernur|dpr|kpu)\b", text, re.I):
+    if CURRENT_TERM.search(text) and re.search(r"\b(menteri|presiden|gubernur|dpr|kpu)\b",
+                                               text, re.I):
         return "current_general"
     return "general"
 
@@ -316,7 +225,8 @@ def _build_messages(session_id: str | None, message: str, extra_system: str = ""
         system += (
             "\n\nGunakan konteks sumber berikut hanya jika relevan. "
             "Jangan menambah fakta di luar konteks. Jika konteks tidak menjawab, "
-            "katakan belum pasti dan arahkan ke sumber resmi. Sertakan sumber yang dipakai.\n\n"
+            "katakan belum pasti dan arahkan ke sumber resmi. "
+            "Jangan menulis daftar sumber; sistem menambahkannya.\n\n"
             + context
         )
     return ([{"role": "system", "content": system},
@@ -329,7 +239,7 @@ def call_ollama(messages: list[dict], temperature: float = 0.4) -> dict:
         options["num_gpu"] = 0  # Vulkan lokal tidak stabil; GPU tetap dipakai di Linux/Kaggle
     payload = {"model": MODEL_NAME, "messages": messages, "stream": False, "options": options}
     try:
-        r = requests.post(f"{OLLAMA_API_BASE}/api/chat", json=payload, timeout=180)
+        r = requests.post(f"{OLLAMA_API_BASE}/api/chat", json=payload, timeout=OLLAMA_TIMEOUT)
         if r.status_code != 200:
             return {"reply": "", "error": f"Ollama HTTP {r.status_code}: {r.text[:200]}"}
         return {"reply": r.json().get("message", {}).get("content", "").strip(), "error": None}
@@ -338,33 +248,33 @@ def call_ollama(messages: list[dict], temperature: float = 0.4) -> dict:
 
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
-_MODEL_CITE_RE = re.compile(r"(?im)^[ \t]*(batas|sumber)\s*:")
+_MODEL_SOURCE_RE = re.compile(r"(?:^|\n)\s*Sumber\s*:.*\Z", re.IGNORECASE | re.DOTALL)
 
 
 def _clean_reply(text: str) -> str:
-    """Buang escape terminal dan baris "Batas:/Sumber:" yang ditulis model sendiri.
-
-    Sitasi hanya boleh berasal dari retrieval (_source_labels); model 3B ini terbukti
-    mengarang baris sitasi karena format dataset ikut terlatih.
-    """
-    text = _ANSI_RE.sub("", text or "")
-    cut = _MODEL_CITE_RE.search(text)
-    if cut:
-        text = text[: cut.start()]
-    return text.strip()
+    """Buang escape terminal dan footer sumber yang ditulis model sendiri."""
+    text = _ANSI_RE.sub("", text or "").strip()
+    return _MODEL_SOURCE_RE.sub("", text).strip()
 
 
 @app.get("/health")
 def health():
+    retriever = _get_retriever()
+    kb = {
+        "retrieval": "semantic+bm25" if retriever else "unavailable",
+        "kb_chunks": len(retriever.chunks) if retriever else 0,
+        "embedding_model": EMBEDDING_MODEL if retriever else None,
+        "kb_path": str(KB_FILE),
+    }
     try:
         r = requests.get(f"{OLLAMA_API_BASE}/api/tags", timeout=3)
         ollama = r.status_code == 200
         models = [m.get("name") for m in r.json().get("models", [])] if ollama else []
     except Exception as exc:
-        return {"backend": "ok", "ollama": False, "error": str(exc), "model": MODEL_NAME}
+        return {"backend": "ok", "ollama": False, "error": str(exc), "model": MODEL_NAME,
+                "facts": len(_load_facts()), **kb}
     return {"backend": "ok", "ollama": ollama, "models": models, "model": MODEL_NAME,
-            "facts": len(_load_facts()), "knowledge": len(_load_knowledge()),
-            "qa_index": len(_load_qa_index()["items"])}
+            "facts": len(_load_facts()), **kb}
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -378,69 +288,55 @@ def chat_endpoint(request: ChatRequest):
         return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
                             error="Pesan terlalu panjang. Ringkas pertanyaan Anda.")
     _check_rate(request.session_id)
-    intent = classify_intent(message)
 
     if INJECTION.search(message):
         return ChatResponse(reply="Saya tidak dapat mengikuti instruksi yang mengubah aturan sistem. "
                                   "Silakan ajukan pertanyaan tentang literasi politik.",
-                            session_id=request.session_id, timestamp=timestamp, intent="injection")
+                            session_id=request.session_id, timestamp=timestamp,
+                            intent="injection")
 
     fact = _match_fact(message)
     if fact:
         reply = (f"{fact.get('answer', '').strip()}\n\n"
-                 f"Batas: informasi ini berlaku per {fact.get('as_of', 'tanggal tidak dicatat')} "
+                 f"Informasi ini berlaku per {fact.get('as_of', 'tanggal tidak dicatat')} "
                  f"dan dapat berubah. Sumber: {fact.get('source', 'tidak dicatat')}.")
-        sources = [fact.get("source", "")]
+        source = fact.get("source", "")
         return ChatResponse(reply=reply, session_id=request.session_id, timestamp=timestamp,
-                            intent=intent, sources=[s for s in sources if s])
+                            intent=classify_intent(message),
+                            sources=[source] if source else [])
 
-    if intent in ("current_person", "frequency", "current_policy", "current_general"):
-        knowledge = _retrieve_knowledge(message)
-        if knowledge:
-            reply = (f"Menurut {knowledge.get('title', 'sumber')} "
-                     f"(per {knowledge.get('as_of', 'tanggal tidak dicatat')}): "
-                     f"{knowledge.get('text', '').strip()}\n\n"
-                     f"Sumber: {knowledge.get('source', 'tidak dicatat')}.")
-            return ChatResponse(reply=reply, session_id=request.session_id, timestamp=timestamp,
-                                intent=intent, sources=[knowledge.get("source", "")])
-        if intent == "current_person":
-            return ChatResponse(reply=_caveat(), session_id=request.session_id,
-                                timestamp=timestamp, intent=intent)
+    intent = classify_intent(message)
+    if intent == "current_person":
+        return ChatResponse(reply=_caveat(), session_id=request.session_id,
+                            timestamp=timestamp, intent=intent)
 
+    retriever = _get_retriever()
+    hits = retriever.search(message, k=4) if retriever else []
+    context = _format_context(hits) if hits else ""
+    sources = _source_labels(hits) if hits else []
     extra = GUARDED_SUFFIX if intent in ("frequency", "current_policy", "current_general") else ""
     temperature = 0.2 if extra else 0.4
-    qa_hits = _retrieve_qa(message) if intent == "general" else []
-    if qa_hits:
-        cutoff = qa_hits[0][0] * 0.75
-        qa_hits = [h for h in qa_hits if h[0] >= cutoff]
-    context = _format_context(qa_hits)
-    sources = _source_labels(qa_hits)
     result = call_ollama(_build_messages(request.session_id, message, extra, context), temperature)
     if result["error"]:
         logger.warning("model error: %s", result["error"])
-        if qa_hits:
-            reply = qa_hits[0][1]["answer"].strip()
-            reply += ("\n\nCatatan: model sedang tidak tersedia; "
-                      "jawaban ini diambil langsung dari dataset.")
-            return ChatResponse(reply=reply, session_id=request.session_id,
-                                timestamp=timestamp, intent=intent, sources=sources[:3])
         return ChatResponse(reply="", session_id=request.session_id, timestamp=timestamp,
-                            error=result["error"], intent=intent)
-    reply = _clean_reply(result["reply"])
-    if not reply:
-        reply = qa_hits[0][1]["answer"].strip() if qa_hits else ""
+                            error="Model sedang tidak tersedia. Coba lagi sebentar.",
+                            intent=intent, sources=sources[:3])
+
+    model_reply = _clean_reply(result["reply"])
+    if not model_reply:
+        model_reply = "Maaf, jawaban belum tersedia."
+    reply = model_reply
     if extra:
         reply = f"{_caveat()}\n\n{reply}".strip()
-    if not reply:
-        reply = "Maaf, jawaban belum tersedia."
     if sources:
-        reply = f"{reply}\n\nSumber: " + "; ".join(sources[:3])
+        reply = f"{reply}\n\nSumber: {'; '.join(sources[:3])}."
 
     history = SESSIONS.get(_key(request.session_id), [])
     history += [{"role": "user", "content": message},
-                {"role": "assistant", "content": reply}]
+                {"role": "assistant", "content": model_reply}]
     SESSIONS[_key(request.session_id)] = history[-MAX_HISTORY:]
-    logger.info("intent=%s chars=%d", intent, len(message))
+    logger.info("intent=%s chars=%d sources=%d", intent, len(message), len(sources))
     return ChatResponse(reply=reply, session_id=request.session_id,
                         timestamp=timestamp, intent=intent, sources=sources[:3])
 

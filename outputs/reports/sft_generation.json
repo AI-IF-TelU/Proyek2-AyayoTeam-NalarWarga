@@ -1,0 +1,59 @@
+{
+  "version": "2.1",
+  "generated_at": "2026-12-13T23:14:34+00:00",
+  "teacher": "hf:Qwen/Qwen2.5-3B-Instruct",
+  "teacher_requested": "hf:Qwen/Qwen2.5-3B-Instruct",
+  "target": 6,
+  "quotas": {
+    "1": 3,
+    "3": 2,
+    "4": 1
+  },
+  "quota_mode": "max-available",
+  "available_chunks": {
+    "1": 3008,
+    "3": 1883,
+    "4": 771
+  },
+  "produced": 6,
+  "produced_by_module": {
+    "1": 3,
+    "3": 2,
+    "4": 1
+  },
+  "produced_by_type": {
+    "explanation": 1,
+    "cause_effect": 2,
+    "definition": 3
+  },
+  "attempted": 18,
+  "valid": 6,
+  "skipped": 12,
+  "skip_reasons": {
+    "evidence_panjang": 5,
+    "evidence_bukan_kutipan": 4,
+    "pertanyaan_menyebut_sumber": 1,
+    "nama_tidak_ada_di_sumber": 1,
+    "jawaban_panjang:16": 1
+  },
+  "type_attempts": {
+    "explanation": 1,
+    "cause_effect": 3,
+    "definition": 14
+  },
+  "teacher_question_type_top": {
+    "definition": 3,
+    "cause_effect": 2,
+    "explain_process": 1
+  },
+  "teacher_type_matches": 5,
+  "teacher_type_mismatches": 1,
+  "dropped_no_type": 14,
+  "dropped_chunks_after_retries": 12,
+  "elapsed_s": 350.5,
+  "batch_size": 4,
+  "attempts": 1,
+  "max_chunks": 24,
+  "max_new_tokens": 512,
+  "output": "/kaggle/working/nalar-warga-colab/outputs/artifacts/smoke_sft/rows_raw.jsonl"
+}

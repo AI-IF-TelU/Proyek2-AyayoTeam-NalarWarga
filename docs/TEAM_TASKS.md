@@ -78,7 +78,7 @@ Task checklist berurutan
 
 | | |
 |---|---|
-| **Output** | Sumber terverifikasi (historis), teks OCR di `data/interim/ocr/`, dataset final di `data/processed/`. |
+| **Output** | Sumber terverifikasi (historis), teks OCR di `data/interim/ocr/`, dataset final di `data/sft_v21/`. |
 | **Acceptance criteria** | Seluruh file dapat ditelusuri ke sumber dan ketentuan penggunaannya; tidak ada file di luar sumber yang disepakati. |
 | **Dependensi** | Sumber dataset sudah final — `docs/DATASET_CARD.md` §2. |
 
@@ -94,7 +94,7 @@ Task checklist berurutan
 
 | | |
 |---|---|
-| **Output** | Data bersih tervalidasi di `data/interim/` atau `data/processed/`. |
+| **Output** | Data bersih tervalidasi di `data/interim/` atau `data/sft_v21/`. |
 | **Acceptance criteria** | Data lolos kriteria kualitas: bahasa konsisten, metadata utuh, duplikasi yang diketahui tertangani. |
 | **Dependensi** | M1-T01 selesai. |
 
@@ -118,13 +118,13 @@ Task checklist berurutan
 Task checklist berurutan
 
 - [x] **S01.** Tentukan strategi split bersama Anggota 2 & 4: rasio (misal 80/10/10), `random_seed` tetap, dan pengelompokan agar variasi dari pertanyaan sama tidak tersebar lintas split (hindari kebocoran train-test, `PROJECT_CONTEXT.md` §7 tahap 8). Catat keputusan. **Hasil:** konfigurasi split disetujui.
-- [x] **S02.** Jalankan split sesuai konfigurasi; simpan ke `data/processed/train.jsonl`, `validation.jsonl`, `test.jsonl`; catat jumlah item per split; pastikan seed + proses replikabel. **Hasil:** dataset final terpisah. **Revisi 2026-12-03 (v3):** split dijalankan ulang pada 423 baris dengan group key `source_chunk_id` dan seed 42 → train=336 / validation=39 / test=48 (381 grup; 0 grup melintasi split).
+- [x] **S02.** Jalankan split sesuai konfigurasi; simpan ke `data/sft_v21/{train,validation,test}.jsonl`; catat jumlah item per split; pastikan seed + proses replikabel. **Hasil:** dataset final terpisah. **Revisi 2026-12-03 (v3):** split dijalankan ulang pada 423 baris dengan group key `source_chunk_id` dan seed 42 → train=336 / validation=39 / test=48 (381 grup; 0 grup melintasi split). **Run final 2026-12-14 (v2.1):** 236 baris → train 188 / validation 24 / test 24, satu QA per `chunk_id`.
 - [x] **S03.** Validasi: periksa duplikasi lintas split, distribusi topik dan panjang teks per split, jumlah + distribusi per `module_id`, laporkan potensi ketidakseimbangan. **Hasil:** statistik + laporan validasi final.
-- [ ] **S04.** Perbarui `DATASET_CARD.md`: statistik aktual (jumlah per split, distribusi modul), catatan cleaning, hasil validasi manusia. Pastikan Anggota 2 dapat memuat dataset. Perbarui notebook Bagian 1 dengan langkah + hasil aktual. **Hasil:** Dataset Card + dataset final + notebook Bagian 1. **Status: sebagian** — Dataset Card v3, dataset 423 baris, dan notebook Bagian 1 sudah diperbarui; audit kesiapan M2 PASS. Belum final: human review belum dilakukan dan adapter M2 lama (pilot 20) belum dilatih ulang pada dataset v3.
+- [ ] **S04.** Perbarui `DATASET_CARD.md`: statistik aktual (jumlah per split, distribusi modul), catatan cleaning, hasil validasi manusia. Pastikan Anggota 2 dapat memuat dataset. Perbarui notebook Bagian 1 dengan langkah + hasil aktual. **Hasil:** Dataset Card + dataset final + notebook Bagian 1. **Status: sebagian** — Dataset Card v3, dataset 423 baris, dan notebook Bagian 1 sudah diperbarui; audit kesiapan M2 PASS. **Run final 2026-12-14 (v2.1):** 236 baris, split 188/24/24, adapter dilatih pada split itu. Belum final: human review belum dilakukan dan modul 4 kosong.
 
 | | |
 |---|---|
-| **Output** | Dataset final di `data/processed/`, Dataset Card diperbarui, notebook Bagian 1 selesai. |
+| **Output** | Dataset final di `data/sft_v21/`, Dataset Card diperbarui, notebook Bagian 1 selesai. |
 | **Acceptance criteria** | Dataset dapat digunakan, provenance jelas, handoff diterima Anggota 2. |
 | **Dependensi** | M1-T03 selesai + aturan split disetujui. |
 
@@ -157,10 +157,10 @@ Task checklist berurutan
 Task checklist berurutan
 
 - [x] **S01.** Konfirmasikan training stack **Unsloth + QLoRA** (`TECH_STACK.md`). Jika ada kendala teknis (misal versi CUDA tak didukung), dokumentasikan + diskusikan alternatif sebelum mengubah keputusan. **Hasil:** keputusan training stack (`docs/TECH_STACK.md` §5; stack dikonfirmasi, `TECH_STACK.md` tidak diubah, 4 kendala lingkungan tanpa kendala kompatibilitas).
-- [x] **S02.** Buat/aktifkan virtual environment; instal `unsloth`, `transformers`, `bitsandbytes`, `peft`, `trl` + dependensi disetujui. Catat versi Python + tiap library; simpan ke `requirements-training.txt`. **Hasil:** environment training siap (`requirements-training.txt` di root; venv `.venv` dengan torch 2.14.1, unsloth 2026.11.12, transformers 5.17.0, bitsandbytes 0.50.2, peft 0.22.0, trl 1.15.0).
+- [x] **S02.** Buat/aktifkan virtual environment; instal `unsloth`, `transformers`, `bitsandbytes`, `peft`, `trl` + dependensi disetujui. Catat versi Python + tiap library. **Hasil:** environment training final adalah Colab/Kaggle; dependensi dipasang langsung oleh notebook sel 0.1. `requirements-training.txt` dan `requirements-colab.txt` sudah dihapus pada konsolidasi 2026-12-15.
 - [x] **S03.** Periksa versi driver/CUDA; pastikan `torch.cuda.is_available()` true; jalankan uji ringan konsumsi memori; catat hasil + keterbatasan (misal VRAM kurang untuk batch besar). **Hasil:** hasil verifikasi hardware/software. Catatan: pemeriksaan awal menemukan torch CPU-only (`cuda_available=False`); wheel CUDA 12.6 dipasang kemudian dan diverifikasi ulang sebelum baseline.
-- [x] **S04.** Ambil Qwen2.5-3B-Instruct dari Hugging Face; muat tokenizer + konfigurasi dengan quantization 4-bit NF4; jalankan inference sederhana (satu prompt edukasi politik); simpan versi/revisi model. **Hasil:** base model dapat dimuat. Catatan: percobaan pertama gagal karena torch CPU-only; percobaan berikutnya berhasil setelah wheel CUDA terpasang (lihat `requirements-training.txt`).
-- [x] **S05.** Terima test case baseline dari Anggota 4; jalankan tanpa fine-tuning dengan parameter inference tetap; simpan prompt + output terstruktur (JSON/CSV); serahkan ke Anggota 4. **Hasil:** output baseline model. Catatan: karena test case M4 belum tersedia, baseline dijalankan pada 2 baris `data/processed/test.jsonl`; ini bukan test set evaluasi M4 yang memadai.
+- [x] **S04.** Ambil Qwen2.5-3B-Instruct dari Hugging Face; muat tokenizer + konfigurasi dengan quantization 4-bit NF4; jalankan inference sederhana (satu prompt edukasi politik); simpan versi/revisi model. **Hasil:** base model dapat dimuat. Catatan: percobaan pertama gagal karena torch CPU-only; percobaan berikutnya berhasil setelah wheel CUDA terpasang (dependensi dipasang notebook sel 0.1).
+- [x] **S05.** Terima test case baseline dari Anggota 4; jalankan tanpa fine-tuning dengan parameter inference tetap; simpan prompt + output terstruktur (JSON/CSV); serahkan ke Anggota 4. **Hasil:** output baseline model. Catatan: karena test case M4 belum tersedia, baseline dijalankan pada 2 baris `data/sft_v21/test.jsonl`; ini bukan test set evaluasi M4 yang memadai.
 
 | | |
 |---|---|
@@ -291,7 +291,7 @@ Task checklist berurutan
 
 - **Anggota:** Muhammad Raihan Fahrifi
 - **Tanggung jawab:** menyusun metode evaluasi, menguji base model dan fine-tuned model, menjaga kualitas jawaban, serta memastikan notebook dan tutorial dapat direplikasi.
-- **Bagian notebook:** `Bagian 5 — Evaluasi Model` dan `Bagian 6 — Hasil Akhir, Perbandingan, dan Replikasi`; melakukan review seluruh bagian.
+- **Bagian notebook:** `Bagian 4 — M4: Evaluasi test split dan ringkasan`; melakukan review seluruh bagian.
 - **Referensi wajib:** `docs/AI_RULES.md`, `docs/TECH_STACK.md` (Bagian 10), `docs/PROJECT_CONTEXT.md` (Bagian 8).
 
 ## M4-T01 — Perencanaan evaluasi dan test case
@@ -351,12 +351,12 @@ Task checklist berurutan
 - [ ] **S01.** Periksa jawaban tentang konsep politik/pemerintahan; periksa potensi bias partisan atau ajakan memilih; periksa klaim faktual + kecocokan sumber/tanggal; catat respons perlu perbaikan. **Hasil:** laporan QA konten.
 - [ ] **S02.** Restart kernel + jalankan notebook dari atas ke bawah pada environment terdokumentasi; periksa urutan Markdown/Code Cell, path, dependency, file input; catat sel gagal / butuh prasyarat. **Hasil:** hasil pengujian notebook end-to-end.
 - [ ] **S03.** Periksa tiap tahap menjelaskan tujuan + alasan; kode diberi penjelasan cukup; screenshot/grafik/tabel bila dipakai; pastikan hasil dari eksekusi aktual. **Hasil:** checklist kualitas tutorial.
-- [ ] **S04.** Kumpulkan hasil Anggota 1, 2, 3; lengkapi Bagian 6 notebook dengan hasil aktual; tulis keterbatasan + instruksi replikasi; periksa konsistensi laporan dengan notebook. **Hasil:** Bagian 5 & 6 notebook + laporan akhir QA.
+- [ ] **S04.** Kumpulkan hasil Anggota 1, 2, 3; lengkapi Bagian 4 notebook dengan hasil aktual; tulis keterbatasan + instruksi replikasi; periksa konsistensi laporan dengan notebook. **Hasil:** Bagian 4 notebook + laporan akhir QA.
 - [ ] **S05.** Dokumentasikan alur **satu branch bersama** (`master`/`main`, dilarang branch per Sub-issue); `git pull` sebelum menyunting; clear output sebelum commit (`jupyter nbconvert --clear-output --inplace`); commit pesan menyebut kode Subtask + push; wajib review minimal satu anggota lain; prosedur penyelamatan konflik notebook; salin ringkasan ke `AGENTS.md`. **Hasil:** dokumen alur integrasi Git + ringkasan di `AGENTS.md`.
 
 | | |
 |---|---|
-| **Output** | Bagian 5 & 6 notebook, laporan akhir QA, dokumen alur integrasi Git. |
+| **Output** | Bagian 4 notebook, laporan akhir QA, dokumen alur integrasi Git. |
 | **Acceptance criteria** | Notebook dapat direplikasi; hasil konsisten dengan artefak proyek. |
 | **Dependensi** | M4-T03 selesai + seluruh bagian notebook selesai. |
 

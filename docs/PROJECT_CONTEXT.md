@@ -91,7 +91,7 @@ Sumber dataset dan dokumen resmi
   -> deployment lokal
 ```
 
-**Pemisahan fungsi:** fine-tuning digunakan untuk mengajarkan pola respons, gaya penjelasan, dan kemampuan edukasi pada domain yang dipilih. Informasi yang sering berubah, seperti status peraturan, data pejabat, hasil pemilu, atau angka anggaran terbaru, lebih tepat dilayani melalui retrieval/RAG (**LlamaIndex**) dari sumber yang diperbarui. RAG dikembangkan lanjutan setelah baseline dievaluasi, bukan syarat untuk memulai notebook dataset dan fine-tuning.
+**Pemisahan fungsi:** fine-tuning digunakan untuk mengajarkan pola respons, gaya penjelasan, dan kemampuan edukasi pada domain yang dipilih. Informasi yang sering berubah, seperti status peraturan, data pejabat, hasil pemilu, atau angka anggaran terbaru, lebih tepat dilayani melalui retrieval/RAG (**hybrid `multilingual-e5-small` + BM25 + RRF, implementasi sendiri**) dari sumber yang diperbarui. RAG dikembangkan lanjutan setelah baseline dievaluasi, bukan syarat untuk memulai notebook dataset dan fine-tuning.
 
 ## 5. Kandidat Dataset Publik
 

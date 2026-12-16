@@ -85,10 +85,13 @@ Jika ada pertentangan antar dokumen, laporkan dan minta klarifikasi, jangan memi
 
 ## 11. Kontrak jawaban untuk warga awam
 
-Setiap jawaban chatbot wajib mengikuti struktur: **inti → analogi → proses → contoh → batas**.
-- Analogi diberi label dan tidak boleh menyesatkan.
+Format jawaban **menyesuaikan pertanyaan**; tidak ada label wajib.
+- Jawab langsung dan sederhana; panjang mengikuti kebutuhan pertanyaan.
+- Sertakan contoh atau analogi kehidupan sehari-hari hanya bila membantu dan tidak menambah fakta baru. Beri label bila memakai analogi.
 - Bahasa sederhana, netral, nonpartisan, dan tidak menghakimi pengguna.
+- Jangan memakai label `Inti:`, `Batas:`, atau `Sumber:`; sitasi ditambahkan sistem dari metadata sumber.
 - Jika pertanyaan terlalu pendek/ambigu, ajukan satu pertanyaan klarifikasi.
+- Jika informasi tidak tersedia atau berpotensi berubah, nyatakan batas pengetahuan dalam kalimat biasa.
 
 ## 12. Fakta yang berubah dan klaim frekuensi
 

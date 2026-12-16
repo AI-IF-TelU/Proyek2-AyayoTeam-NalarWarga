@@ -7,28 +7,30 @@ Tagline: *Pahami Politik. Pahami Kehidupan.*
 
 Repository ini menyiapkan satu notebook utama sebagai tutorial end-to-end proyek fine-tuning Local LLM untuk edukasi literasi politik masyarakat. Pengerjaan dilakukan bertahap oleh empat anggota dan dikelola melalui GitHub.
 
-## Mulai dari sini
+## Pembagian tugas
 
-1. Buka repository ini di VS Code.
-2. Baca `docs/PROJECT_CONTEXT.md` sampai selesai.
-3. Baca `AGENTS.md`, `docs/TEAM_TASKS.md`, `docs/PRD.md`, `docs/TECH_STACK.md`, `docs/AI_RULES.md`, dan `docs/DATASET_CARD.md`.
-4. Isi konfigurasi lokal dari `.kilo/member.local.example.json` menjadi `.kilo/member.local.json`.
-5. Buka `docs/TEAM_TASKS.md`, pilih satu Subtask yang ditugaskan, lalu salin **Planning Prompt** dari bagian [Template Prompt](#template-prompt) di bawah. Setelah rencana disetujui, jalankan **Execution Prompt** untuk Subtask yang sama. Satu siklus prompt hanya untuk satu Subtask.
-6. Jalankan `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` secara bertahap setelah bagian terkait siap. Seluruh anggota berkontribusi pada **satu branch bersama** secara bergiliran — lihat [Proses penulisan bersama](#proses-penulisan-bersama).
+Empat anggota mengerjakan **satu branch bersama** secara bergiliran. Langkah detail, dependensi, dan acceptance criteria setiap Subtask ada di `docs/TEAM_TASKS.md`.
+
+| Anggota | Peran | Fokus notebook | Bagian notebook | Parent Task |
+|---|---|---|---|---|
+| Rafa Suryaputra | Data Engineer & Preparation Specialist | Dataset: audit sumber/OCR, knowledge base, QA, validasi, split | Bagian 1 — M1: Dataset v2.1 | M1-T01 … M1-T04 |
+| Dzaki Alwan Firjatullah | ML / Fine-Tuning Engineer | Environment, QLoRA, training, evaluasi loss | Bagian 2 — M2: Environment dan Fine-Tuning QLoRA | M2-T01 … M2-T05 |
+| Firdaus Akbar Amrullah | Deployment & Integration Specialist | Deployment: GGUF, Ollama, backend FastAPI, Telegram | Bagian 3 — M3: Deployment Lokal (GGUF → Ollama → Telegram) | M3-T01 … M3-T04 |
+| Muhammad Raihan Fahrifi | Technical Writer & QA Engineer | Evaluasi base vs fine-tuned, ringkasan | Bagian 4 — M4: Evaluasi test split dan ringkasan | M4-T01 … M4-T04 |
 
 ## Tech stack final
 
 | Aspek | Keputusan |
 |---|---|
-| Format output utama | Notebook `.ipynb` (satu notebook) |
+| Format output utama | Notebook `.ipynb`: satu notebook utama + salinan notebook hasil eksekusi (dengan output) |
 | Version control | Git, **satu branch bersama**, pengerjaan saling menunggu bergiliran |
 | Base LLM | Qwen2.5-3B-Instruct |
 | Fine-tuning | Unsloth + QLoRA (4-bit NF4 + adapter LoRA) |
 | Inference & deployment | Ollama + model GGUF terkuantisasi |
-| Knowledge retrieval (RAG) | Retrieval-lite 5.000 QA (TF-IDF) untuk demo; LlamaIndex opsi pasca-evaluasi |
+| Knowledge retrieval (RAG) | Hybrid retrieval: `multilingual-e5-small` + BM25 + RRF (implementasi sendiri, tanpa LlamaIndex) |
 | Kanal | Telegram Bot via @BotFather (final) |
 | Visualisasi | Grafik (matplotlib) dan catatan hasil langsung di notebook |
-| Target dataset | Satu JSONL hasil kurasi, 300–500 pasangan QA tervalidasi (4 modul + literasi informasi) |
+| Dataset final (v2.1) | Satu JSONL: **236 QA tervalidasi** (modul 1 = 118, 3 = 118, 4 = 0), split 188/24/24, `evidence` + metadata halaman |
 
 Detail dan alasan: `docs/TECH_STACK.md`.
 
@@ -37,13 +39,14 @@ Kanal demo final adalah **Telegram Bot** yang dibuat melalui **@BotFather**. Tok
 
 ## Perilaku jawaban chatbot
 
-- Jawaban umum mengikuti panduan sederhana, netral, dan edukatif; format **Inti → Analogi → Proses → Contoh → Batas** belum diwajibkan di prompt final.
-- Backend melakukan retrieval 5.000 QA dari `data/processed_grounded/*.jsonl` (format + sitasi) untuk grounding + sitasi; sumber hanya ditampilkan jika URL-nya http(s).
+- Jawaban mengikuti kontrak `backend/prompts.py`: tidak ada format wajib, tanpa label `Inti:`/`Batas:`/`Sumber:`; panjang menyesuaikan pertanyaan.
+- Backend memakai **hybrid retrieval** (`multilingual-e5-small` + BM25 + RRF) dari `data/kb/kb_eval.jsonl` (default; tanpa chunk test) dan menempelkan sitasi dari metadata chunk: satu label per judul dengan halaman digabung (`judul, hlm. 3-5, 9`), maksimal tiga label.
 - Pertanyaan tentang pejabat/fakta terkini **tidak ditebak**; diarahkan ke sumber resmi.
 - Pertanyaan frekuensi/angka diberi peringatan data dan penjelasan konsep.
-- Fakta bertanggal/RAG dokumen eksternal opsional; retrieval-lite 5.000 QA (`data/processed_grounded/*.jsonl`) dipakai backend untuk grounding + sitasi (`qa_index=5000`), sedangkan `current_facts.json`/`rag_docs.jsonl` belum tersedia (`facts=0`, `knowledge=0`).
+- Fakta bertanggal dibaca dari `data/current_facts.json` bila ada; tanpa file itu, caveat yang berlaku. Tidak ada fallback ke jawaban dataset saat model gagal.
 - Model runtime: Modelfile menulis `PARAMETER num_gpu 0` **hanya di Windows** (Vulkan lokal berhenti di tengah generasi: `ggml_vulkan: device lost on Vulkan0` → Ollama HTTP 500). Di Linux/Kaggle parameter itu tidak ditulis, sehingga Ollama memakai GPU (CUDA) otomatis.
-- Backend membuang baris `Batas:`/`Sumber:` yang ditulis model; sitasi hanya ditempel dari hasil retrieval. Jalur fallback mengembalikan jawaban dataset tanpa menggandakan `Inti:` atau blok sitasi.
+- `_clean_reply()` membuang escape ANSI dan footer `Sumber:` yang ditulis model sendiri; label `Batas:` dibiarkan. Sitasi resmi ditempel backend (`Sumber: … .`), sedangkan riwayat sesi menyimpan jawaban model tanpa footer itu.
+- Perintah Telegram mengikuti `backend/telegram_adapter.py`: `/start`, `/help` (alias `/bantuan`), `/reset`; pesan lebih dari 2.000 karakter ditolak, dan bot mengirim indikator typing selama backend memproses.
 - Runbook Telegram: `docs/TELEGRAM_SETUP.md`.
 - Evaluasi base vs fine-tuned ada di Bagian 4 notebook; skor rubrik diisi manual dari output aktual.
 
@@ -62,7 +65,7 @@ Aturan lengkap ada di `AGENTS.md` bagian 5.
 
 ## Output utama
 
-`notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` adalah notebook utama yang berisi tutorial dari persiapan dataset sampai deployment dan demo. Seluruh kode M1–M3 berada di dalam notebook (dapat dijalankan di Colab/Kaggle GPU); artefak hasil ditulis ke `outputs/`. Sel yang prasyaratnya belum tersedia mencetak `SKIP`, bukan berhenti dengan error.
+`notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` adalah notebook utama yang berisi tutorial dari persiapan dataset sampai deployment dan demo. `notebooks/nalar-warga-final.ipynb` adalah **salinan notebook yang dijalankan** (Kaggle) lengkap dengan output sel (konfigurasi `GEN_LIMIT=350`, batas 5,5 jam) sebagai bukti hasil. Notebook utama tetap satu-satunya yang disunting untuk tutorial; salinan final hanya diperbarui saat run ulang. Seluruh kode M1–M3 berada di dalam notebook (dapat dijalankan di Kaggle GPU); artefak hasil ditulis ke `outputs/`. Sel yang prasyaratnya belum tersedia mencetak `SKIP`, bukan berhenti dengan error.
 
 ## Struktur ringkas
 
@@ -70,8 +73,8 @@ Aturan lengkap ada di `AGENTS.md` bagian 5.
 nalar-warga/
 ├── AGENTS.md
 ├── README.md
-├── member.local.example.json
-├── requirements.txt
+├── .env.example
+├── requirements.txt           # dependensi dasar notebook
 ├── docs/
 │   ├── PROJECT_CONTEXT.md
 │   ├── TEAM_TASKS.md
@@ -79,12 +82,23 @@ nalar-warga/
 │   ├── TECH_STACK.md
 │   ├── AI_RULES.md
 │   ├── DATASET_CARD.md
-│   └── ai-logs/{raw,reports}/
+│   ├── TELEGRAM_SETUP.md
+│   └── SOURCES.json
 ├── notebooks/
-│   └── NALAR_WARGA_LOCAL_LLM.ipynb
+│   ├── NALAR_WARGA_LOCAL_LLM.ipynb   # notebook utama (tutorial, tanpa output)
+│   └── nalar-warga-final.ipynb       # salinan notebook yang dijalankan (dengan output)
+├── backend/
+│   ├── __init__.py
+│   ├── chat_api.py
+│   ├── retrieval.py        # hybrid e5-small + BM25 + RRF
+│   ├── prompts.py          # ANSWER_CONTRACT tunggal
+│   └── telegram_adapter.py
+├── outputs/                   # artefak run: training, evaluasi, grafik
 └── data/
-    ├── processed/{train,validation,test}.{jsonl,csv}
-    └── interim/ocr/*.txt
+    ├── sft_v21/{train,validation,test}.{jsonl,csv} + manifest.json + source_manifest.json
+    ├── kb/{kb_all,kb_eval}.jsonl + embeddings_*.npy + manifest.json
+    ├── interim/ocr/*.txt            # 15 sumber lama
+    └── interim/ocr_v21/*.txt        # 5 sumber baru
 ```
 
 ## Instalasi dasar
@@ -95,13 +109,12 @@ nalar-warga/
 |---|---|---|
 | Git | 2.40+ | untuk clone, branch, dan PR |
 | Python | 3.11+ (teruji di 3.14) | jangan pakai versi EOL |
-| Node.js + npm | Node 20+ (teruji di 24) | hanya untuk plugin AI logger di `.kilo/` |
 | VS Code | terbaru | dengan extension Python + Jupyter |
 
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/fahritech04/testing.git nalar-warga
+git clone https://github.com/AI-IF-TelU/Proyek2-AyayoTeam-NalarWarga.git nalar-warga
 cd nalar-warga
 ```
 
@@ -121,9 +134,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` mencakup: `jupyterlab`, `notebook`, `ipykernel`, `nbformat`, `pandas`, `python-dotenv`, `pytest`, `matplotlib`, `numpy`.
+`requirements.txt` mencakup: `jupyterlab`, `notebook`, `ipykernel`, `nbformat`, `pandas`, `python-dotenv`, `pytest`, `matplotlib`, `numpy`. Sisanya dipakai per tahap: `requirements-rag.txt` (retrieval hybrid, dipasang sel Bagian 4 **setelah** training) dan `requirements-runtime.txt` (backend + adapter Telegram + retrieval untuk paket deployment). Notebook memasang dependensi Colab/Kaggle sendiri di sel 0.1, tanpa membaca file requirements.
 
-> Dependensi training/RAG (`unsloth`, `llama-index`, `transformers`, `bitsandbytes`, dll.) dipasang pada tahap environment/fine-tuning yang sesuai — jangan dipasang dulu sebelum tahap tersebut dimulai. Deployment memakai **Ollama** di luar `pip` (instal via [ollama.com](https://ollama.com), lalu `ollama create` untuk model GGUF hasil ekspor).
+> Dependensi training/RAG (`unsloth`, `sentence-transformers`, `transformers`, `bitsandbytes`, dll.) dipasang pada tahap environment/fine-tuning yang sesuai — jangan dipasang dulu sebelum tahap tersebut dimulai. Deployment memakai **Ollama** di luar `pip` (instal via [ollama.com](https://ollama.com), lalu `ollama create` untuk model GGUF hasil ekspor).
 
 ### 4. Daftarkan kernel Jupyter
 
@@ -131,55 +144,44 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name nalar-warga --display-name "Python (Nalar Warga)"
 ```
 
-### 5. Isi konfigurasi identitas anggota
-
-```bash
-# Windows PowerShell:
-Copy-Item .kilo/member.local.example.json .kilo/member.local.json
-# macOS/Linux:
-cp .kilo/member.local.example.json .kilo/member.local.json
-```
-
-Lalu edit `.kilo/member.local.json`:
-
-```json
-{
-  "member_id": "nama-5DigitNimTerakhir"
-}
-```
-
-Ganti `nama-5DigitNimTerakhir` dengan ID Anda sendiri (contoh: `budi-24001`). File ini **tidak ikut ter-commit** (sudah di-ignore). ID ini dipakai plugin AI logger untuk memberi label log sesi per anggota di `docs/ai-logs/`.
-
-### 6. Pasang plugin AI logger (opsional, untuk pencatatan sesi Kilo)
-
-Hanya perlu jika Anda memakai Kilo Code dan ingin sesi tercatat di `docs/ai-logs/`:
-
-```bash
-cd .kilo
-npm install
-cd ..
-```
-
-Plugin `.kilo/plugin/nalar-warga-logger.ts` akan otomatis aktif saat Kilo Code berjalan di repository ini. Tanpa langkah ini, pekerjaan notebook tetap bisa dilanjutkan.
-
-### 7. Uji cepat
+### 5. Uji cepat
 
 ```bash
 pytest
 jupyter lab
 ```
 
-Buka `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`, pilih kernel **Python (Nalar Warga)**, lalu jalankan sel 0.2–0.4 dan `Run All` (Kaggle/Colab GPU). Sel training/eval membutuhkan GPU; tanpa GPU sel mencetak `SKIP`.
+Buka `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`, pilih kernel **Python (Nalar Warga)**, lalu jalankan dari sel **0.1 (Dependensi)** dan **0.3 (Setup proyek)** sampai sel terakhir, atau `Run All` di Colab/Kaggle GPU. Sel training/eval membutuhkan GPU; tanpa GPU sel mencetak `SKIP`.
 
 ## Status dataset
 
-Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom **modul 1/3/4**; modul 2 dihapus dari scope); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target awal: satu JSONL berisi 300–500 pasangan QA tervalidasi; keputusan final tim: **5.000 pasangan QA** dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris. JSONL dipilih karena `messages` berupa array bersarang dan teks Indonesia/Unicode tidak perlu escaping kolom seperti pada CSV; format ini juga langsung dimuat pipeline Hugging Face/Unsloth.
+Sumber dataset sudah disepakati tim: dokumen resmi KPU, Bawaslu, BPIP, DPR, JDIH BPK, SIKD-APBD (bahan utama QA custom **modul 1/3/4**; modul 2 dihapus dari scope); IndoMMLU Civics/PKN (tunda sampai lisensi jelas); Indonesian Legal Reasoning & Instruction QA (CC BY 4.0, bagian relevan & tervalidasi). Target proyek: **300–500 pasangan QA tervalidasi** dengan metadata `topic`, `source_title`, `source_url`, `access_date` per baris. JSONL dipilih karena `messages` berupa array bersarang dan teks Indonesia/Unicode tidak perlu escaping kolom seperti pada CSV; format ini juga langsung dimuat pipeline Hugging Face/Unsloth.
 
-**Status final per 2026-12-11 (dataset v5):** dataset berisi **5.000 pasangan QA** (train=4.000 / validation=500 / test=500), modul 1=3.939, modul 3=962, modul 4=99; **modul 2 dihapus dari scope**; 15 sumber; `human_reviewed=true` untuk seluruh baris (sesuai review tim). Dataset latih notebook: `data/processed_grounded` (`grounded-format-v1`: Inti/Batas + sitasi; 1.207 baris `time_sensitive`). Detail aktual ada di `data/processed_grounded/*.jsonl` dan notebook Bagian 1.
+**Status v2.1 — dataset final tersedia (run Kaggle 2026-12-14).** Angka diambil dari `data/sft_v21/manifest.json`, `outputs/reports/dataset_validation.json`, dan log `outputs/logs/`:
 
-**Histori v3 (2026-12-03):** dataset berisi **423 pasangan QA** (train=336 / validation=39 / test=48), keempat modul terisi (Modul 1=143, Modul 2=138, Modul 3=107, Modul 4=35), 340 topik unik, 37 baris `time_sensitive`. Sumber: 14 PDF peraturan (10 PDF JDIH BPK + UUD 1945 + UU 7/2017 + UU 2/2011 + UU 2/2008), Buku Pintar Pemilu dan Demokrasi (KPU), dan 20 snapshot web resmi (KPU, DPR, Bawaslu, BPIP, JDIH BPK). Semua 15 PDF diekstrak via OCR ke `data/interim/ocr/*.txt` (1.494 halaman). PDF dan HTML mentah sudah dihapus setelah dataset dibekukan; yang tersisa adalah dataset final CSV/JSONL, teks OCR, dan artefak hasil run di `outputs/`. Validasi otomatis (skema, duplikasi, chat template, provenance, kebocoran split) berstatus **PASS** dengan 419 baris `valid` + 4 `flagged`, tetapi **human review belum dilakukan** (`human_reviewed=false`) sehingga dataset belum final. Adapter M2 yang ada masih hasil training pada pilot lama 20 baris dan **wajib dilatih ulang** pada dataset v3 (konfigurasi 252 langkah); training belum dijalankan di mesin ini. Rincian dan keterbatasan: `docs/DATASET_CARD.md`.
+| Item | Aktual |
+|---|---|
+| Baris QA tervalidasi | **236** (modul 1 = 118, modul 3 = 118, modul 4 = **0**) |
+| Split | train **188** / validation **24** / test **24** (satu QA per `chunk_id`, seed 42, stratifikasi 8 jenis pertanyaan) |
+| Validator | 236/236 lolos; 0 kebocoran `chunk_id`; 0 frasa template |
+| Review manusia | belum — semua baris `human_reviewed=false`, `review_status="auto_validated"` |
+| Knowledge base | **5.844 chunk** dari **20 sumber** (modul 1 = 3.066, 3 = 1.965, 4 = 813); `kb_eval` 5.820 chunk setelah 24 chunk test dibuang |
+| Target proyek | 300–500 baris → **belum tercapai** |
+
+Generation pada `notebooks/nalar-warga-final.ipynb` memakai `GEN_LIMIT=350` (kuota 144/143/63) dan batas 5,5 jam. Dari 1.307 percobaan, 243 baris valid tertulis ke `rows_raw.jsonl` (acceptance 19%; alasan tolak terbanyak `evidence_bukan_kutipan`). Proses **berhenti karena batas waktu 5,5 jam** sebelum modul 4 disampling — modul 4 = 0 karena waktu habis, bukan karena chunk-nya habis. Dataset v3/v5 lama dan `data/processed*` sudah dihapus; selain 236 baris v2.1 tidak ada arsip dataset di repository.
+
+**Training dan evaluasi (Kaggle GPU T4).** Training 188 baris / 24 validasi: 2 epoch, 94 langkah, train loss 1,3826, eval loss 1,5197 → 1,5440 sehingga early stop karena overfitting (`outputs/training_results.json`, `outputs/analisis_loss.json`, `outputs/loss_curves.png`). Evaluasi 24 baris test: skor base dan fine-tuned **identik** (token-F1 0,2721; ROUGE-L 0,2229; cosine 0,9023) — adapter tidak terbukti mengubah output pada run ini, jadi jangan diklaim sebagai peningkatan. Hybrid retrieval: token-F1 0,1646 / ROUGE-L 0,1379 / cosine 0,8838, dengan sitasi di 24/24 baris (`outputs/evaluasi_test_summary.json`, `outputs/evaluasi_systems.png`).
 
 Dataset di-generate per tahap Sub-issue Anggota 1 melalui siklus Planning → persetujuan → Execution. Jangan mengunduh di luar sumber yang disepakati, scraping/crawling tanpa persetujuan, membuat data sintetis, split tak terkontrol, atau fine-tuning sebelum dataset final tersedia.
+
+## Menjalankan di Kaggle (Run All)
+
+Notebook memvalidasi `data/sft_v21`. Jika dataset belum ada dan GPU tersedia, sel **1.0** membangunnya
+otomatis; jika tidak, sel 1.2–training/eval mencetak `SKIP`.
+
+
+Default: `GEN_LIMIT = 300` → kuota 123/123/54 (300 baris). Plafon 4.313 chunk
+(M1 3.066, M3 1.965, M4 813); `GEN_LIMIT = 0` memakai seluruh plafon.
 
 ## Template Prompt
 
@@ -215,7 +217,7 @@ Buat rencana implementasi yang memuat:
 2. Prasyarat dan status dependensi.
 3. File/notebook yang akan dibuat atau diubah, termasuk perubahan pada `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb` (Markdown penjelasan + Code Cell implementasi + hasil aktual) pada Bagian notebook yang menjadi tanggung jawab Subtask.
 4. Langkah implementasi kecil, berurutan, dan dapat diperiksa.
-5. Output konkret pada setiap langkah, termasuk artefak final beserta folder tujuannya (`data/processed/` untuk dataset final, `data/interim/ocr/` untuk teks OCR) sesuai kolom Output Subtask di `docs/TEAM_TASKS.md`.
+5. Output konkret pada setiap langkah, termasuk artefak final beserta folder tujuannya (`data/sft_v21/` untuk dataset final, `data/interim/ocr/` untuk teks OCR) sesuai kolom Output Subtask di `docs/TEAM_TASKS.md`.
 6. Risiko, asumsi, dan hal yang perlu dikonfirmasi.
 7. Cara pengujian/validasi, termasuk cara memverifikasi artefak tersimpan di folder yang benar.
 8. Acceptance criteria yang sama dengan GitHub Sub-issue.
@@ -258,7 +260,7 @@ Bertindak sebagai Kilo Code AI Agent untuk proyek Nalar Warga.
 - Jangan mengubah project context, pembagian tugas, atau keputusan yang sudah disepakati.
 - Jangan mengarang data, sumber, output, atau hasil pengujian.
 - Untuk notebook, tulis penjelasan Markdown sebelum Code Cell yang relevan, tambahkan Code Cell implementasi pada Bagian notebook milik Subtask, lalu isi hasil aktual setelah cell dijalankan.
-- Simpan artefak hasil eksekusi di folder yang sudah disepakati: dataset final di `data/processed/` dan teks OCR di `data/interim/ocr/`; folder raw/scripts/outputs sudah dihapus pada cleanup akhir. Jangan menaruh artefak di lokasi lain.
+- Simpan artefak hasil eksekusi di folder yang sudah disepakati: dataset final di `data/sft_v21/` dan teks OCR di `data/interim/ocr/`; folder raw sudah dihapus pada cleanup akhir. Jangan menaruh artefak di lokasi lain.
 - Jangan mengedit notebook utama bersamaan dengan anggota lain.
 - Patuhi pembatasan dataset pada AGENTS.md dan project context.
 - Tulis pesan commit menyebut kode Subtask; sebelum commit, kosongkan output notebook (`jupyter nbconvert --clear-output --inplace`).

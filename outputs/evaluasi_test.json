@@ -1,0 +1,532 @@
+{
+  "status": "PASS",
+  "n_test": 24,
+  "systems": {
+    "base": {
+      "token_f1": 0.2721,
+      "rouge_l": 0.2229,
+      "embedding_cosine": 0.9023,
+      "latency_s": 2.1463,
+      "mean_source_count": 0.0,
+      "rows_with_labels": 0
+    },
+    "fine_tuned": {
+      "token_f1": 0.2721,
+      "rouge_l": 0.2229,
+      "embedding_cosine": 0.9023,
+      "latency_s": 2.0767,
+      "mean_source_count": 0.0,
+      "rows_with_labels": 0
+    },
+    "hybrid": {
+      "token_f1": 0.1646,
+      "rouge_l": 0.1379,
+      "embedding_cosine": 0.8838,
+      "latency_s": 2.7667,
+      "mean_source_count": 3.0,
+      "rows_with_labels": 24
+    }
+  },
+  "metrics": [
+    "token_f1",
+    "rouge_l",
+    "embedding_cosine",
+    "latency_s",
+    "source_count",
+    "has_inti_batas_sumber"
+  ],
+  "by_module": {
+    "1": {
+      "base": {
+        "token_f1": 0.2848,
+        "rouge_l": 0.2313,
+        "embedding_cosine": 0.8971
+      },
+      "fine_tuned": {
+        "token_f1": 0.2848,
+        "rouge_l": 0.2313,
+        "embedding_cosine": 0.8971
+      },
+      "hybrid": {
+        "token_f1": 0.166,
+        "rouge_l": 0.1417,
+        "embedding_cosine": 0.8825
+      }
+    },
+    "3": {
+      "base": {
+        "token_f1": 0.2593,
+        "rouge_l": 0.2145,
+        "embedding_cosine": 0.9074
+      },
+      "fine_tuned": {
+        "token_f1": 0.2593,
+        "rouge_l": 0.2145,
+        "embedding_cosine": 0.9074
+      },
+      "hybrid": {
+        "token_f1": 0.1632,
+        "rouge_l": 0.1342,
+        "embedding_cosine": 0.8852
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "nw-v21-00051",
+      "module_id": 1,
+      "question_type": "uncertainty",
+      "question": "Bagaimana pemahaman tentang negara melalui panduan hukum?",
+      "reference": "Pemahaman tentang negara melalui panduan hukum melibatkan penilaian bahwa negara adalah organisme hukum yang bertanggung jawab atas hak dan kewajiban manusia, sedangkan fungsi utamanya adalah penyelenggaraan hukum.",
+      "base": "Panduan hukum memberikan pemahaman bahwa negara merupakan organisasi yang memiliki hak dan kewajiban tertentu. Negara dibentuk atas dasar konstitusi, yaitu aturan yang mengatur hubungan antara pihak-pihak dalam suatu negara.",
+      "base_latency_s": 3.31,
+      "fine_tuned": "Panduan hukum memberikan pemahaman bahwa negara merupakan organisasi yang memiliki hak dan kewajiban tertentu. Negara dibentuk atas dasar konstitusi, yaitu aturan yang mengatur hubungan antara pihak-pihak dalam suatu negara.",
+      "ft_latency_s": 1.69,
+      "hybrid": "Pemahaman tentang negara melalui panduan hukum melibatkan penafsiran dan interpretasi dari aturan-aturan hukum yang ada. Ini penting karena aturan-aturan hukum sering kali tidak spesifik dan bisa memiliki banyak implikasi. Oleh karena itu, pemahaman tentang negara harus dilakukan secara aktif dan interaktif.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 207-207; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat — https://www.bawaslu.go.id/sites/default/files/publikasi/PARMAS%20EBOOK.pdf (halaman 434-434); Pendidikan Politik sebagai Proses Belajar (halaman 5-5; data/interim/ocr/PENDIDIKAN_POLITIK_SEBAGAI_PROSES_BELAJAR_MEMBENTUK_KESADARAN_POLITIK_PERAN_KEWARGANEGARAAN.txt)",
+      "hybrid_latency_s": 2.91,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 207-207; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat — https://www.bawaslu.go.id/sites/default/files/publikasi/PARMAS%20EBOOK.pdf (halaman 434-434)",
+        "Pendidikan Politik sebagai Proses Belajar (halaman 5-5; data/interim/ocr/PENDIDIKAN_POLITIK_SEBAGAI_PROSES_BELAJAR_MEMBENTUK_KESADARAN_POLITIK_PERAN_KEWARGANEGARAAN.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00057",
+      "module_id": 1,
+      "question_type": "uncertainty",
+      "question": "Bagaimana konsep sistem politik dijelaskan oleh David Easton?",
+      "reference": "David Easton menjelaskan konsep sistem politik melalui analisis sistem, dengan input yang datang dari lingkungan, diproses oleh sistem politik, dan menghasilkan output dalam bentuk peraturan dan keputusan otoritatif. Ini membentuk sebuah loop umpan balik.",
+      "base": "David Easton menjelaskan bahwa sistem politik melibatkan dua komponen utama: struktur formal (sistem) dan fungsi informal (fungsi). Struktur formal mencakup aturan-aturan yang diterima secara luas dalam suatu masyarakat, sedangkan fungsi informal mencakup norma-norma yang tidak tertulis tetapi masih dipatuhi oleh individu-individu dalam masyarakat tersebut.",
+      "base_latency_s": 2.42,
+      "fine_tuned": "David Easton menjelaskan bahwa sistem politik melibatkan dua komponen utama: struktur formal (sistem) dan fungsi informal (fungsi). Struktur formal mencakup aturan-aturan yang diterima secara luas dalam suatu masyarakat, sedangkan fungsi informal mencakup norma-norma yang tidak tertulis tetapi masih dipatuhi oleh individu-individu dalam masyarakat tersebut.",
+      "ft_latency_s": 2.38,
+      "hybrid": "David Easton mengartikan sistem politik sebagai sebuah kolektivitas yang terdiri dari struktur-struktur politik yang saling berkaitan dan bekerja sama untuk mencapai tujuan negara. Struktur-struktur ini memiliki fungsi masing-masing dalam sistem politik.\n\nSumber: Buku Sistem Politik Indonesia (halaman 23-23; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt); Buku Sistem Politik Indonesia (halaman 26-26; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt); Buku Sistem Politik Indonesia (halaman 31-31; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+      "hybrid_latency_s": 2.18,
+      "hybrid_sources": [
+        "Buku Sistem Politik Indonesia (halaman 23-23; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+        "Buku Sistem Politik Indonesia (halaman 26-26; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+        "Buku Sistem Politik Indonesia (halaman 31-31; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00062",
+      "module_id": 1,
+      "question_type": "explanation",
+      "question": "Bagaimana definisi dan karakteristik negara yang menggunakan sistem konstitusional?",
+      "reference": "Negara yang menggunakan sistem konstitusional dipengaruhi oleh gagasan konstitutionalisme. Konstitusionalisme mengacu pada prinsip bahwa konstitusi atau undang-undang dasar harus menjadi aset permanen yang melindungi hak-hak individu dan menjaga pemisahan kekuasaan di antara eksekutif, legislatif, dan yudikatif. Gagasan ini jarang diimplementasikan karena seringkali tidak bisa disubtitusi ketika kepentingan atau hubungan kekuasaan berubah.",
+      "base": "Negara dengan sistem konstitusional memiliki beberapa ciri utama, di antaranya:\n\n1. Konstitusi sebagai dasar hukum: Dalam negara ini, konstitusi menjadi dasar bagi semua undang-undang lainnya.\n\n2. Pemisahan kekuasaan: Ada pemisahan antara legislatif, eksekutif, dan yudisial dalam pengambilan keputusan.\n\n3. Kebebasan individu: Negara ini melindungi hak-hak individu dari penyalahgunaan kekuasaan pemerintah.\n\n4. Hambatan politik: Ada mekanisme hukum yang mencegah adanya manipulasi sistem demokratis.\n\n5. Penegakan hukum: Hak-hak sipil dan politik dipertahankan melalui mekanisme hukum yang kuat.",
+      "base_latency_s": 4.74,
+      "fine_tuned": "Negara dengan sistem konstitusional memiliki beberapa ciri utama, di antaranya:\n\n1. Konstitusi sebagai dasar hukum: Dalam negara ini, konstitusi menjadi dasar bagi semua undang-undang lainnya.\n\n2. Pemisahan kekuasaan: Ada pemisahan antara legislatif, eksekutif, dan yudisial dalam pengambilan keputusan.\n\n3. Kebebasan individu: Negara ini melindungi hak-hak individu dari penyalahgunaan kekuasaan pemerintah.\n\n4. Hambatan politik: Ada mekanisme hukum yang mencegah adanya manipulasi sistem demokratis.\n\n5. Penegakan hukum: Hak-hak sipil dan politik dipertahankan melalui mekanisme hukum yang kuat.",
+      "ft_latency_s": 4.79,
+      "hybrid": "Negara Indonesia menggunakan sistem konstitusional karena berbasis atas Hukum (Rechtsstaat) dan Sistem Konstitusi (Hukum Dasar). Ini mencerminkan demokrasi konstitusional sebagai dasar undang-undang dasar 1945, meskipun telah amandemennya. Demokrasi ini memiliki ciri-ciri khas, yakni kerakyatan yang dipimpin oleh hikmah kebijaksanaan dalam permusyawaratan perwakilan.\n\nSumber: Buku Sistem Politik Indonesia (halaman 16-16; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt); Buku Sistem Politik Indonesia (halaman 38-38; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt); Dasar-Dasar Ilmu Politik (halaman 134-134; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+      "hybrid_latency_s": 3.53,
+      "hybrid_sources": [
+        "Buku Sistem Politik Indonesia (halaman 16-16; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+        "Buku Sistem Politik Indonesia (halaman 38-38; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+        "Dasar-Dasar Ilmu Politik (halaman 134-134; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00082",
+      "module_id": 1,
+      "question_type": "procedure",
+      "question": "Apakah panduan penelitian tentang pemilihan umum Amerika?",
+      "reference": "Panduan penelitian tentang pemilihan umum Amerika melibatkan pengamatan karakter sosial pemilih, seperti faktor-faktor sosio-economis. Penelitian mendapatkan hasil bahwa pendapat pemilih bisa dipengaruhi oleh situasi sosial mereka.",
+      "base": "Panduan penelitian tentang pemilihan umum Amerika mencakup analisis data dari 1976 hingga 2004. Mereka menggunakan metode regresi logistik untuk menganalisis faktor-faktor yang mempengaruhi hasil pemilu.",
+      "base_latency_s": 1.8,
+      "fine_tuned": "Panduan penelitian tentang pemilihan umum Amerika mencakup analisis data dari 1976 hingga 2004. Mereka menggunakan metode regresi logistik untuk menganalisis faktor-faktor yang mempengaruhi hasil pemilu.",
+      "ft_latency_s": 1.78,
+      "hybrid": "Panduan penelitian tentang pemilihan umum Amerika biasanya mencakup analisis data tentang tingkat partisipasi pemilih, baik dalam pemilihan umum maupun dalam aktivitas politik lainnya. Penelitian ini sering kali menggunakan metode deskriptif untuk merinci bagaimana partisipasi politik di Amerika berkembang seiring waktu.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 404-404; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Buku Sistem Politik Indonesia (halaman 164-164; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt); Dasar-Dasar Ilmu Politik (halaman 403-403; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+      "hybrid_latency_s": 2.9,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 404-404; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Buku Sistem Politik Indonesia (halaman 164-164; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+        "Dasar-Dasar Ilmu Politik (halaman 403-403; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00083",
+      "module_id": 1,
+      "question_type": "analogy",
+      "question": "Bagaimana pengalaman di beberapa negara tentang efek partai politik?",
+      "reference": "Dalam pengalaman di beberapa negara, partai politik seringkali gagal dalam pembinaan integrasi dan malah menyebabkan konflik yang keras. Keberhasilan ini mengarah pada kritik terhadap partai-partinya, meskipun demikian, mereka tetap relevan dan penting bagi negara-negara berkembang.",
+      "base": "Di beberapa negara, partai politik sering menjadi alasan bagi masyarakat untuk tidak maju mundur dalam pemilu. Misalnya, di Malaysia, banyak orang yang meremehkan partai-partai minoritas karena mereka cenderung mendukung pemerintah mayoritas. Ini bisa membuat masyarakat merasa bahwa partai minoritas kurang relevan dengan situasi politik lokal.",
+      "base_latency_s": 2.32,
+      "fine_tuned": "Di beberapa negara, partai politik sering menjadi alasan bagi masyarakat untuk tidak maju mundur dalam pemilu. Misalnya, di Malaysia, banyak orang yang meremehkan partai-partai minoritas karena mereka cenderung mendukung pemerintah mayoritas. Ini bisa membuat masyarakat merasa bahwa partai minoritas kurang relevan dengan situasi politik lokal.",
+      "ft_latency_s": 2.33,
+      "hybrid": "Di beberapa negara berkembang, kehadiran partai politik masih penting meskipun mereka memiliki segala kelemahan. Ketika lembaga-lembaga politik gagal melakukan fungsi yang diharapkan, pihak militer sering menjadi solusi. Ini terjadi ketika situasi politik menjadi sangat dinamis dan tidak stabil.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 441-441; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Dasar-Dasar Ilmu Politik (halaman 472-472; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Buku Sistem Politik Indonesia (halaman 112-112; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+      "hybrid_latency_s": 2.76,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 441-441; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Dasar-Dasar Ilmu Politik (halaman 472-472; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Buku Sistem Politik Indonesia (halaman 112-112; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00086",
+      "module_id": 1,
+      "question_type": "definition",
+      "question": "Apakah Partai Sosialis Indonesia?",
+      "reference": "Partai Sosialis Indonesia merupakan salah satu partai yang terbentuk sebagai hasil perpecahan Partai Sosialis. Partai ini dipimpin oleh Sjahrir dan berfokus pada ideologi demokrasidemokratis yang moderat.",
+      "base": "Partai Sosialis Indonesia (PSI) adalah partai politik yang didirikan pada tahun 1975. PSI mendukung ideologi sosialisme dalam politik Indonesia. Partai ini memiliki ciri-ciri khas seperti penggunaan bahasa daerah dalam kampanye dan pemilihan umum.",
+      "base_latency_s": 1.9,
+      "fine_tuned": "Partai Sosialis Indonesia (PSI) adalah partai politik yang didirikan pada tahun 1975. PSI mendukung ideologi sosialisme dalam politik Indonesia. Partai ini memiliki ciri-ciri khas seperti penggunaan bahasa daerah dalam kampanye dan pemilihan umum.",
+      "ft_latency_s": 1.89,
+      "hybrid": "Partai Sosialis Indonesia adalah salah satu partai yang mendapat hasil lima besar dalam pemilu 1955.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 450-450; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Dasar-Dasar Ilmu Politik (halaman 443-443; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Buku Sistem Politik Indonesia (halaman 247-247; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)",
+      "hybrid_latency_s": 1.48,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 450-450; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Dasar-Dasar Ilmu Politik (halaman 443-443; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Buku Sistem Politik Indonesia (halaman 247-247; data/interim/ocr/Buku_Sistem_Politik_Indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00089",
+      "module_id": 1,
+      "question_type": "explanation",
+      "question": "Bagaimana proses penyederhanaan partai yang dilakukan?",
+      "reference": "Proses penyederhanaan partai dilaksanakan melalui penggunaan konsep Pancasila sebagai asas universal. Ini merujuk kepada pidato Presiden Soeharto tentang asas tunggal yang disampaikan pada tahun 1982, menghindari penyimpangan sebelumnya.",
+      "base": "Proses penyederhanaan partai melibatkan penggantian presiden dan wakil presiden, serta pemisahan antara partai politik dengan lembaga legislatif. Ini bertujuan untuk meningkatkan efektivitas pemerintah dalam menjalankan tugasnya.",
+      "base_latency_s": 1.83,
+      "fine_tuned": "Proses penyederhanaan partai melibatkan penggantian presiden dan wakil presiden, serta pemisahan antara partai politik dengan lembaga legislatif. Ini bertujuan untuk meningkatkan efektivitas pemerintah dalam menjalankan tugasnya.",
+      "ft_latency_s": 1.82,
+      "hybrid": "Proses penyederhanaan partai dilakukan dengan menggabungkan beberapa partai menjadi tiga partai utama, yaitu Partai Persatuan Pembangunan (PPP), Partai Nasdem, dan Partai Golkar. Ini dilakukan untuk mempermudah kampanye pemilihan umum dan menjaga identitas partai masing-masing.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 473-473; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Buku Pintar Pemilu dan Demokrasi (KPU) — https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf (halaman 9-9); Dasar-Dasar Ilmu Politik (halaman 472-472; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+      "hybrid_latency_s": 2.59,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 473-473; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Buku Pintar Pemilu dan Demokrasi (KPU) — https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf (halaman 9-9)",
+        "Dasar-Dasar Ilmu Politik (halaman 472-472; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00091",
+      "module_id": 1,
+      "question_type": "procedure",
+      "question": "Bagaimana Partai Hijau berhasil menjadi bagian dari Aret Lyphart?",
+      "reference": "Partai Hijau berhasil melalui mekanisme bahwa mereka harus mencapai 5% suara nasional atau minimal 3% dalam setiap daerah pemilihan. Mereka sukses dengan cara ini pada tahun 1983.",
+      "base": "Partai Hijau berhasil menjadi bagian dari Aret Lyphart karena dia mendapatkan dukungan dari partai-partai lain seperti PDIP, PKPI, PDI Perjuangan, PPP, dan Golkar. Dia juga mendapat dukungan dari beberapa tokoh masyarakat yang memiliki pengaruh besar di daerahnya.",
+      "base_latency_s": 1.84,
+      "fine_tuned": "Partai Hijau berhasil menjadi bagian dari Aret Lyphart karena dia mendapatkan dukungan dari partai-partai lain seperti PDIP, PKPI, PDI Perjuangan, PPP, dan Golkar. Dia juga mendapat dukungan dari beberapa tokoh masyarakat yang memiliki pengaruh besar di daerahnya.",
+      "ft_latency_s": 1.84,
+      "hybrid": "Partai Hijau berhasil menjadi bagian dari Aret Lyphart karena mereka memiliki hubungan baik dengan Aret Lyphart. Hal ini disebabkan oleh faktor-faktor seperti kesepakatan politik, kerjasama, dan saling menguntungkan.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 522-522; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); Politik Uang di Indonesia (halaman 89-89; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 99-99; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.15,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 522-522; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "Politik Uang di Indonesia (halaman 89-89; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 99-99; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00096",
+      "module_id": 1,
+      "question_type": "definition",
+      "question": "Apakah peran KPU dalam pemilihan umum?",
+      "reference": "KPU memiliki peran penting dalam pemilu. Ia bekerja bersama partai politik dan masyarakat sebagai penerima suara, serta saling membangun kepercayaan.",
+      "base": "KPU memiliki peran penting dalam pemilu, termasuk pengawasan pelaksanaannya. Mereka juga bertanggung jawab atas penyelenggaraan pemilu secara keseluruhan.",
+      "base_latency_s": 1.37,
+      "fine_tuned": "KPU memiliki peran penting dalam pemilu, termasuk pengawasan pelaksanaannya. Mereka juga bertanggung jawab atas penyelenggaraan pemilu secara keseluruhan.",
+      "ft_latency_s": 1.35,
+      "hybrid": "Komisi Pemilihan Umum (KPU) adalah lembaga penyelenggara pemilu yang memiliki tugas melaksanakan pemilu secara nasional, tetap, dan mandiri. KPU dipimpin oleh Ketua KPU yang merupakan anggota DPR RI. KPU Provinsi dan KPU Kabupaten/Kota juga memiliki peran penting dalam penyelenggaraan pemilu di tingkat provinsi dan kabupaten/kota.\n\nSumber: Buku Pintar Pemilu dan Demokrasi (KPU) — https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf (halaman 21-21); UU 15/2011 — https://peraturan.bpk.go.id/ (halaman 3-3); Indeks Partisipasi Pemilu 2024 (KPU) — https://siparmas.kpu.go.id/SiparmasFILE/DokumenModul/Dokumen-Modul-1107WIB171627.pdf (halaman 11-11)",
+      "hybrid_latency_s": 3.07,
+      "hybrid_sources": [
+        "Buku Pintar Pemilu dan Demokrasi (KPU) — https://jdih.kpu.go.id/data/data_artikel/Buku%20Pintar%20Pemilu%20dan%20Demokrasi.pdf (halaman 21-21)",
+        "UU 15/2011 — https://peraturan.bpk.go.id/ (halaman 3-3)",
+        "Indeks Partisipasi Pemilu 2024 (KPU) — https://siparmas.kpu.go.id/SiparmasFILE/DokumenModul/Dokumen-Modul-1107WIB171627.pdf (halaman 11-11)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00102",
+      "module_id": 1,
+      "question_type": "cause_effect",
+      "question": "Apakah dampak positif dan negatif dari keputusan mengenaliskan wilayah laut di Indonesia?",
+      "reference": "Keputusan mengenaliskan wilayah laut di Indonesia membawa dampak positif dengan memberikan kewenangan kepada daerah provinsi untuk mengelola sumber daya alam di laut. Dampak negatifnya adalah dapat meningkatkan potensi permasalahan terkait kepentingan dan pemilikan wilayah laut antar provinsi.",
+      "base": "Dampak positifnya adalah meningkatkan keterlibatan masyarakat dalam pengelolaan lingkungan hidup, serta memberikan kesempatan bagi mereka untuk mendapatkan manfaat dari harta karun yang ada di laut. Namun, dampak negatifnya adalah adanya penyebaran informasi palsu tentang wilayah laut, sehingga membuat masyarakat menjadi cemas dan khawatir.",
+      "base_latency_s": 2.27,
+      "fine_tuned": "Dampak positifnya adalah meningkatkan keterlibatan masyarakat dalam pengelolaan lingkungan hidup, serta memberikan kesempatan bagi mereka untuk mendapatkan manfaat dari harta karun yang ada di laut. Namun, dampak negatifnya adalah adanya penyebaran informasi palsu tentang wilayah laut, sehingga membuat masyarakat menjadi cemas dan khawatir.",
+      "ft_latency_s": 2.29,
+      "hybrid": "Dampak positif meliputi pemilu adopsi prinsip kepentingan strategis nasional sebagai dasar hukum, penentuan wilayah administrasi, dan penggunaan garis pantai. Sedangkan dampak negatif termasuk penentuan wilayah administrasi yang bisa menjadi perdebatan antar negara tetangga.\n\nSumber: Dasar-Dasar Ilmu Politik (halaman 80-80; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 231-231); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 22-22)",
+      "hybrid_latency_s": 2.65,
+      "hybrid_sources": [
+        "Dasar-Dasar Ilmu Politik (halaman 80-80; data/interim/ocr/Dasar_Dasar_Ilmu_Politik.txt)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 231-231)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 22-22)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00108",
+      "module_id": 1,
+      "question_type": "comparison",
+      "question": "Bagaimana prosedur penghapusan anggota DPRD provinsi?",
+      "reference": "Prosedur penghapusan anggota DPRD provinsi melibatkan beberapa tahapan. Badan kehormatan DPRD provinsi harus melaporkan keputusannya dalam rapat paripurna, kemudian DPRD menyampaikannya kepada partai politik dalam waktu tujuh hari. Kemudian, partai tersebut harus menyampaikan putusannya kepada DPRD dalam tiga puluh hari.",
+      "base": "Proses penghapusan anggota DPRD provinsi melalui pemilihan ulang jika suara undangan kurang dari 50% dari jumlah kursi yang dipilih. Jika hasil pemilihan ulang masih kurang dari 50%, maka anggota tersebut dinyatakan tidak terpilih.",
+      "base_latency_s": 1.74,
+      "fine_tuned": "Proses penghapusan anggota DPRD provinsi melalui pemilihan ulang jika suara undangan kurang dari 50% dari jumlah kursi yang dipilih. Jika hasil pemilihan ulang masih kurang dari 50%, maka anggota tersebut dinyatakan tidak terpilih.",
+      "ft_latency_s": 1.74,
+      "hybrid": "Jika anggota DPRD provinsi tidak melaksanakan kewajibannya, mereka bisa dicopot oleh badan kehormatan DPRD provinsi. Proses ini melibatkan penyelidikan, verifikasi, dan pengambilan keputusan. Jika anggota tersebut tidak dapat melanjutkan jabatannya, maka mereka bisa digantikan oleh calon anggota yang memiliki suara terbanyak. Jika calon tersebut mengundurkan diri, meninggal dunia, atau tidak lagi memenuhi syarat, maka anggota tersebut bisa digantikan oleh orang lain.\n\nSumber: UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 66-66); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 65-65); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 79-79)",
+      "hybrid_latency_s": 3.88,
+      "hybrid_sources": [
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 66-66)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 65-65)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 79-79)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00109",
+      "module_id": 1,
+      "question_type": "critical_thinking",
+      "question": "Bagaimana struktur pemimpin DPRD kabupaten/kota sesaat jika tidak ada pimpinan DPRD?",
+      "reference": "Jika tidak ada pimpinan DPRD kabupaten/kota, maka DPRD kabupaten/kota akan dipimpin oleh pimpinan sementara yang terdiri atas satu ketua dan satu wakil ketua. Pimpinan sementara ini dibentuk atas dua partai politik yang memperoleh kursi terbanyak di DPRD kabupaten/kota.",
+      "base": "Jika tidak ada pimpinan DPRD kabupaten/kota, maka strukturnya akan menjadi seperti ini: Ketua DPRD sebagai pemimpin utama, diikuti oleh Sekretaris DPRD sebagai penjaga keamanan, serta Anggota DPRD yang bertugas dalam tugas-tugasnya masing-masing.",
+      "base_latency_s": 1.84,
+      "fine_tuned": "Jika tidak ada pimpinan DPRD kabupaten/kota, maka strukturnya akan menjadi seperti ini: Ketua DPRD sebagai pemimpin utama, diikuti oleh Sekretaris DPRD sebagai penjaga keamanan, serta Anggota DPRD yang bertugas dalam tugas-tugasnya masing-masing.",
+      "ft_latency_s": 1.85,
+      "hybrid": "Jika tidak ada pimpinan DPRD kabupaten/kota, maka pemimpinnya adalah anggota DPRD yang berasal dari partai politik yang memiliki kursi terbanyak. Jika terdapat lebih dari satu partai politik yang memiliki kursi terbanyak, pemimpinnya adalah anggota DPRD yang mendapatkan suara terbanyak. Jika masih ada partai politik lain yang memiliki suara terbanyak yang sama, pemimpinnya ditentukan berdasarkan persebaran perolehan suara partai politik yang paling merata.\n\nSumber: UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 96-96); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 95-95); UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 110-110)",
+      "hybrid_latency_s": 3.98,
+      "hybrid_sources": [
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 96-96)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 95-95)",
+        "UU 23/2014 — https://peraturan.bpk.go.id/ (halaman 110-110)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00173",
+      "module_id": 3,
+      "question_type": "critical_thinking",
+      "question": "Bagaimana pendapat para caleg tentang mengambil alih jabatan sebagai caleg?",
+      "reference": "Para caleg percaya bahwa menjadi caleg adalah upaya pribadi dan penghargaan atas posisi mereka dalam organisasi masyarakat. Mereka merasa penting untuk menjadi caleg agar dapat memperoleh pengakuan dan ambisi politik.",
+      "base": "Para caleg sering kali merasa bahwa mereka harus mengambil alih jabatan sebagai caleg karena mereka memiliki pengalaman yang cukup dalam bidang tersebut. Namun, beberapa juga mendukung adanya pemilihan secara acak tanpa memandang latar belakang mereka.",
+      "base_latency_s": 1.69,
+      "fine_tuned": "Para caleg sering kali merasa bahwa mereka harus mengambil alih jabatan sebagai caleg karena mereka memiliki pengalaman yang cukup dalam bidang tersebut. Namun, beberapa juga mendukung adanya pemilihan secara acak tanpa memandang latar belakang mereka.",
+      "ft_latency_s": 1.69,
+      "hybrid": "Para caleg mengatakan bahwa mereka merasa nyaman menjadi caleg dari parpol mana pun. Mereka juga menggunakan konsep \"bank potensi suara\" untuk merencanakan strategi pemenangan.\n\nSumber: Politik Uang di Indonesia (halaman 518-518; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 186-186; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 172-172; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 1.85,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 518-518; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 186-186; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 172-172; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00176",
+      "module_id": 3,
+      "question_type": "cause_effect",
+      "question": "Bagaimana perubahan dana aspirasi menggambarkan efeknya?",
+      "reference": "Perubahan besar dana aspirasi dari Rp 250 juta pada 2010 menjadi Rp 5 miliar pada 2013-2014 memberikan lebih banyak dana bagi kandidat petahana, meningkatkan peluang mereka untuk sukses.",
+      "base": "Perubahan dana aspirasi menggambarkan efeknya melalui peningkatan jumlah penggunaan dana yang semakin banyak. Ini mencerminkan bahwa masyarakat mulai menggunakan hak mereka dengan lebih baik. Namun, masih ada beberapa masalah seperti pembiayaan dari pihak lain, pemblokiran dana, dan kurangnya pengawasan.",
+      "base_latency_s": 2.15,
+      "fine_tuned": "Perubahan dana aspirasi menggambarkan efeknya melalui peningkatan jumlah penggunaan dana yang semakin banyak. Ini mencerminkan bahwa masyarakat mulai menggunakan hak mereka dengan lebih baik. Namun, masih ada beberapa masalah seperti pembiayaan dari pihak lain, pemblokiran dana, dan kurangnya pengawasan.",
+      "ft_latency_s": 2.14,
+      "hybrid": "Perubahan dana aspirasi menggambarkan efek positif dan negatif. Dengan dana yang semakin besar, anggota DPRD bisa melakukan proyek-proyek pembangunan lokal yang meningkatkan kesejahteraan masyarakat. Namun, dana tersebut juga sering digunakan sebagai patronase politik, menciptakan hubungan clientelisme antara anggota legislatif dan pemilih.\n\nSumber: Politik Uang di Indonesia (halaman 193-193; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 213-213; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 215-215; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.99,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 193-193; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 213-213; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 215-215; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00190",
+      "module_id": 3,
+      "question_type": "explanation",
+      "question": "Bagaimana hubungan antara jaringan personal dan patronase politik dalam pemilihan legislatif di Jawa Barat?",
+      "reference": "Hubungan antara jaringan personal dan patronase politik sangat kuat di Jawa Barat. Penelitian melihat contoh dari dua kandidat sukses di dapil Jawa Barat II, yang terdiri dari Kabupaten Bandung dan Kabupaten Bandung Barat. Jaringan personal mereka mempengaruhi hasil pemilihan legislatif, terutama karena banyak pemilih dataran rendang yang bergantung pada jaringan sosial dan kepemimpinan lokal.",
+      "base": "Jaringan personal dan patronase politik sering menjadi faktor penting dalam pemilu legislatif di Jawa Barat. Masyarakat cenderung mendukung calon yang memiliki hubungan baik dengan mereka. Hal ini bisa membuat partisipasi masyarakat dalam pemilu kurang maksimal karena merasa tidak dibutuhkan.",
+      "base_latency_s": 1.98,
+      "fine_tuned": "Jaringan personal dan patronase politik sering menjadi faktor penting dalam pemilu legislatif di Jawa Barat. Masyarakat cenderung mendukung calon yang memiliki hubungan baik dengan mereka. Hal ini bisa membuat partisipasi masyarakat dalam pemilu kurang maksimal karena merasa tidak dibutuhkan.",
+      "ft_latency_s": 1.98,
+      "hybrid": "Hubungan antara jaringan personal dan patronase politik dalam pemilihan legislatif di Jawa Barat sangat penting. Para kandidat menggunakan silaturahmi, jaringan personal, dan politik patronase untuk membangun hubungan dengan masyarakat. Ini termasuk perluasan jaringan mereka melalui berbagai cara, seperti makan bersama, mancing ikan bersama, dan SMS. Senjata utamanya adalah akses terhadap anggaran pemerintah daerah, terutama dana aspirasi.\n\nSumber: Politik Uang di Indonesia (halaman 402-402; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 292-292; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 300-300; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 3.78,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 402-402; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 292-292; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 300-300; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00193",
+      "module_id": 3,
+      "question_type": "procedure",
+      "question": "Bagaimana cara pembentukan jaringan personal dan informal dalam politik?",
+      "reference": "Cara pembentukannya melibatkan legislator mengajak tokoh masyarakat lokal berutang reputasi dan status sosial. Dengan mendapatkan pengaruh ini, mereka kemudian bisa menjadi relawan kampanye kandidat dan membayar utang tersebut dengan membangun jaringan personal dan informal secara luas.",
+      "base": "Cara pembentukannya melalui hubungan antara individu-individu yang saling menguntungkan satu sama lain. Misalnya, ketika A memberikan dukungan politik kepada B, maka B juga harus memberikan dukungan politik kembali kepada A. Ini bisa menjadi dasar bagi pembentukan jaringan personal dan informal dalam politik.",
+      "base_latency_s": 2.14,
+      "fine_tuned": "Cara pembentukannya melalui hubungan antara individu-individu yang saling menguntungkan satu sama lain. Misalnya, ketika A memberikan dukungan politik kepada B, maka B juga harus memberikan dukungan politik kembali kepada A. Ini bisa menjadi dasar bagi pembentukan jaringan personal dan informal dalam politik.",
+      "ft_latency_s": 2.12,
+      "hybrid": "Cara pembentukan jaringan personal dan informal dalam politik melibatkan pertemuan-pertemuan langsung dengan para kandidat. Para kandidat sering kali menggunakan silaturahmi dan jaringan personal sebagai alat untuk mendapatkan dukungan pemilih. Hal ini disebabkan oleh adanya interaksi antara institusi formal dan informal dalam pemilihan umum.\n\nSumber: Politik Uang di Indonesia (halaman 292-292; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 300-300; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 302-302; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.84,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 292-292; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 300-300; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 302-302; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00197",
+      "module_id": 3,
+      "question_type": "comparison",
+      "question": "Bagaimana dampak politik uang terhadap pilihan calon dalam Pileg 2014?",
+      "reference": "Politik uang meningkatkan ketidaksamaran dalam pemilihan calon. Orang bisa memilih caleg berdasarkan penghasilan mereka atau memilih secara personal, bahkan anggota keluarga bisa mendiskusikan siapa yang akan dipilih.",
+      "base": "Politik uang sering menjadi faktor penting dalam pemilu, termasuk Pileg 2014. Dalam kasus ini, politik uang dapat mempengaruhi pilihan calon dengan cara memberikan dukungan finansial kepada mereka yang diharapkan bisa mendapatkan suara mayoritas. Hal ini juga bisa membuat calon tertentu merasa memiliki kewajiban untuk memberikan dukungan finansial sebagai balasan.",
+      "base_latency_s": 2.61,
+      "fine_tuned": "Politik uang sering menjadi faktor penting dalam pemilu, termasuk Pileg 2014. Dalam kasus ini, politik uang dapat mempengaruhi pilihan calon dengan cara memberikan dukungan finansial kepada mereka yang diharapkan bisa mendapatkan suara mayoritas. Hal ini juga bisa membuat calon tertentu merasa memiliki kewajiban untuk memberikan dukungan finansial sebagai balasan.",
+      "ft_latency_s": 2.6,
+      "hybrid": "Politik uang dalam Pileg 2014 sering kali membuat calon mendapatkan dukungan dari pemilih tanpa harus memperoleh pendapat mereka secara langsung. Hal ini disebabkan banyak calon yang menggunakan uang dan barang sebagai alat tukar untuk mendapatkan suara pemilih.\n\nSumber: Politik Uang di Indonesia (halaman 21-21; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 355-355; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 451-451; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.46,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 21-21; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 355-355; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 451-451; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00199",
+      "module_id": 3,
+      "question_type": "explanation",
+      "question": "Bagaimana cara caleg mengontrol distribusi uang?",
+      "reference": "Caleg menggunakan beberapa metode untuk mengontrol distribusi uang, termasuk dengan menyewa orang percaya untuk membantu membagikan uang, serta menerapkan strategi mereka sendiri, seperti memberikan perempuan sebagai anggota tim sukses untuk menghindari skandal.",
+      "base": "Caleg dapat mengontrol distribusi uang dengan membuat aturan yang jelas tentang bagaimana uang tersebut harus diterima dan digunakan. Misalnya, mereka bisa mendiskusikan tentang apa saja yang boleh dibeli dan diambil dari dana kampanye.",
+      "base_latency_s": 1.66,
+      "fine_tuned": "Caleg dapat mengontrol distribusi uang dengan membuat aturan yang jelas tentang bagaimana uang tersebut harus diterima dan digunakan. Misalnya, mereka bisa mendiskusikan tentang apa saja yang boleh dibeli dan diambil dari dana kampanye.",
+      "ft_latency_s": 1.66,
+      "hybrid": "Caleg sering kali menggunakan tim sukses mereka sendiri untuk mendistribusikan uang tunai kepada pemilih. Mereka juga sering mengandalkan tim sukses dari keluarga atau orang-orang yang dipercayai. Tim-tim ini biasanya memiliki fungsi kontrol atas proses distribusi uang tunai.\n\nSumber: Politik Uang di Indonesia (halaman 364-364; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 186-186; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 462-462; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.49,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 364-364; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 186-186; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 462-462; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00203",
+      "module_id": 3,
+      "question_type": "uncertainty",
+      "question": "Bagaimana skala uang yang biasanya diberikan dalam voting? Apa perbedaan jika caleg berasal dari partai agama atau non-agama?",
+      "reference": "Dalam voting, besaran 'uang sangu' yang diberikan berkisar antara Rp 20.000 hingga 50.000 per suara. Tidak ada perbedaan signifikan antara caleg dari partai Islam atau sekuler. Selain itu, tidak ada perbedaan dalam partai besar atau kecil, caleg yang sudah terpilih atau baru datang.",
+      "base": "Skala uang biasanya antara 10-25 juta rupiah. Caleg dari partai agama sering mendapatkan lebih banyak karena mereka memiliki basis dukungan yang luas. Namun, ini bisa bervariasi tergantung pada situasi politik lokal.",
+      "base_latency_s": 1.74,
+      "fine_tuned": "Skala uang biasanya antara 10-25 juta rupiah. Caleg dari partai agama sering mendapatkan lebih banyak karena mereka memiliki basis dukungan yang luas. Namun, ini bisa bervariasi tergantung pada situasi politik lokal.",
+      "ft_latency_s": 1.74,
+      "hybrid": "Uang biasanya dibagi antara Rp 20.000 sampai Rp 30.000 untuk caleg partai non-agama, sedangkan partai agama memberikan uang sebesar Rp 25.000. Caleg partai agama juga sering memberikan uang lebih banyak kepada caleg partai non-agama.\n\nSumber: Politik Uang di Indonesia (halaman 359-359; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 368-368; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 439-439; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.8,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 359-359; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 368-368; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 439-439; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00204",
+      "module_id": 3,
+      "question_type": "definition",
+      "question": "Apakah praktik vote buying?",
+      "reference": "Praktik vote buying adalah sistem di mana pendukung melibatkan calon dalam pemilu dengan memberikan hadiah materi atau uang sebagai bentuk penghargaan.",
+      "base": "Vote buying adalah praktik di mana pemilih dibayar dengan uang atau barang-barang lainnya agar mendukung calon tertentu dalam pemilu. Ini bisa merugikan pemilu karena membuat pemilih menjadi tergantung pada orang-orang yang memberikan hadiah tersebut.",
+      "base_latency_s": 1.67,
+      "fine_tuned": "Vote buying adalah praktik di mana pemilih dibayar dengan uang atau barang-barang lainnya agar mendukung calon tertentu dalam pemilu. Ini bisa merugikan pemilu karena membuat pemilih menjadi tergantung pada orang-orang yang memberikan hadiah tersebut.",
+      "ft_latency_s": 1.66,
+      "hybrid": "Praktik vote buying adalah memberikan sesuatu kepada pemilih untuk mendapatkan suaranya dalam pemilu. Ini bisa berupa uang, barang, atau layanan lain. Praktek ini sering disebut vote trading oleh penyelenggara pemilu.\n\nSumber: Politik Uang di Indonesia (halaman 537-537; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 530-530; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 423-423; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.08,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 537-537; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 530-530; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 423-423; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00205",
+      "module_id": 3,
+      "question_type": "analogy",
+      "question": "Bagaimana fungsi dari politik uang dalam pemilihan caleg?",
+      "reference": "Politik uang dalam pemilihan caleg bekerja sebagai cara untuk meredam kekuatan finansial lawas dari pesaing. Dengan melakukan vote buying, calon pemilu dapat menarik pendukung secara alami, namun broker bisa membantu menjaga efektivitas ini agar tidak gagal.",
+      "base": "Politik uang dalam pemilu caleg sering disalahgunakan oleh partai politik sebagai alat intimidasi terhadap calon-calon yang tidak mendukung mereka. Hal ini bisa merugikan para calon karena harus mengeluarkan dana besar demi mendapatkan dukungan.",
+      "base_latency_s": 1.69,
+      "fine_tuned": "Politik uang dalam pemilu caleg sering disalahgunakan oleh partai politik sebagai alat intimidasi terhadap calon-calon yang tidak mendukung mereka. Hal ini bisa merugikan para calon karena harus mengeluarkan dana besar demi mendapatkan dukungan.",
+      "ft_latency_s": 1.69,
+      "hybrid": "Politik uang memiliki beberapa fungsi penting dalam pemilihan caleg. Pertama, sebagai alat transaksi yang sering digunakan dalam pemilihan anggota legislatif. Kedua, sebagai modal utama calon legislator untuk mendapatkan dukungan suara dari para pemilih. Ketiga, sebagai alat yang sering digunakan oleh caleg untuk mendapatkan dukungan suara dari pemilih. Fungsi ini membuat politik uang menjadi bagian integral dari proses pemilihan caleg.\n\nSumber: Politik Uang di Indonesia (halaman 363-363; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 444-444; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 452-452; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 3.39,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 363-363; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 444-444; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 452-452; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00206",
+      "module_id": 3,
+      "question_type": "uncertainty",
+      "question": "Bagaimana caleg terlibat dalam distribusi dana? Apa dampak ini?",
+      "reference": "Caleg sangat bergantung pada broker untuk mendistribusikan dana. Broker membantu menghubungkan caleg dengan pemilih dan memastikan patronase tersebar dengan baik. Dengan demikian, caleg menjadi tergantung pada belas kasihan broker.",
+      "base": "Caleg sering menggunakan dana kampanye mereka untuk mendistribusikan uang kepada masyarakat lokal sebagai bentuk penghormatan. Namun, hal ini juga bisa menjadi peluang bagi mereka untuk mencuri dana kampanye tersebut. Dampaknya, jika caleg tidak dapat menjaga integritas mereka, mereka bisa jadi korban dari tindakan korupsi yang dilakukan oleh orang lain.",
+      "base_latency_s": 2.34,
+      "fine_tuned": "Caleg sering menggunakan dana kampanye mereka untuk mendistribusikan uang kepada masyarakat lokal sebagai bentuk penghormatan. Namun, hal ini juga bisa menjadi peluang bagi mereka untuk mencuri dana kampanye tersebut. Dampaknya, jika caleg tidak dapat menjaga integritas mereka, mereka bisa jadi korban dari tindakan korupsi yang dilakukan oleh orang lain.",
+      "ft_latency_s": 2.34,
+      "hybrid": "Caleg sering kali terlibat dalam distribusi dana melalui tim sukses mereka. Mereka mendistribusikan dana tersebut ke masyarakat dalam wilayah tertentu yang dipercayai sebagai dasar dukungan politik. Ini bisa merangsang partisipasi aktif masyarakat dalam kampanye, namun juga bisa membuat mereka menjadi korban penyalahgunaan dana.\n\nSumber: Politik Uang di Indonesia (halaman 203-203; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 202-202; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 229-229; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.87,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 203-203; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 202-202; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 229-229; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00213",
+      "module_id": 3,
+      "question_type": "procedure",
+      "question": "Bagaimana cara calon pemilu mendapatkan dukungan?",
+      "reference": "Calon pemilu mendapatkan dukungan melalui rekrutmen dan komposisi yang mirip dengan jaringan sosial. Mereka bisa mendapat dukungan dari anggota keluarga, teman sekelas, orang dalam lingkungan sosial, hingga pejabat pemerintah.",
+      "base": "Calon pemilu dapat mendapatkan dukungan dari masyarakat melalui kampanye yang intensif. Mereka menggunakan media sosial, televisi, radio, dan koran sebagai sarana promosi. Selain itu, mereka juga bisa mendapat dukungan dari partai politik, tokoh-tokoh lokal, serta kelompok-kelompok masyarakat tertentu.",
+      "base_latency_s": 2.15,
+      "fine_tuned": "Calon pemilu dapat mendapatkan dukungan dari masyarakat melalui kampanye yang intensif. Mereka menggunakan media sosial, televisi, radio, dan koran sebagai sarana promosi. Selain itu, mereka juga bisa mendapat dukungan dari partai politik, tokoh-tokoh lokal, serta kelompok-kelompok masyarakat tertentu.",
+      "ft_latency_s": 2.16,
+      "hybrid": "Calon pemilu mendapatkan dukungan melalui sistem tandem, di mana mereka memberikan uang kepada pemilih dengan jumlah maksimal. Selain itu, mereka juga menggunakan metode \"by name by address\" untuk mendata pemilih potensial.\n\nSumber: Politik Uang di Indonesia (halaman 455-455; data/interim/ocr/politik_uang_di_indonesia.txt); Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat — https://www.bawaslu.go.id/sites/default/files/publikasi/PARMAS%20EBOOK.pdf (halaman 116-116); Politik Uang di Indonesia (halaman 381-381; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 1.99,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 455-455; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat — https://www.bawaslu.go.id/sites/default/files/publikasi/PARMAS%20EBOOK.pdf (halaman 116-116)",
+        "Politik Uang di Indonesia (halaman 381-381; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    },
+    {
+      "id": "nw-v21-00215",
+      "module_id": 3,
+      "question_type": "definition",
+      "question": "Apakah konsep politik patronase dalam konteks Nusa Tenggara Timur?",
+      "reference": "Politik patronase dalam Nusa Tenggara Timur melibatkan pembangunan infrastruktur seperti mesin perahu motor, pembangunan pasar, hingga penerangan jalan. Ini adalah skema politik kompleks dengan kontrak kerjasama antara calon DPRD yang berasal dari kelompok etnik Arab dan agama Islam dengan jaringan kekerabatan serta gereja, namun masih mencari dukungan dari pemilih melalui perjanjian informal.",
+      "base": "Konsep politik patronase di Nusa Tenggara Timur melibatkan hubungan antara pemimpin lokal dengan masyarakatnya. Mereka sering menggunakan kedekatan personalitas sebagai alasan untuk mendapatkan dukungan politik. Misalnya, ketika pemimpin lokal memiliki hubungan baik dengan tokoh-tokoh masyarakat, mereka cenderung mendukung ide-ide tersebut.",
+      "base_latency_s": 2.31,
+      "fine_tuned": "Konsep politik patronase di Nusa Tenggara Timur melibatkan hubungan antara pemimpin lokal dengan masyarakatnya. Mereka sering menggunakan kedekatan personalitas sebagai alasan untuk mendapatkan dukungan politik. Misalnya, ketika pemimpin lokal memiliki hubungan baik dengan tokoh-tokoh masyarakat, mereka cenderung mendukung ide-ide tersebut.",
+      "ft_latency_s": 2.31,
+      "hybrid": "Politik patronase dalam Nusa Tenggara Timur melibatkan distribusi uang, barang, jasa, dan janji-janji politik kepada pemilih. Mesin kampanye dibangun menggunakan pola patronase politik lintas lembaga sosial. Hubungan sosial di masyarakat juga dipertanyakan karena melemahkan hubungan dengan negara.\n\nSumber: Politik Uang di Indonesia (halaman 476-476; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 496-496; data/interim/ocr/politik_uang_di_indonesia.txt); Politik Uang di Indonesia (halaman 500-500; data/interim/ocr/politik_uang_di_indonesia.txt)",
+      "hybrid_latency_s": 2.78,
+      "hybrid_sources": [
+        "Politik Uang di Indonesia (halaman 476-476; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 496-496; data/interim/ocr/politik_uang_di_indonesia.txt)",
+        "Politik Uang di Indonesia (halaman 500-500; data/interim/ocr/politik_uang_di_indonesia.txt)"
+      ],
+      "source_count": 3
+    }
+  ]
+}

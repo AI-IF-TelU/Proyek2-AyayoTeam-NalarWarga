@@ -16,10 +16,10 @@
 | Base model | **Qwen2.5-3B-Instruct** |
 | Metode fine-tuning | **Unsloth + QLoRA** (4-bit NF4 + adapter LoRA, komputasi bf16) |
 | Format dataset | Instruksi-jawaban, JSONL/ChatML dengan template Qwen2.5 (`system + user + assistant`) |
-| Target volume | 300–500 pasangan QA tervalidasi |
+| Target volume | 300–500 pasangan QA tervalidasi (run final: **236**, lihat `DATASET_CARD.md`) |
 | Runtime lokal | **Ollama**, model diekspor ke **GGUF** (llama.cpp) |
 | Kuantisasi demo | q4_K_M untuk demo; evaluasi kecil membandingkan vs fp16 |
-| Knowledge retrieval (RAG) | **LlamaIndex** — pengembangan lanjutan setelah baseline dievaluasi |
+| Knowledge retrieval (RAG) | **Hybrid retrieval: `multilingual-e5-small` + BM25 + RRF** (implementasi sendiri, tanpa LlamaIndex) |
 | Backend | FastAPI satu endpoint `/chat`; adapter bot Telegram terpisah dari logika chatbot |
 | Kanal | **Telegram Bot via @BotFather** (final) |
 | Evaluasi | Base model vs fine-tuned pada test set sama; rubrik kejelasan, kebenaran, netralitas, kegunaan |
@@ -38,7 +38,7 @@ Sistem terdiri dari beberapa lapisan utama:
 3. Backend API (Python/FastAPI) yang mengelola percakapan dan logika chatbot.
 4. Pengelola percakapan dan prompt yang membentuk pertanyaan ke model.
 5. Local LLM hasil fine-tuning (Qwen2.5-3B-Instruct, QLoRA via Unsloth), diekspor ke GGUF dan dijalankan melalui Ollama.
-6. Opsional: lapisan retrieval/RAG (**LlamaIndex**) untuk informasi yang sering berubah.
+6. Opsional: lapisan retrieval hybrid (**multilingual-e5-small + BM25 + RRF**) untuk informasi yang sering berubah.
 
 Alur sederhana:
 
@@ -67,7 +67,8 @@ Fungsi:
 - Menerima pesan masuk dari Telegram Bot API.
 - Menyatukan format pesan menjadi kontrak backend `/chat`.
 - Mengirim balasan ke chat Telegram.
-- Menangani perintah `/start`, `/reset`, idempotency dasar, dan identitas percakapan bila ada.
+- Menangani perintah `/start`, `/help` (alias `/bantuan`), `/reset`, idempotency dasar, dan identitas percakapan bila ada.
+- Menolak pesan lebih dari 2.000 karakter dan mengirim indikator typing selama backend memproses.
 
 Saran penyajian awal:
 - Adapter bot terpisah (misalnya `python-telegram-bot`) dengan long polling untuk demo lokal.
@@ -117,14 +118,18 @@ Fungsi:
 
 Runtime yang dipakai: **Ollama** (model GGUF hasil ekspor).
 
-### 3.6 Opsional: RAG (LlamaIndex)
+### 3.6 Retrieval hybrid (RAG)
 
 Fungsi:
-- mengambil dokumen sumber terbaru
+- mengambil chunk dokumen sumber terbaru
 - menyisipkan konteks ke prompt
 - mengurangi ketergantungan model pada pengetahuan yang sudah mengeras di dalam bobot
 
-Pengembangan RAG (**LlamaIndex**) bukan syarat awal notebook dataset dan fine-tuning. Lebih cocok sebagai tahap setelah model dasar dapat dijalankan dan dievaluasi.
+Implementasi: embedding semantik `intfloat/multilingual-e5-small`, BM25 sebagai komponen pendamping,
+dan Reciprocal Rank Fusion; sitasi diambil dari metadata chunk (judul, halaman, URL/file). Tidak ada
+fallback ke pencocokan kata: bila indeks/model tidak tersedia, backend menandai `retrieval="unavailable"`
+dan tetap menjawab dengan caveat. Retrieval bukan syarat awal notebook dataset dan fine-tuning, tetapi
+dipakai pada evaluasi hybrid dan backend demo.
 
 ---
 
@@ -178,10 +183,10 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 3. Indonesian Legal Reasoning & Instruction QA (CC BY 4.0) — hanya bagian aturan/hukum yang relevan & tervalidasi.
 4. Indonesian Political News (Cleaned) — **bukan inti**; korpus berita, bukan instruksi-jawaban. Cadangan bila kebutuhan jelas dan hak penggunaan selesai.
 
-**Target akhir:** satu dataset JSONL hasil kurasi, 300–500 pasangan tervalidasi, terbagi pada 4 modul + kemampuan lintas modul (literasi informasi). Setiap baris menyimpan metadata sumber (`topic`, `source_title`, `source_url`, `access_date`).
+**Hasil akhir (v2.1):** satu dataset JSONL dengan **236 QA tervalidasi** (modul 1 = 118, 3 = 118, 4 = 0; split 188/24/24), pertanyaan alami, jawaban prosa 18–220 kata, `evidence`, dan metadata halaman (`page_start`/`page_end`). Target 300–500 **belum tercapai** karena generation berhenti di batas waktu 5,5 jam; rincian di `DATASET_CARD.md` §6. Setiap baris menyimpan metadata sumber (`topic`, `source_title`, `source_url`, `access_date`).
 
 **Pipeline kurasi (rujuk `PROJECT_CONTEXT` §7):**
-1. Kumpulkan bahan mentah (historis: `data/raw/` sudah dihapus setelah OCR) dengan metadata sumber/lisensi/tanggal; teks aktif di `data/interim/ocr/`.
+1. Kumpulkan bahan mentah (historis: `data/raw/` sudah dihapus setelah OCR) dengan metadata sumber/lisensi/tanggal; teks aktif di `data/interim/ocr/` (15 sumber lama) dan `data/interim/ocr_v21/` (5 sumber baru).
 2. Ekstraksi & pembersihan: normalisasi teks, hapus duplikasi, filter relevansi pada 4 modul.
 3. Konversi soal pilihan ganda / dokumen menjadi penjelasan naratif instruksi-jawaban (bukan label huruf).
 4. Gaya jawaban mengikuti `AI_RULES.md`: netral, bahasa sederhana, contoh sehari-hari, jujur bila tidak tahu/berpotensi berubah, tidak memihak, tidak mengarang fakta.
@@ -206,7 +211,7 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 
 **Kuantisasi demo:** q4_K_M untuk demo; lakukan evaluasi kecil untuk membandingkan dengan versi fp16 pada test case sama.
 
-**Backend:** FastAPI (atau sepadan) dengan satu endpoint `/chat`:
+**Backend:** FastAPI dengan endpoint `/chat`, `/health`, dan `/reset`:
 - Menerima teks, memanggil model lokal, mengembalikan jawaban.
 - Rate limit, sanitasi input, fallback "belum tersedia / perlu verifikasi" sesuai `AI_RULES.md`.
 - Adapter bot Telegram **terpisah** dari logika chatbot — perubahan kanal tidak mengubah model atau logika inti.
@@ -219,7 +224,7 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 - **Token bot** hanya disimpan di `.env` lokal/secret environment, tidak ditulis di notebook, log, atau Git. Verifikasi token dengan `getMe` tanpa mencetak nilainya.
 - **Mode koneksi:** long polling untuk demo lokal (tidak memerlukan webhook HTTPS publik); webhook hanya jika demo dipublikasikan dan membutuhkan HTTPS.
 - **Alur:** Telegram Bot API -> adapter bot -> backend FastAPI `/chat` -> Ollama (model GGUF) -> balasan ke Telegram. Jangan menggandakan logika chatbot.
-- **Perintah dasar:** `/start` untuk sambutan, `/reset` untuk menghapus konteks percakapan, dan pesan teks bebas untuk pertanyaan.
+- **Perintah dasar:** `/start` untuk sambutan, `/help` (alias `/bantuan`) untuk daftar perintah, `/reset` untuk menghapus konteks percakapan, dan pesan teks bebas untuk pertanyaan. Batas input 2.000 karakter.
 - **Batasan:** bot hanya aktif saat host, backend, dan Ollama berjalan; tangani input kosong, error koneksi, timeout, dan rate limit; jangan menyimpan isi percakapan melebihi kebutuhan demo.
 - **Pengingat tugas:** integrasi Telegram adalah bagian final deployment (`M3-T04`) setelah demo lokal stabil; bot tidak menggantikan bukti teknis fine-tuning dan evaluasi model.
 
@@ -229,17 +234,14 @@ Instruction-tuned, ekosistem Hugging Face & Ollama matang, footprint realistis u
 
 Notebook utama: `notebooks/NALAR_WARGA_LOCAL_LLM.ipynb`
 
-Tahap yang perlu ada:
-1. Persiapan lingkungan
-2. Inspeksi dataset dan sumber
-3. Kurasi dan pembersihan
-4. Konstruksi dataset
-5. Validasi
-6. Export dataset
-7. Fine-tuning
-8. Evaluasi
-9. Deployment lokal
-10. Demo
+Tahap yang ada di notebook (struktur aktual):
+1. Sel 0.1 — dependensi; sel 0.3 — setup proyek + fungsi bersama
+2. **Bagian 1 (M1):** 1.0 bangun dataset v2.1, 1.1 sumber + audit OCR, 1.2 validasi kualitas, 1.3 skema + komposisi, 1.4 split + `kb_eval`, Hasil M1
+3. **Bagian 2 (M2):** 2.3 audit dataset + hyperparameter, 2.5 training + kurva loss + pemilihan checkpoint, Hasil M2
+4. **Bagian 3 (M3):** 3.1 ekspor adapter → merged 16-bit → GGUF + Modelfile + paket `nalar-warga-runtime.zip`
+5. **Bagian 4 (M4):** evaluasi test split (base vs fine-tuned vs hybrid) + 20 prompt kualitatif
+6. Simpan hasil ke Google Drive (Colab); di Kaggle output tersimpan otomatis
+7. Catatan
 
 Prinsip penyajian:
 - setiap tahap diawali dengan markdown yang menjelaskan tujuan, alasan, konsep, langkah, prasyarat, dan expected output
@@ -265,6 +267,8 @@ Metode evaluasi:
 - penilaian manusia terhadap respons
 - pemeriksaan kelemahan berulang pada topik tertentu
 
+**Hasil run final (24 baris test):** token-F1 0,2721; ROUGE-L 0,2229; cosine 0,9023 untuk base **dan** fine-tuned — nilainya identik, jadi adapter tidak terbukti mengubah output pada run ini. Sistem hybrid (fine-tuned + retrieval + sitasi) menghasilkan token-F1 0,1646; ROUGE-L 0,1379; cosine 0,8838, dengan sitasi di 24/24 baris. Rubrik manual belum diisi (`outputs/evaluasi_rubrik_template.csv`). Angka lengkap: `outputs/evaluasi_test_summary.json`, `outputs/evaluasi_systems.png`.
+
 ---
 
 ## 11. Keamanan dan Privasi
@@ -280,7 +284,7 @@ Metode evaluasi:
 
 ## 12. Aspek Pendukung Wajib
 
-- **RAG (LlamaIndex):** bukan syarat awal. Pertimbangkan setelah model jalan & dievaluasi — informasi politik mudah berubah.
+- **RAG (hybrid retrieval):** bukan syarat awal. Pertimbangkan setelah model jalan & dievaluasi — informasi politik mudah berubah.
 - **Dokumentasi & replikasi:** lock versi library; script ekstraksi, export GGUF, command Ollama, konfigurasi bot Telegram (tanpa token); diagram arsitektur; error handling; screenshot; kuantitas data — berkontribusi pada rubrik "Kualitas & Struktur Dokumen Tutorial" (25%).
 - **Hardware & environment:** inventaris perangkat anggota; catat tier GPU Colab/Kaggle yang dipakai; pemantauan OOM; pin versi.
 

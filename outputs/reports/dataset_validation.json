@@ -1,0 +1,87 @@
+{
+  "version": "2.1",
+  "checked_at": "2026-12-14T09:07:40+00:00",
+  "total": 236,
+  "passed": 236,
+  "failure_count": 0,
+  "failures": [],
+  "modules": {
+    "1": 118,
+    "3": 118
+  },
+  "question_types": {
+    "procedure": 30,
+    "cause_effect": 30,
+    "explanation": 30,
+    "analogy": 30,
+    "uncertainty": 28,
+    "definition": 30,
+    "critical_thinking": 28,
+    "comparison": 30
+  },
+  "question_types_by_module": {
+    "1": {
+      "procedure": 15,
+      "cause_effect": 15,
+      "explanation": 15,
+      "analogy": 15,
+      "uncertainty": 14,
+      "definition": 15,
+      "critical_thinking": 14,
+      "comparison": 15
+    },
+    "3": {
+      "comparison": 15,
+      "procedure": 15,
+      "explanation": 15,
+      "critical_thinking": 14,
+      "definition": 15,
+      "uncertainty": 14,
+      "cause_effect": 15,
+      "analogy": 15
+    },
+    "4": {}
+  },
+  "template_phrases": {
+    "Tolong jelaskan": 0,
+    "Sebagai warga awam": 0,
+    "Apa yang perlu saya pahami": 0,
+    "Bisa jelaskan": 0,
+    "Apa yang dimaksud dengan": 0
+  },
+  "embedding_checks": {
+    "available": false,
+    "duplicate_question_cosine": 0,
+    "duplicate_answer_cosine": 0
+  },
+  "human_reviewed": {
+    "false": 236
+  },
+  "review_status": {
+    "auto_validated": 236
+  },
+  "splits": {
+    "train": 188,
+    "validation": 24,
+    "test": 24
+  },
+  "splits_by_module": {
+    "train": {
+      "1": 94,
+      "3": 94
+    },
+    "validation": {
+      "1": 12,
+      "3": 12
+    },
+    "test": {
+      "1": 12,
+      "3": 12
+    }
+  },
+  "chunk_leakage": 0,
+  "ids_unique": true,
+  "test_chunks_in_kb_eval": 0,
+  "manifest_validation": "pass",
+  "checked_dir": "/kaggle/working/nalar-warga-colab/data/sft_v21"
+}

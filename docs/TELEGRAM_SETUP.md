@@ -3,7 +3,7 @@
 Bot proyek: `@NalarWarga_bot` (dibuat via @BotFather).
 
 ## 1. Prasyarat
-- Model terdaftar di Ollama dengan nama `nalar-warga` (Bagian 4 notebook).
+- Model terdaftar di Ollama dengan nama `nalar-warga` (Bagian 3 notebook, sel 3.1).
 - Backend FastAPI berjalan di `http://127.0.0.1:8000`.
 - Bot dibuat melalui **@BotFather** (`/newbot`).
 
@@ -28,7 +28,9 @@ python -m uvicorn backend.chat_api:app --host 127.0.0.1 --port 8000
 python backend/telegram_adapter.py
 ```
 
-## 4. Batasan
+## 4. Perintah dan batasan
+- `/start` — sambutan; `/help` atau `/bantuan` — daftar perintah; `/reset` — hapus konteks percakapan.
+- Pesan lebih dari 2.000 karakter ditolak adapter; kirim pertanyaan sebagai teks biasa tanpa format khusus.
 - Bot hanya aktif saat host, backend, dan Ollama berjalan.
 - Demo lokal memakai long polling; webhook hanya bila dipublikasikan dengan HTTPS.
 - Riwayat percakapan disimpan di memori proses (maksimal 6 pesan per sesi) dan hilang saat restart.
@@ -37,5 +39,5 @@ python backend/telegram_adapter.py
 
 ## 5. Handoff ke Anggota 4
 - Gunakan kanal Telegram sebagai lapisan antarmuka; bukti teknis dataset, fine-tuning, dan evaluasi
-  tetap berada di Bagian 1–3 notebook.
-- Uji 4 modul + `/start` + `/reset` sebelum presentasi; simpan tangkapan layar yang sudah disanitasi.
+  tetap berada di Bagian 1–4 notebook.
+- Uji pertanyaan dari tiap modul + `/start` + `/help` + `/reset` sebelum presentasi; simpan tangkapan layar yang sudah disanitasi.

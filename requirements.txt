@@ -14,8 +14,8 @@ numpy
 # Stack final tim (sesuai docs/TECH_STACK.md):
 # - Fine-tuning : Unsloth + QLoRA (base model Qwen2.5-3B-Instruct)
 # - Deployment  : Ollama + GGUF (di luar pip; lihat README bagian deployment)
-# - RAG         : LlamaIndex
-# Dependensi training/RAG (unsloth, llama-index, dsb.) dipasang pada tahap
+# - RAG         : Hybrid retrieval multilingual-e5-small + BM25 + RRF
+# Dependensi training/RAG (unsloth, sentence-transformers, dsb.) dipasang pada tahap
 # environment/fine-tuning yang sesuai — jangan pasang bobot model di sini.
 
 # PDF extraction pipeline dataset (M1)
@@ -32,4 +32,7 @@ fastapi
 uvicorn[standard]
 requests
 python-telegram-bot
+
+# Hybrid retrieval backend (implementasi sendiri, tanpa llama-index)
+rank-bm25>=0.2.2
 

@@ -1,0 +1,94 @@
+{
+  "version": "2.1",
+  "generated_at": "2026-12-14T09:07:38+00:00",
+  "target_ceiling": 4313,
+  "target_effective": 236,
+  "total": 236,
+  "splits": {
+    "train": 188,
+    "validation": 24,
+    "test": 24
+  },
+  "modules": {
+    "1": 118,
+    "3": 118
+  },
+  "splits_by_module": {
+    "train": {
+      "1": 94,
+      "3": 94
+    },
+    "validation": {
+      "1": 12,
+      "3": 12
+    },
+    "test": {
+      "1": 12,
+      "3": 12
+    }
+  },
+  "question_types": {
+    "procedure": 30,
+    "cause_effect": 30,
+    "explanation": 30,
+    "analogy": 30,
+    "uncertainty": 28,
+    "definition": 30,
+    "critical_thinking": 28,
+    "comparison": 30
+  },
+  "question_types_by_module": {
+    "1": {
+      "procedure": 15,
+      "cause_effect": 15,
+      "explanation": 15,
+      "analogy": 15,
+      "uncertainty": 14,
+      "definition": 15,
+      "critical_thinking": 14,
+      "comparison": 15
+    },
+    "3": {
+      "comparison": 15,
+      "procedure": 15,
+      "explanation": 15,
+      "critical_thinking": 14,
+      "definition": 15,
+      "uncertainty": 14,
+      "cause_effect": 15,
+      "analogy": 15
+    },
+    "4": {}
+  },
+  "sources": {
+    "Politik Uang di Indonesia": 63,
+    "Dasar-Dasar Ilmu Politik": 47,
+    "Buku Sistem Politik Indonesia": 37,
+    "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat": 34,
+    "UU 23/2014": 17,
+    "UU 15/2011": 7,
+    "UU 7/2017": 7,
+    "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia": 6,
+    "Indeks Partisipasi Pemilu 2024 (KPU)": 5,
+    "Pendidikan Politik sebagai Proses Belajar": 4,
+    "Buku Pedoman Pendidikan Pemilih (KPU)": 3,
+    "How Everyday Life Matters (terjemahan)": 2,
+    "UU 2/2008": 2,
+    "Buku Pintar Pemilu dan Demokrasi (KPU)": 1,
+    "Panduan Pusat Pengawasan Partisipatif": 1
+  },
+  "human_reviewed": 0,
+  "review_status": {
+    "auto_validated": 236
+  },
+  "teacher": "hf:Qwen/Qwen2.5-3B-Instruct",
+  "validation": "pass",
+  "ocr_flagged_pages": 0,
+  "deduplicated_same_chunk": 0,
+  "files": {
+    "train": "baf6bb2c69a16e057cfa6aaae5f89d7a8414e1d5d51901fd9a9074b4b06fb5c8",
+    "validation": "da2a270651cf1639e261b51b12883b272bb0949f34c0cdf4dc3ff5a8e394fc55",
+    "test": "ed662ba027daeba56c9f70c7bc26bde8e45bd60e564a294fd31b0d3ed4ee1386"
+  },
+  "validated_at": "2026-12-14T09:07:40+00:00"
+}

@@ -1,0 +1,51 @@
+{
+  "version": "2.1",
+  "built_at": "2026-12-12T19:09:00+07:00",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "chunking": {
+    "target_min": 700,
+    "target_max": 1000,
+    "max": 1200,
+    "overlap_sentences": 1
+  },
+  "total_chunks": 5844,
+  "chunks_by_module": {
+    "1": 3066,
+    "3": 1965,
+    "4": 813
+  },
+  "chunks_by_source": {
+    "Dasar-Dasar Ilmu Politik": 1260,
+    "Politik Uang di Indonesia": 1221,
+    "Serial Evaluasi Penyelenggaraan Pemilu Serentak 2019: Perihal Partisipasi Masyarakat": 893,
+    "Buku Sistem Politik Indonesia": 715,
+    "UU 23/2014": 648,
+    "UU 15/2011": 157,
+    "Pendidikan Politik dalam Dinamika Kehidupan Politik Masyarakat Indonesia": 141,
+    "UU 7/2017": 141,
+    "Indeks Partisipasi Pemilu 2024 (KPU)": 131,
+    "How Everyday Life Matters (terjemahan)": 121,
+    "Pendidikan Politik sebagai Proses Belajar": 78,
+    "UU 14/2008": 73,
+    "Panduan Pusat Pengawasan Partisipatif": 57,
+    "Buku Pedoman Pendidikan Pemilih (KPU)": 47,
+    "UU 2/2008": 44,
+    "Buku Pintar Pemilu dan Demokrasi (KPU)": 39,
+    "PP 61/2010": 32,
+    "Peraturan Bawaslu Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif": 27,
+    "UUD 1945": 12,
+    "UU 2/2011": 7
+  },
+  "raw_chunks": 6216,
+  "exact_duplicates_removed": 3,
+  "near_duplicates_removed": 369,
+  "flagged_pages_skipped": 190,
+  "overridden_pages": 0,
+  "pages_total": 3099,
+  "pages_used": 2820,
+  "skipped_front_matter_pages": 17,
+  "embeddings_shape": [
+    5844,
+    384
+  ]
+}
