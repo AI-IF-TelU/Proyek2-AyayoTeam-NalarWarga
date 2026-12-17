@@ -8,6 +8,10 @@ Tagline: *Pahami Politik. Pahami Kehidupan.*
 ##### Slide Presentasi : https://bit.ly/SlidePresentasiNalarWarga
 ##### NalarWargaBot : https://t.me/NalarWarga_bot
 
+## Media promosi
+
+![Pamflet promosi Nalar Warga — Pahami Politik. Pahami Kehidupan.](assets/pamflet-promosi.png)
+
 ## Tujuan repository
 
 Repository ini menyiapkan satu notebook utama sebagai tutorial end-to-end proyek fine-tuning Local LLM untuk edukasi literasi politik masyarakat. Pengerjaan dilakukan bertahap oleh empat anggota dan dikelola melalui GitHub.
@@ -81,6 +85,9 @@ nalar-warga/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt              # dependensi dasar notebook
+├── assets/
+│   ├── pamflet-promosi.png       # pamflet promosi (dipakai di README)
+│   └── pahami-politik-pahami-kehidupan.mp4  # video promosi looping
 ├── docs/
 │   ├── PROJECT_CONTEXT.md
 │   ├── TEAM_TASKS.md
