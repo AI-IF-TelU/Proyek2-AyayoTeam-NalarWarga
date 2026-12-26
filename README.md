@@ -3,6 +3,37 @@
 **Asisten Edukasi Literasi Politik Berbasis Local LLM**  
 Tagline: *Pahami Politik. Pahami Kehidupan.*
 
+## Info Deployment (Publik)
+
+Kanal demo publik: **Telegram Bot** — [@NalarWarga_bot](https://t.me/NalarWarga_bot) (dibuat via @BotFather).
+
+> **Catatan:** bot **tidak di-hosting di server publik**; backend FastAPI (`http://127.0.0.1:8000`), Ollama, dan adapter Telegram (`backend/telegram_adapter.py`, long polling) dijalankan **manual** di mesin host. Bot hanya merespons saat host, backend, dan Ollama sedang berjalan.
+
+| Komponen | Alamat / Cara menjalankan |
+|---|---|
+| Telegram Bot (publik) | https://t.me/NalarWarga_bot |
+| Backend FastAPI | `uvicorn backend.chat_api:app --host 127.0.0.1 --port 8000` (lokal) |
+| Runtime model | Ollama + model GGUF terkuantisasi (`nalar-warga`) |
+| Runbook | [`docs/TELEGRAM_SETUP.md`](docs/TELEGRAM_SETUP.md) |
+
+## Dokumen Laporan
+
+Semua dokumen laporan ada di folder [`dokumen/`](dokumen/).
+
+| Dokumen | File | Halaman |
+|---|---|---|
+| Laporan Utama — Tutorial Replikasi | [`01_Laporan_Utama_Tutorial_Replikasi.pdf`](dokumen/01_Laporan_Utama_Tutorial_Replikasi.pdf) | 16 |
+| Laporan QA dan Evaluasi Model | [`02_Laporan_QA_dan_Evaluasi_Model.pdf`](dokumen/02_Laporan_QA_dan_Evaluasi_Model.pdf) | 19 |
+| User Manual Book | [`03_User_Manual_Book.pdf`](dokumen/03_User_Manual_Book.pdf) | 9 |
+| Developer Documentation | [`04_Developer_Documentation.pdf`](dokumen/04_Developer_Documentation.pdf) | 24 |
+| Chat Bot Awal2 Telegram | [`Chat Bot Awal2 Telegram.pdf`](dokumen/Chat%20Bot%20Awal2%20Telegram.pdf) | 8 |
+
+## Slide Presentasi
+
+- **PDF:** [`dokumen/Nalar-Warga-slides.pdf`](dokumen/Nalar-Warga-slides.pdf) (28 halaman)
+- **PPTX:** [`dokumen/Nalar-Warga-slides.pptx`](dokumen/Nalar-Warga-slides.pptx)
+- **Link publik:** https://bit.ly/SlidePresentasiNalarWarga
+
 ## Link URL
 
 ##### Slide Presentasi : https://bit.ly/SlidePresentasiNalarWarga
@@ -11,6 +42,14 @@ Tagline: *Pahami Politik. Pahami Kehidupan.*
 ## Media promosi
 
 ![Pamflet promosi Nalar Warga — Pahami Politik. Pahami Kehidupan.](assets/pamflet-promosi.png)
+
+## Bukti UAT
+
+Tangkapan layar User Acceptance Test (UAT) tiap anggota. Geser tabel ke kiri/kanan bila layar sempit.
+
+| Dzaki | Fahri | Firdaus | Rafa |
+|---|---|---|---|
+| <img src="uat_dzaki.jpeg" alt="UAT Dzaki" width="200"> | <img src="uat_fahri.jpg" alt="UAT Fahri" width="200"> | <img src="uat_firdaus.jpeg" alt="UAT Firdaus" width="200"> | <img src="uat_rafa.jpeg" alt="UAT Rafa" width="200"> |
 
 ## Tujuan repository
 
